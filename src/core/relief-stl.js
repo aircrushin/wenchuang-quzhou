@@ -102,11 +102,164 @@ function smoothHeightfield(src, res) {
   return dst;
 }
 
+function pointInPolygon(px, py, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const xi = pts[i][0], yi = pts[i][1];
+    const xj = pts[j][0], yj = pts[j][1];
+    const intersect = yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-12) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function splatFilledPolygon(grid, res, ptsPx, val, bevelPx = 3.2) {
+  if (!ptsPx || ptsPx.length < 3) return;
+  let minX = res, maxX = 0, minY = res, maxY = 0;
+  for (const [x, y] of ptsPx) {
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  const pad = Math.ceil(bevelPx + 2);
+  const x0 = Math.max(0, Math.floor(minX) - pad);
+  const x1 = Math.min(res - 1, Math.ceil(maxX) + pad);
+  const y0 = Math.max(0, Math.floor(minY) - pad);
+  const y1 = Math.min(res - 1, Math.ceil(maxY) + pad);
+
+  for (let y = y0; y <= y1; y++) {
+    const rowOff = y * res;
+    for (let x = x0; x <= x1; x++) {
+      const inside = pointInPolygon(x + 0.5, y + 0.5, ptsPx);
+      let minD2 = Infinity;
+      for (let i = 0; i < ptsPx.length; i++) {
+        const a = ptsPx[i];
+        const b = ptsPx[(i + 1) % ptsPx.length];
+        const d2 = distPointToSegSq(x + 0.5, y + 0.5, a[0], a[1], b[0], b[1]);
+        if (d2 < minD2) minD2 = d2;
+      }
+      const d = Math.sqrt(minD2);
+      let h = 0;
+      if (inside) {
+        // Smooth sculptural dome bevel rising from edge into interior
+        const t = Math.min(1, d / Math.max(1.5, bevelPx * 1.4));
+        const dome = 0.72 + 0.28 * (t * (2 - t));
+        h = val * dome;
+      } else if (d < bevelPx * 0.75) {
+        const u = 1 - d / (bevelPx * 0.75);
+        h = val * 0.72 * u * u * (3 - 2 * u);
+      }
+      if (h > grid[rowOff + x]) grid[rowOff + x] = h;
+    }
+  }
+}
+
+function splatEllipse(grid, res, cx, cy, rx, ry, rotRad, filled, strokePx, val) {
+  const maxR = Math.max(rx, ry) + (filled ? 3 : strokePx + 3);
+  const x0 = Math.max(0, Math.floor(cx - maxR));
+  const x1 = Math.min(res - 1, Math.ceil(cx + maxR));
+  const y0 = Math.max(0, Math.floor(cy - maxR));
+  const y1 = Math.min(res - 1, Math.ceil(cy + maxR));
+  const cosA = Math.cos(-rotRad);
+  const sinA = Math.sin(-rotRad);
+  const invRx = 1 / Math.max(1.5, rx);
+  const invRy = 1 / Math.max(1.5, ry);
+  const avgR = (rx + ry) * 0.5;
+
+  for (let y = y0; y <= y1; y++) {
+    const rowOff = y * res;
+    for (let x = x0; x <= x1; x++) {
+      const dx = x - cx;
+      const dy = y - cy;
+      const lx = dx * cosA - dy * sinA;
+      const ly = dx * sinA + dy * cosA;
+      const normD = Math.hypot(lx * invRx, ly * invRy);
+      let h = 0;
+      if (filled) {
+        if (normD <= 1) {
+          const dome = Math.sqrt(Math.max(0, 1 - normD * normD * 0.82));
+          h = val * (0.68 + 0.32 * dome);
+        } else {
+          const edgeDist = (normD - 1) * avgR;
+          if (edgeDist < 2.2) {
+            const u = 1 - edgeDist / 2.2;
+            h = val * 0.68 * u * u * (3 - 2 * u);
+          }
+        }
+      } else {
+        const ringD = Math.abs(normD - 1) * avgR;
+        if (ringD <= strokePx) h = val;
+        else if (ringD < strokePx + 1.8) {
+          const u = 1 - (ringD - strokePx) / 1.8;
+          h = val * u * u * (3 - 2 * u);
+        }
+      }
+      if (h > grid[rowOff + x]) grid[rowOff + x] = h;
+    }
+  }
+}
+
+/**
+ * Rasterizes an AI-generated 2.5D sculptural relief spec in normalized [-1..1] medallion space
+ * Enforces CNC / 3D-print minimum feature thickness (>= 0.55mm physical width).
+ */
+function rasterizeSculptSpec(grid, res, sculptSpec) {
+  if (!sculptSpec || !Array.isArray(sculptSpec.primitives)) return;
+  const half = res * 0.5;
+  // Minimum physical feature radius: 0.55mm on an 81.9mm basin ~= 0.0067 * res
+  const minStrokePx = Math.max(1.5, res * 0.0095);
+  const toPxX = (nx) => half + nx * half * 0.92;
+  const toPxY = (ny) => half + ny * half * 0.92;
+
+  for (const prim of sculptSpec.primitives) {
+    const hVal = Math.max(0.25, Math.min(1.0, Number(prim.height) || 0.85));
+    const strokePx = Math.max(minStrokePx, (Number(prim.width) || 0.04) * half * 0.92);
+    const kind = prim.type;
+
+    if (kind === 'circle') {
+      const cx = toPxX(Number(prim.cx) || 0);
+      const cy = toPxY(Number(prim.cy) || 0);
+      const rPx = Math.max(minStrokePx * 1.2, (Number(prim.r) || 0.12) * half * 0.92);
+      splatCircle(grid, res, cx, cy, rPx, prim.filled !== false, strokePx * 0.55, hVal);
+    } else if (kind === 'ring') {
+      const cx = toPxX(Number(prim.cx) || 0);
+      const cy = toPxY(Number(prim.cy) || 0);
+      const rPx = Math.max(minStrokePx * 2, (Number(prim.r) || 0.72) * half * 0.92);
+      splatCircle(grid, res, cx, cy, rPx, false, strokePx * 0.55, hVal);
+    } else if (kind === 'ellipse') {
+      const cx = toPxX(Number(prim.cx) || 0);
+      const cy = toPxY(Number(prim.cy) || 0);
+      const rx = Math.max(minStrokePx * 1.2, (Number(prim.rx) || 0.16) * half * 0.92);
+      const ry = Math.max(minStrokePx * 1.2, (Number(prim.ry) || 0.10) * half * 0.92);
+      const rot = ((Number(prim.rotDeg) || 0) * Math.PI) / 180;
+      splatEllipse(grid, res, cx, cy, rx, ry, rot, prim.filled !== false, strokePx * 0.55, hVal);
+    } else if ((kind === 'polygon' || kind === 'polyline') && Array.isArray(prim.points) && prim.points.length >= 2) {
+      const ptsPx = prim.points
+        .filter((p) => Array.isArray(p) && p.length >= 2)
+        .map(([nx, ny]) => [toPxX(Number(nx) || 0), toPxY(Number(ny) || 0)]);
+      if (ptsPx.length < 2) continue;
+      if (kind === 'polygon' && prim.filled !== false && ptsPx.length >= 3) {
+        splatFilledPolygon(grid, res, ptsPx, hVal, Math.max(2.2, strokePx * 0.65));
+      } else {
+        const count = kind === 'polygon' ? ptsPx.length : ptsPx.length - 1;
+        for (let i = 0; i < count; i++) {
+          const a = ptsPx[i];
+          const b = ptsPx[(i + 1) % ptsPx.length];
+          splatSegment(grid, res, a[0], a[1], b[0], b[1], strokePx * 0.55, hVal);
+        }
+      }
+    }
+  }
+}
+
 /**
  * Rasterizes the live Quzhou pattern into a crisp [0..1] sculptural heightfield
  */
-export function buildReliefHeightfield(pattern, res = 192) {
+export function buildReliefHeightfield(pattern, res = 192, sculptSpec = null) {
   const grid = new Float32Array(res * res);
+  const activeSculpt = sculptSpec || pattern.customSculpt || null;
+  const patternWeight = activeSculpt ? Math.max(0, Math.min(0.6, Number(activeSculpt.patternBlend ?? 0.3))) : 1.0;
   const scaleX = res / pattern.width;
   const scaleY = res / pattern.height;
   const scaleAvg = Math.min(scaleX, scaleY);
@@ -133,10 +286,17 @@ export function buildReliefHeightfield(pattern, res = 192) {
     }
   };
 
-  rasterLayer(pattern.layers.secondary, 0.42, 0.72);
-  rasterLayer(pattern.layers.lightFill, 0.65, 0.85);
-  rasterLayer(pattern.layers.primary, 0.85, 0.95);
-  rasterLayer(pattern.layers.foil, 1.0, 1.08);
+  if (patternWeight > 0.01) {
+    rasterLayer(pattern.layers.secondary, 0.42 * patternWeight, 0.72);
+    rasterLayer(pattern.layers.lightFill, 0.65 * patternWeight, 0.85);
+    rasterLayer(pattern.layers.primary, 0.85 * patternWeight, 0.95);
+    rasterLayer(pattern.layers.foil, 1.0 * patternWeight, 1.08);
+  }
+
+  if (activeSculpt) {
+    rasterizeSculptSpec(grid, res, activeSculpt);
+    return smoothHeightfield(smoothHeightfield(grid, res), res);
+  }
 
   return smoothHeightfield(grid, res);
 }
@@ -159,15 +319,16 @@ function sampleHeight(grid, res, u, v) {
  * Builds a 100% Watertight Binary STL Mesh (Ø90mm × 5.4mm Sculptural Coaster)
  */
 export function generateReliefCoasterSTL(pattern, opts = {}) {
+  const activeSculpt = opts.sculptSpec || pattern.customSculpt || null;
   const radiusMm = Number(opts.radiusMm || 45.0);      // Ø90mm standard tea coaster
   const floorMm = Number(opts.floorMm || 3.2);         // Basin floor thickness
-  const reliefMm = Number(opts.reliefMm || 1.65);      // Cultural motif relief height
+  const reliefMm = Number(opts.reliefMm || activeSculpt?.reliefMm || 1.65); // Cultural motif relief height
   const rimMm = Number(opts.rimMm || 5.3);             // Outer raised lip height
   const nR = Number(opts.radialRings || 56);
   const nT = Number(opts.angularSegs || 144);
   const res = Number(opts.heightRes || 192);
 
-  const heightfield = buildReliefHeightfield(pattern, res);
+  const heightfield = buildReliefHeightfield(pattern, res, activeSculpt);
 
   const evalTopZ = (x, y) => {
     const r = Math.hypot(x, y);
@@ -331,7 +492,10 @@ export function generateReliefCoasterSTL(pattern, opts = {}) {
       volumeCm3: Number(volumeCm3.toFixed(2)),
       estimatedGramsPLA: Number((volumeCm3 * 1.24).toFixed(1)),
       estimatedGramsResin: Number((volumeCm3 * 1.15).toFixed(1)),
-      estimatedGramsWalnut: Number((volumeCm3 * 0.66).toFixed(1))
+      estimatedGramsWalnut: Number((volumeCm3 * 0.66).toFixed(1)),
+      reliefHeightMm: reliefMm,
+      minFeatureMm: 0.55,
+      sculptTitle: activeSculpt ? activeSculpt.title : '参数化文化底纹浮雕'
     }
   };
 }

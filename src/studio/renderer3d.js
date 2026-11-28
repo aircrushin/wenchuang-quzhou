@@ -379,10 +379,11 @@ function buildBookmarkMesh() {
 
 /** 5. Actual Heightfield-Displaced 3D Sculptural Relief Coaster Mesh (matches STL export!) */
 function buildReliefCoasterMesh(pattern) {
-  const res = 128;
-  const heightfield = buildReliefHeightfield(pattern, res);
-  const nR = 38;
-  const nT = 96;
+  const hasSculpt = Boolean(pattern.customSculpt);
+  const res = hasSculpt ? 160 : 128;
+  const heightfield = buildReliefHeightfield(pattern, res, pattern.customSculpt || null);
+  const nR = hasSculpt ? 48 : 38;
+  const nT = hasSculpt ? 120 : 96;
   const R = 1.05;
   const pos = [];
   const uv = [];
@@ -411,7 +412,8 @@ function buildReliefCoasterMesh(pattern) {
     const u = 0.5 + x / (R * 1.82);
     const v = 0.5 + z / (R * 1.82);
     const fade = rn > 0.84 ? Math.max(0, 1 - (rn - 0.84) / 0.06) : 1;
-    return 0.075 + sampleH(u, v) * 0.088 * fade;
+    const dispScale = hasSculpt ? 0.118 : 0.088;
+    return 0.075 + sampleH(u, v) * dispScale * fade;
   };
 
   // Center top vertex (0)

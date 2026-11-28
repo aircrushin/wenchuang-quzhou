@@ -194,10 +194,18 @@ function renderArtworkIntoPanel(pattern, px, py, pw, ph, mode = 'full') {
   );
 }
 
+function escXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /**
  * Generates 1:1 mm Production Gift Box Dieline SVG with Toggleable Industrial Layers
  */
-export function generateDielineSVG(pattern, visibility = {}) {
+export function generateDielineSVG(pattern, visibility = {}, narrative = null) {
   const show = {
     artwork: visibility.artwork ?? true,
     foil: visibility.foil ?? true,
@@ -210,6 +218,13 @@ export function generateDielineSVG(pattern, visibility = {}) {
   const g = computeBoxGeometry({ width: 95, depth: 95, height: 105 });
   const { cutPolylines, lockSlits, creaseLines, bleedBox } = buildDielineSegments(g);
   const { palette, archetype, id } = pattern;
+  const boxTitle = (narrative?.cartoucheTitle || archetype.name).trim();
+  const boxTitleTop = boxTitle.slice(0, 2);
+  const boxTitleBot = boxTitle.slice(2, 4) || archetype.name.slice(2);
+  const boxSub = (narrative?.cartoucheSubtitle || '衢州有礼').trim();
+  const boxSeal = (narrative?.sealText || '南孔').trim().slice(0, 2);
+  const boxInscription = (narrative?.inscription || '').trim();
+  const boxEn = (narrative?.enHeritage || '').trim();
 
   // Panels receiving pattern artwork (with 3mm bleed extension on outer top/bottom)
   const panels = [
@@ -226,12 +241,14 @@ export function generateDielineSVG(pattern, visibility = {}) {
       ${panels.map((p) => renderArtworkIntoPanel(pattern, p.x, p.y, p.w, p.h, 'base')).join('\n')}
       <!-- Back Panel Editorial Info & Barcode -->
       <g transform="translate(${f(g.x4 + 10)}, ${f(g.yBodyTop + 14)})">
-        <text x="0" y="6" font-family="'Noto Serif SC', serif" font-size="6.2" font-weight="700" fill="${palette.primary}">南孔造物 · ${archetype.name}</text>
-        <text x="0" y="14" font-family="'Noto Sans SC', sans-serif" font-size="3.2" fill="${palette.secondary}">${archetype.origin}</text>
+        <text x="0" y="6" font-family="'Noto Serif SC', serif" font-size="6.2" font-weight="700" fill="${palette.primary}">南孔造物 · ${escXml(boxTitle)}</text>
+        <text x="0" y="14" font-family="'Noto Sans SC', sans-serif" font-size="3.2" fill="${palette.secondary}">${escXml(archetype.origin)}</text>
         <line x1="0" y1="19" x2="74" y2="19" stroke="${palette.primary}" stroke-width="0.35" opacity="0.4"/>
         <text x="0" y="27" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="${palette.primary}" opacity="0.85">材质：350g 开化棉纹特种艺术纸 · FSC环保认证</text>
         <text x="0" y="33" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="${palette.primary}" opacity="0.85">工艺：4专色胶印 + 871C电化铝烫金 + 激凸压痕</text>
         <text x="0" y="39" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="${palette.primary}" opacity="0.85">编号：${id} · 尺寸 95×95×105mm</text>
+        ${boxInscription ? `<text x="0" y="47" font-family="'Noto Serif SC', serif" font-size="3.1" fill="${palette.primary}">题跋：${escXml(boxInscription.slice(0, 22))}</text>` : ''}
+        ${boxEn ? `<text x="0" y="53" font-family="'Noto Sans SC', sans-serif" font-size="2.3" fill="${palette.secondary}" opacity="0.88">${escXml(boxEn.slice(0, 56))}</text>` : ''}
         <!-- EAN-13 Style Barcode Vector -->
         <g transform="translate(0, 62)">
           ${Array.from({ length: 28 }, (_, k) => `<rect x="${f(k * 1.45)}" y="0" width="${k % 3 === 0 ? 0.9 : 0.45}" height="12" fill="${palette.primary}"/>`).join('')}
@@ -242,12 +259,12 @@ export function generateDielineSVG(pattern, visibility = {}) {
       <g transform="translate(${f(g.x2 + g.W * 0.5 - 15)}, ${f(g.yBodyTop + g.H * 0.5 - 24)})">
         <rect x="0" y="0" width="30" height="48" fill="${palette.bg}" fill-opacity="0.92" stroke="${palette.primary}" stroke-width="0.5"/>
         <rect x="2" y="2" width="26" height="44" fill="none" stroke="${palette.accent}" stroke-width="0.35"/>
-        <text x="15" y="16" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${archetype.name.slice(0, 2)}</text>
-        <text x="15" y="26" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${archetype.name.slice(2)}</text>
+        <text x="15" y="16" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${escXml(boxTitleTop)}</text>
+        <text x="15" y="26" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${escXml(boxTitleBot)}</text>
         <line x1="8" y1="31" x2="22" y2="31" stroke="${palette.accent}" stroke-width="0.4"/>
-        <text x="15" y="38" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="2.7" fill="${palette.secondary}">衢州有礼</text>
+        <text x="15" y="38" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="2.7" fill="${palette.secondary}">${escXml(boxSub)}</text>
         <rect x="11.5" y="40.5" width="7" height="4" rx="0.6" fill="#A93529"/>
-        <text x="15" y="43.4" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="2.3" fill="#F6F1E6">南孔</text>
+        <text x="15" y="43.4" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="2.3" fill="#F6F1E6">${escXml(boxSeal)}</text>
       </g>
     </g>`
     : '';

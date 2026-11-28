@@ -1,6 +1,6 @@
 {
   "schema": "quzhou-craft-techpack/v1",
-  "generatedAt": "2026-11-28T03:25:30.734Z",
+  "generatedAt": "2026-11-28T10:09:53.045Z",
   "designId": "QZ-JL-7315",
   "culturalDNA": {
     "primary": "江郎莹白",
@@ -113,9 +113,13 @@
       "volumeCm3": 24.39,
       "estimatedGramsPLA": 30.2,
       "estimatedGramsResin": 28.1,
-      "estimatedGramsWalnut": 16.1
+      "estimatedGramsWalnut": 16.1,
+      "reliefHeightMm": 1.65,
+      "minFeatureMm": 0.55,
+      "sculptTitle": "参数化文化底纹浮雕"
     }
   },
+  "culturalNarrative": null,
   "costTiers": {
     "moq100": {
       "qty": 100,

@@ -34,7 +34,7 @@ export function computeProductionBOM(pattern, qty = 500) {
   };
 }
 
-export function buildTechPackJSON(pattern, stlMeta = null, dxfStats = null) {
+export function buildTechPackJSON(pattern, stlMeta = null, dxfStats = null, narrative = null) {
   const bom100 = computeProductionBOM(pattern, 100);
   const bom500 = computeProductionBOM(pattern, 500);
   const bom2000 = computeProductionBOM(pattern, 2000);
@@ -65,6 +65,7 @@ export function buildTechPackJSON(pattern, stlMeta = null, dxfStats = null) {
       cadEntities: dxfStats,
       reliefStl: stlMeta
     },
+    culturalNarrative: narrative,
     costTiers: { moq100: bom100, moq500: bom500, moq2000: bom2000 }
   };
 }
@@ -72,13 +73,18 @@ export function buildTechPackJSON(pattern, stlMeta = null, dxfStats = null) {
 /**
  * Generates a print-ready A4 Factory Tech Pack HTML (directly convertible to PDF via Chrome headless)
  */
-export function generateTechPackHTML(pattern, stlMeta = null, dxfStats = null) {
+export function generateTechPackHTML(pattern, stlMeta = null, dxfStats = null, narrative = null) {
   const bom100 = computeProductionBOM(pattern, 100);
   const bom500 = computeProductionBOM(pattern, 500);
   const bom2000 = computeProductionBOM(pattern, 2000);
   const masterSvg = renderPatternSVG(pattern, { includeRegistration: true });
   const foilSvg = renderPatternSVG(pattern, { foilOnly: true });
-  const dielineSvg = generateDielineSVG(pattern);
+  const dielineSvg = generateDielineSVG(pattern, {}, narrative);
+  const escHtml = (s) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
 
   return `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -233,6 +239,16 @@ export function generateTechPackHTML(pattern, stlMeta = null, dxfStats = null) {
     <div style="background:#F5EFE4;border:1px solid #E3DACB;padding:10px 12px;line-height:1.7;">
       <p><strong>【${pattern.archetype.name} · ${pattern.archetype.heritageTag}】</strong>${pattern.archetype.culturalStory}</p>
       <p style="margin-top:5px;color:#554F46;"><strong>视觉转译逻辑：</strong>${pattern.archetype.geometryGrammar.join('；')}。</p>
+      ${
+        narrative
+          ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #D1C6B4;">
+          <p><strong>定制礼盒主标 / 印章：</strong>${escHtml(narrative.cartoucheTitle)} · ${escHtml(narrative.cartoucheSubtitle)}（朱砂印：${escHtml(narrative.sealText)}）</p>
+          <p style="margin-top:3px;"><strong>定制诗意题跋：</strong>「${escHtml(narrative.inscription)}」</p>
+          <p style="margin-top:3px;color:#554F46;font-style:italic;"><strong>Bilingual Heritage Card：</strong>${escHtml(narrative.enHeritage)}</p>
+          <p style="margin-top:3px;color:#246845;"><strong>商业转化卖点：</strong>${escHtml(narrative.marketingPitch)}</p>
+        </div>`
+          : ''
+      }
     </div>
 
     <footer>

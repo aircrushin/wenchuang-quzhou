@@ -23,6 +23,11 @@
       </nav>
 
       <div class="design-meta-pill">
+        <button class="ai-pill-btn" id="btn-ai-settings" title="配置 OpenRouter AI 模型与 API Key">
+          <span class="ai-dot" id="ai-dot"></span>
+          <span id="ai-pill-label">OpenRouter 未配置</span>
+        </button>
+        <span style="opacity:0.25">|</span>
         <span id="design-code">QZ-JL-4092</span>
         <span class="dfm-dot" id="dfm-dot"></span>
         <span id="dfm-label">DFM PASS</span>
@@ -33,11 +38,30 @@
       <!-- Left Rail: Cultural DNA & AI Semantic Translator -->
       <aside class="rail rail-left">
         <section class="rail-section">
-          <div class="rail-heading"><h2>AI 文化意象转译</h2><span>SEMANTIC → VECTOR</span></div>
-          <textarea id="brief-input" class="brief-input" placeholder="输入衢州文化意象、诗句或实体产品需求..."></textarea>
+          <div class="rail-heading"><h2>AI 多模态意象编译</h2><span id="ai-mode-badge">SEMANTIC → VECTOR</span></div>
+          <textarea id="brief-input" class="brief-input" placeholder="输入任意自然语言需求（送礼场景、人群、诗意、预算），或上传衢州实景/文物参考图..."></textarea>
+          <div class="ai-extras-row">
+            <label class="upload-chip" for="ref-image-input" title="上传衢州实景/文物/品牌图，视觉提取主色与文化意象">
+              <span>上传参考图</span>
+              <input type="file" id="ref-image-input" accept="image/*" hidden/>
+            </label>
+            <div class="budget-chip">
+              <span>预算≤¥</span>
+              <input type="number" id="budget-input" min="5" max="500" step="5" placeholder="不限"/>
+            </div>
+          </div>
+          <div class="ref-preview" id="ref-image-preview" style="display:none"></div>
           <div class="preset-chips" id="preset-chips"></div>
-          <button class="btn-primary" id="btn-translate">解析文化基因并生成产线方案</button>
+          <button class="btn-primary" id="btn-translate">AI 解析文化基因并编译产线方案</button>
           <div class="rationale-box" id="rationale-box"></div>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading">
+            <h2>AI 定制题跋与溯源卡</h2>
+            <button class="chip-btn" id="btn-gen-narrative">重新创作</button>
+          </div>
+          <div class="narrative-card" id="narrative-card"></div>
         </section>
 
         <section class="rail-section">
@@ -90,6 +114,22 @@
             <button class="chip-btn" id="btn-reseed">换一版构图</button>
           </div>
           <div class="dfm-mini" id="dfm-mini"></div>
+          <button class="btn-repair" id="btn-ai-repair">AI 诊断工艺公差并闭环自修复</button>
+          <div class="repair-box" id="ai-repair-box" style="display:none"></div>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading"><h2>AI 具象浮雕 → 水密 STL</h2><span>2.5D SCULPT</span></div>
+          <textarea id="sculpt-input" class="brief-input" style="min-height:52px" placeholder="一句话描述浮雕画面（如：江郎山三爿丹霞破云与金日、烂柯石梁仙弈、龙游石刻飞鸟）..."></textarea>
+          <div class="preset-chips" id="sculpt-presets"></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-primary" id="btn-gen-sculpt" style="flex:1">AI 生成具象浮雕并映射 3D</button>
+            <button class="chip-btn" id="btn-clear-sculpt" title="还原为纯参数化底纹浮雕">还原</button>
+          </div>
+          <div class="sculpt-preview-card" id="sculpt-preview-card" style="display:none">
+            <canvas id="sculpt-height-canvas" width="128" height="128"></canvas>
+            <div class="sculpt-info" id="sculpt-info"></div>
+          </div>
         </section>
 
         <section class="rail-section">
@@ -104,6 +144,36 @@
         </section>
       </aside>
     </main>
+  </div>
+  <!-- OpenRouter AI Settings Modal -->
+  <div class="modal-backdrop" id="ai-modal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>OpenRouter AI 引擎配置</h3>
+          <p>直连真实多模态大模型 · API Key 仅保存在本机浏览器 localStorage</p>
+        </div>
+        <button class="chip-btn" id="btn-ai-close">关闭</button>
+      </div>
+      <div class="modal-body">
+        <label class="modal-field">
+          <span>OpenRouter API Key</span>
+          <input type="password" id="input-ai-key" placeholder="sk-or-v1-..." autocomplete="off"/>
+        </label>
+        <label class="modal-field">
+          <span>推理与多模态模型</span>
+          <select id="select-ai-model" class="craft-select"></select>
+        </label>
+        <div class="modal-status" id="ai-test-status"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="chip-btn" id="btn-ai-clear">清除 Key</button>
+        <div style="display:flex;gap:8px">
+          <button class="chip-btn" id="btn-ai-test">测试连通性</button>
+          <button class="btn-primary" id="btn-ai-save" style="width:auto;padding:7px 16px">保存并启用</button>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="toast" id="toast"></div>
   <script type="module" src="./app.js"></script>

@@ -1,6 +1,6 @@
 {
   "schema": "quzhou-craft-techpack/v1",
-  "generatedAt": "2026-11-28T03:25:30.693Z",
+  "generatedAt": "2026-11-28T10:09:53.001Z",
   "designId": "QZ-NK-5128",
   "culturalDNA": {
     "primary": "南孔礼器",
@@ -113,9 +113,13 @@
       "volumeCm3": 24.98,
       "estimatedGramsPLA": 31,
       "estimatedGramsResin": 28.7,
-      "estimatedGramsWalnut": 16.5
+      "estimatedGramsWalnut": 16.5,
+      "reliefHeightMm": 1.65,
+      "minFeatureMm": 0.55,
+      "sculptTitle": "参数化文化底纹浮雕"
     }
   },
+  "culturalNarrative": null,
   "costTiers": {
     "moq100": {
       "qty": 100,

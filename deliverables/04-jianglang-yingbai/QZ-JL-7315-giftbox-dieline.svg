@@ -12,11 +12,13 @@
       <!-- Back Panel Editorial Info & Barcode -->
       <g transform="translate(332.00, 149.00)">
         <text x="0" y="6" font-family="'Noto Serif SC', serif" font-size="6.2" font-weight="700" fill="#2A4A4C">南孔造物 · 江郎莹白</text>
-        <text x="0" y="14" font-family="'Noto Sans SC', sans-serif" font-size="3.2" fill="#B44B3A">浙江衢州 · 江山江郎山世遗 & 柯城莹白瓷窑口</text>
+        <text x="0" y="14" font-family="'Noto Sans SC', sans-serif" font-size="3.2" fill="#B44B3A">浙江衢州 · 江山江郎山世遗 &amp; 柯城莹白瓷窑口</text>
         <line x1="0" y1="19" x2="74" y2="19" stroke="#2A4A4C" stroke-width="0.35" opacity="0.4"/>
         <text x="0" y="27" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="#2A4A4C" opacity="0.85">材质：350g 开化棉纹特种艺术纸 · FSC环保认证</text>
         <text x="0" y="33" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="#2A4A4C" opacity="0.85">工艺：4专色胶印 + 871C电化铝烫金 + 激凸压痕</text>
         <text x="0" y="39" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="#2A4A4C" opacity="0.85">编号：QZ-JL-7315 · 尺寸 95×95×105mm</text>
+        
+        
         <!-- EAN-13 Style Barcode Vector -->
         <g transform="translate(0, 62)">
           <rect x="0.00" y="0" width="0.9" height="12" fill="#2A4A4C"/><rect x="1.45" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="2.90" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="4.35" y="0" width="0.9" height="12" fill="#2A4A4C"/><rect x="5.80" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="7.25" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="8.70" y="0" width="0.9" height="12" fill="#2A4A4C"/><rect x="10.15" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="11.60" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="13.05" y="0" width="0.9" height="12" fill="#2A4A4C"/><rect x="14.50" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="15.95" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="17.40" y="0" width="0.9" height="12" fill="#2A4A4C"/><rect x="18.85" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="20.30" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="21.75" y="0" width="0.9" height="12" fill="#2A4A4C"/><rect x="23.20" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="24.65" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="26.10" y="0" width="0.9" height="12" fill="#2A4A4C"/><rect x="27.55" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="29.00" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="30.45" y="0" width="0.9" height="12" fill="#2A4A4C"/><rect x="31.90" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="33.35" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="34.80" y="0" width="0.9" height="12" fill="#2A4A4C"/><rect x="36.25" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="37.70" y="0" width="0.45" height="12" fill="#2A4A4C"/><rect x="39.15" y="0" width="0.9" height="12" fill="#2A4A4C"/>

@@ -150,6 +150,7 @@ function buildDeliverables() {
 function bundleStandaloneStudio() {
   const orderedFiles = [
     'src/core/quzhou-dna.js',
+    'src/core/ai-engine.js',
     'src/core/pattern-engine.js',
     'src/core/cad-dxf.js',
     'src/core/dieline-engine.js',
@@ -164,7 +165,7 @@ function bundleStandaloneStudio() {
     // Remove ES import lines
     src = src.replace(/^import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '');
     // Remove export keywords while preserving declarations
-    src = src.replace(/^export\s+(?=(const|let|var|function|class)\b)/gm, '');
+    src = src.replace(/^export\s+(?=(async\s+function|const|let|var|function|class)\b)/gm, '');
     return `/* ===== MODULE: ${rel} ===== */\n${src.trim()}`;
   });
 

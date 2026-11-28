@@ -1,6 +1,6 @@
 {
   "schema": "quzhou-craft-techpack/v1",
-  "generatedAt": "2026-11-28T03:25:30.718Z",
+  "generatedAt": "2026-11-28T10:09:53.027Z",
   "designId": "QZ-LY-6084",
   "culturalDNA": {
     "primary": "龙游石韵",
@@ -112,9 +112,13 @@
       "volumeCm3": 25.93,
       "estimatedGramsPLA": 32.1,
       "estimatedGramsResin": 29.8,
-      "estimatedGramsWalnut": 17.1
+      "estimatedGramsWalnut": 17.1,
+      "reliefHeightMm": 1.65,
+      "minFeatureMm": 0.55,
+      "sculptTitle": "参数化文化底纹浮雕"
     }
   },
+  "culturalNarrative": null,
   "costTiers": {
     "moq100": {
       "qty": 100,

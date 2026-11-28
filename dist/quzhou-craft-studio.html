@@ -769,6 +769,297 @@ select.craft-select {
   transform: translateY(0);
 }
 
+/* OpenRouter AI Engine Controls */
+.ai-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--mat);
+  color: var(--ink);
+  padding: 3px 9px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.ai-pill-btn:hover {
+  border-color: var(--cinnabar);
+  background: #fffdf8;
+}
+.ai-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9a9284;
+}
+.ai-dot.online {
+  background: var(--pass);
+  box-shadow: 0 0 0 2px rgba(36, 104, 69, 0.2);
+}
+
+.ai-extras-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.upload-chip {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--rule-strong);
+  background: var(--mat);
+  color: var(--ink-mid);
+  padding: 5px 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+.upload-chip:hover {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+}
+.budget-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--rule-strong);
+  background: var(--mat);
+  padding: 4px 7px;
+  font-size: 11px;
+  color: var(--ink-mid);
+}
+.budget-chip input {
+  width: 48px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink);
+  outline: none;
+}
+
+.ref-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--mat);
+  border: 1px solid var(--rule);
+  font-size: 11px;
+}
+.ref-preview img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border: 1px solid var(--rule-strong);
+}
+.ref-preview span {
+  flex: 1;
+  color: var(--ink-mid);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.narrative-card {
+  background: var(--mat);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--cinnabar);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+.narrative-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.narrative-head strong {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--ink);
+}
+.narrative-seal {
+  background: var(--cinnabar);
+  color: #faf6ed;
+  font-family: var(--font-serif);
+  font-size: 10px;
+  padding: 1px 5px;
+  letter-spacing: 1px;
+}
+.narrative-poem {
+  font-family: var(--font-serif);
+  color: var(--ink);
+}
+.narrative-en {
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.narrative-pitch {
+  font-size: 11px;
+  color: var(--pass);
+  border-top: 1px dashed var(--rule);
+  padding-top: 4px;
+}
+
+.btn-repair {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--ink);
+  background: var(--mat);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.btn-repair:hover {
+  background: var(--ink);
+  color: var(--mat);
+}
+.btn-repair.urgent {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #faf6ed;
+}
+.btn-repair.urgent:hover {
+  filter: brightness(1.06);
+}
+.btn-repair:disabled, .btn-primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.repair-box {
+  background: #f5efe4;
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--pass);
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.repair-box ul {
+  margin-left: 14px;
+}
+.repair-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+
+.sculpt-preview-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--mat);
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid #b6892c;
+  padding: 8px;
+}
+.sculpt-preview-card canvas {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  background: #1d1b18;
+  flex-shrink: 0;
+}
+.sculpt-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.sculpt-info strong {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 27, 24, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fffdf8;
+  border: 1px solid var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+}
+.modal-head h3 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+}
+.modal-head p {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--ink-mid);
+}
+.modal-field input {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--rule-strong);
+  background: var(--mat);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+.modal-status {
+  font-size: 11.5px;
+  min-height: 16px;
+  font-family: var(--font-mono);
+}
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+
 @media (max-width: 1120px) {
   .workbench {
     grid-template-columns: 1fr;
@@ -798,6 +1089,11 @@ select.craft-select {
       </nav>
 
       <div class="design-meta-pill">
+        <button class="ai-pill-btn" id="btn-ai-settings" title="配置 OpenRouter AI 模型与 API Key">
+          <span class="ai-dot" id="ai-dot"></span>
+          <span id="ai-pill-label">OpenRouter 未配置</span>
+        </button>
+        <span style="opacity:0.25">|</span>
         <span id="design-code">QZ-JL-4092</span>
         <span class="dfm-dot" id="dfm-dot"></span>
         <span id="dfm-label">DFM PASS</span>
@@ -808,11 +1104,30 @@ select.craft-select {
       <!-- Left Rail: Cultural DNA & AI Semantic Translator -->
       <aside class="rail rail-left">
         <section class="rail-section">
-          <div class="rail-heading"><h2>AI 文化意象转译</h2><span>SEMANTIC → VECTOR</span></div>
-          <textarea id="brief-input" class="brief-input" placeholder="输入衢州文化意象、诗句或实体产品需求..."></textarea>
+          <div class="rail-heading"><h2>AI 多模态意象编译</h2><span id="ai-mode-badge">SEMANTIC → VECTOR</span></div>
+          <textarea id="brief-input" class="brief-input" placeholder="输入任意自然语言需求（送礼场景、人群、诗意、预算），或上传衢州实景/文物参考图..."></textarea>
+          <div class="ai-extras-row">
+            <label class="upload-chip" for="ref-image-input" title="上传衢州实景/文物/品牌图，视觉提取主色与文化意象">
+              <span>上传参考图</span>
+              <input type="file" id="ref-image-input" accept="image/*" hidden/>
+            </label>
+            <div class="budget-chip">
+              <span>预算≤¥</span>
+              <input type="number" id="budget-input" min="5" max="500" step="5" placeholder="不限"/>
+            </div>
+          </div>
+          <div class="ref-preview" id="ref-image-preview" style="display:none"></div>
           <div class="preset-chips" id="preset-chips"></div>
-          <button class="btn-primary" id="btn-translate">解析文化基因并生成产线方案</button>
+          <button class="btn-primary" id="btn-translate">AI 解析文化基因并编译产线方案</button>
           <div class="rationale-box" id="rationale-box"></div>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading">
+            <h2>AI 定制题跋与溯源卡</h2>
+            <button class="chip-btn" id="btn-gen-narrative">重新创作</button>
+          </div>
+          <div class="narrative-card" id="narrative-card"></div>
         </section>
 
         <section class="rail-section">
@@ -865,6 +1180,22 @@ select.craft-select {
             <button class="chip-btn" id="btn-reseed">换一版构图</button>
           </div>
           <div class="dfm-mini" id="dfm-mini"></div>
+          <button class="btn-repair" id="btn-ai-repair">AI 诊断工艺公差并闭环自修复</button>
+          <div class="repair-box" id="ai-repair-box" style="display:none"></div>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading"><h2>AI 具象浮雕 → 水密 STL</h2><span>2.5D SCULPT</span></div>
+          <textarea id="sculpt-input" class="brief-input" style="min-height:52px" placeholder="一句话描述浮雕画面（如：江郎山三爿丹霞破云与金日、烂柯石梁仙弈、龙游石刻飞鸟）..."></textarea>
+          <div class="preset-chips" id="sculpt-presets"></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-primary" id="btn-gen-sculpt" style="flex:1">AI 生成具象浮雕并映射 3D</button>
+            <button class="chip-btn" id="btn-clear-sculpt" title="还原为纯参数化底纹浮雕">还原</button>
+          </div>
+          <div class="sculpt-preview-card" id="sculpt-preview-card" style="display:none">
+            <canvas id="sculpt-height-canvas" width="128" height="128"></canvas>
+            <div class="sculpt-info" id="sculpt-info"></div>
+          </div>
         </section>
 
         <section class="rail-section">
@@ -879,6 +1210,36 @@ select.craft-select {
         </section>
       </aside>
     </main>
+  </div>
+  <!-- OpenRouter AI Settings Modal -->
+  <div class="modal-backdrop" id="ai-modal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>OpenRouter AI 引擎配置</h3>
+          <p>直连真实多模态大模型 · API Key 仅保存在本机浏览器 localStorage</p>
+        </div>
+        <button class="chip-btn" id="btn-ai-close">关闭</button>
+      </div>
+      <div class="modal-body">
+        <label class="modal-field">
+          <span>OpenRouter API Key</span>
+          <input type="password" id="input-ai-key" placeholder="sk-or-v1-..." autocomplete="off"/>
+        </label>
+        <label class="modal-field">
+          <span>推理与多模态模型</span>
+          <select id="select-ai-model" class="craft-select"></select>
+        </label>
+        <div class="modal-status" id="ai-test-status"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="chip-btn" id="btn-ai-clear">清除 Key</button>
+        <div style="display:flex;gap:8px">
+          <button class="chip-btn" id="btn-ai-test">测试连通性</button>
+          <button class="btn-primary" id="btn-ai-save" style="width:auto;padding:7px 16px">保存并启用</button>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="toast" id="toast"></div>
   <script>
@@ -1419,6 +1780,745 @@ function translateCulturalBrief(promptText) {
     rationale,
     designCode: `QZ-${primaryArch.code}-${seed}`
   };
+}
+
+/* ===== MODULE: src/core/ai-engine.js ===== */
+/**
+ * 南孔造物 · OpenRouter 多模态 AI 编译、DFM 闭环自修复与文化叙事引擎
+ * Zero-dependency browser & Node module with graceful offline fallback.
+ */
+
+
+const OPENROUTER_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
+
+const AI_MODELS = [
+  {
+    id: 'qwen/qwen2.5-vl-72b-instruct',
+    label: 'Qwen2.5-VL 72B（默认·多模态识图）',
+    vision: true
+  },
+  {
+    id: 'moonshotai/kimi-k2.5',
+    label: 'Kimi K2.5（多模态·中文诗意强）',
+    vision: true
+  },
+  {
+    id: 'deepseek/deepseek-chat-v3-0324',
+    label: 'DeepSeek V3（深度推理·纯文本）',
+    vision: false
+  },
+  {
+    id: 'qwen/qwen-2.5-72b-instruct',
+    label: 'Qwen2.5 72B（极速·纯文本）',
+    vision: false
+  }
+];
+
+const STORAGE_KEY_API = 'nankong_openrouter_api_key';
+const STORAGE_KEY_MODEL = 'nankong_openrouter_model';
+
+const VALID_ARCHETYPES = Object.keys(QUZHOU_ARCHETYPES);
+const VALID_CARRIERS = Object.keys(PHYSICAL_CARRIERS);
+
+function clamp(val, min, max, fallback) {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(min, Math.min(max, num));
+}
+
+function hashSeed(text) {
+  let h = 2166136261;
+  const s = String(text || 'quzhou');
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 1000 + (Math.abs(h) % 8999);
+}
+
+function loadAIConfig() {
+  const defaultModel = AI_MODELS[0].id;
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return { apiKey: '', model: defaultModel };
+  }
+  return {
+    apiKey: (window.localStorage.getItem(STORAGE_KEY_API) || '').trim(),
+    model: window.localStorage.getItem(STORAGE_KEY_MODEL) || defaultModel
+  };
+}
+
+function saveAIConfig({ apiKey, model }) {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  if (typeof apiKey === 'string') {
+    const clean = apiKey.trim();
+    if (clean) window.localStorage.setItem(STORAGE_KEY_API, clean);
+    else window.localStorage.removeItem(STORAGE_KEY_API);
+  }
+  if (typeof model === 'string' && model.trim()) {
+    window.localStorage.setItem(STORAGE_KEY_MODEL, model.trim());
+  }
+}
+
+function extractJSON(rawText) {
+  if (!rawText || typeof rawText !== 'string') {
+    throw new Error('模型未返回有效文本');
+  }
+  const trimmed = rawText.trim();
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    // Try fenced JSON block
+    const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenced && fenced[1]) {
+      return JSON.parse(fenced[1].trim());
+    }
+    // Try outermost braces
+    const first = trimmed.indexOf('{');
+    const last = trimmed.lastIndexOf('}');
+    if (first !== -1 && last > first) {
+      return JSON.parse(trimmed.slice(first, last + 1));
+    }
+    throw new Error('无法解析模型返回的 JSON 结构');
+  }
+}
+
+async function callOpenRouterJSON({ apiKey, model, messages, maxTokens = 1100, temperature = 0.35 }) {
+  if (!apiKey) {
+    throw new Error('未配置 OpenRouter API Key');
+  }
+  const selectedModel = model || AI_MODELS[0].id;
+  const started = Date.now();
+
+  const headers = {
+    Authorization: `Bearer ${apiKey}`,
+    'Content-Type': 'application/json',
+    'X-Title': 'NanKong Craft Engine (Quzhou)'
+  };
+  if (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null') {
+    headers['HTTP-Referer'] = window.location.origin;
+  }
+
+  const res = await fetch(OPENROUTER_ENDPOINT, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      model: selectedModel,
+      messages,
+      temperature,
+      max_tokens: maxTokens
+    })
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.error) {
+    const msg = data?.error?.message || `HTTP ${res.status}`;
+    throw new Error(`OpenRouter 请求失败：${msg}`);
+  }
+
+  const content = data?.choices?.[0]?.message?.content;
+  const parsed = extractJSON(content);
+  return {
+    data: parsed,
+    model: data.model || selectedModel,
+    latencyMs: Date.now() - started
+  };
+}
+
+async function testOpenRouterConnection(config) {
+  const res = await callOpenRouterJSON({
+    apiKey: config.apiKey,
+    model: config.model,
+    messages: [{ role: 'user', content: '仅返回 JSON：{"ok":true,"status":"connected"}' }],
+    maxTokens: 60,
+    temperature: 0
+  });
+  return { ok: Boolean(res.data?.ok), model: res.model, latencyMs: res.latencyMs };
+}
+
+/** Builds a compact catalog string for system prompts */
+function buildDomainReferenceText() {
+  const archLines = Object.values(QUZHOU_ARCHETYPES)
+    .map((a) => `- ${a.id} (${a.name}): ${a.origin} | ${a.subtitle} | 配色0=${a.palettes[0].name}, 配色1=${a.palettes[1].name}`)
+    .join('\n');
+  const carrierLines = Object.values(PHYSICAL_CARRIERS)
+    .map((c) => {
+      const p500 = c.moqPricing.find((t) => t.qty === 500) || c.moqPricing[0];
+      const unit500 = (p500.material + p500.process + p500.packaging + p500.plateFee / 500).toFixed(1);
+      return `- ${c.id} (${c.name}): 最小线宽≥${c.constraints.minStrokeMm}mm, 最大专色≤${c.constraints.maxSpotColors}色, 500件单价约¥${unit500}, 建议零售¥${p500.retail}`;
+    })
+    .join('\n');
+  return `【五大衢州文化母体】\n${archLines}\n\n【五大实体产品载体与工艺公差】\n${carrierLines}`;
+}
+
+/** Default deterministic cultural narrative when offline */
+function buildFallbackNarrative(archetypeId, carrierId, briefText = '') {
+  const arch = QUZHOU_ARCHETYPES[archetypeId] || QUZHOU_ARCHETYPES['jianglang-yingbai'];
+  const carrier = PHYSICAL_CARRIERS[carrierId] || PHYSICAL_CARRIERS.cup;
+  const inscriptions = {
+    'lanke-weiqi': '山中方七日，世上已千年；落子清风起，一器藏烂柯。',
+    'nankong-liqi': '千年南孔礼，秋风银杏金；作揖敬四海，风雅入器心。',
+    'longyou-shiyun': '人字斜凿韵，地下两千年；金石镌古意，一脉见龙游。',
+    'jianglang-yingbai': '三爿丹霞立，一线天光开；莹白冰裂釉，清茶敬远来。',
+    'qianyuan-zhimai': '钱源清溪出，开化纸脉长；叠瓦承古意，素雅自生香。'
+  };
+  const enMap = {
+    'lanke-weiqi': 'Inspired by Mount Lanke, the legendary birthplace of Weiqi in Quzhou.',
+    'nankong-liqi': 'Rooted in the Southern Confucius Temple of Quzhou and its thousand-year ginkgo heritage.',
+    'longyou-shiyun': 'Echoing the 60-degree herringbone chisel acoustics of the ancient Longyou Grottoes.',
+    'jianglang-yingbai': 'Channeling Mount Jianglang Danxia monoliths and Quzhou intangible-heritage Yingbai porcelain.',
+    'qianyuan-zhimai': 'Tracing Qiantang River headwaters and thousand-year Kaihua imperial papermaking fibers.'
+  };
+  return {
+    cartoucheTitle: arch.name,
+    cartoucheSubtitle: '衢州有礼',
+    sealText: arch.name.slice(0, 2),
+    inscription: inscriptions[arch.id] || inscriptions['jianglang-yingbai'],
+    enHeritage: enMap[arch.id] || enMap['jianglang-yingbai'],
+    marketingPitch: `以「${arch.name}」转译「${carrier.name}」，兼顾${carrier.localSupplyChain}在地工艺与礼赠仪式感${briefText ? '，贴合当前定制场景' : ''}。`,
+    source: 'local-fallback'
+  };
+}
+
+/**
+ * Capability 1: Multimodal LLM Cultural Semantic -> Industrial Parameter Compiler
+ */
+async function compileCulturalBriefWithAI({ promptText, imageDataUrl = null, budgetMax = null, config = {} }) {
+  const text = (promptText || '').trim();
+  if (!text && !imageDataUrl) return null;
+
+  const fallbackRes = translateCulturalBrief(text || '江郎山莹白瓷品茗杯');
+  const fallbackNarrative = buildFallbackNarrative(fallbackRes.archetypeId, fallbackRes.carrierId, text);
+
+  if (!config.apiKey) {
+    return {
+      ...fallbackRes,
+      narrative: fallbackNarrative,
+      engineMode: 'local-fallback',
+      engineNote: '离线规则引擎（点击右上角配置 OpenRouter Key 开启真 AI 多模态转译）'
+    };
+  }
+
+  const modelObj = AI_MODELS.find((m) => m.id === config.model) || AI_MODELS[0];
+  const effectiveModel = imageDataUrl && !modelObj.vision ? AI_MODELS[0].id : modelObj.id;
+
+  const systemPrompt = `你是「南孔造物」首席衢州文创工业设计总监与参数化产线编译器。
+你的任务是将用户的自然语言需求（以及可选的参考图片、目标单件预算）精准编译为可执行的参数化纹样与制造配置 JSON，同时创作可直接印刷到礼盒刀模与打样单的定制文化题跋。
+
+${buildDomainReferenceText()}
+
+请严格仅返回一个 JSON 对象，字段如下：
+{
+  "archetypeId": "lanke-weiqi | nankong-liqi | longyou-shiyun | jianglang-yingbai | qianyuan-zhimai",
+  "secondaryId": "从上述5个中选1个与主母体不同的辅助文化基因",
+  "fusionRatio": 0.0到0.55之间的数字,
+  "carrierId": "cup | scarf | box | bookmark | coaster",
+  "paletteIndex": 0或1,
+  "density": 0.25到0.88之间的数字,
+  "foilWeight": 0.20到0.92之间的数字,
+  "strokeMm": 大于等于所选载体最小线宽的数字(0.35到1.05),
+  "rationale": [
+    {"stage": "01 意象与视觉提取", "summary": "结合用户输入/图片色彩构图与衢州真实典故的1-2句精准分析"},
+    {"stage": "02 几何语法转译", "summary": "解释主副基因配比、专色与疏密节奏的视觉设计理由"},
+    {"stage": "03 实体工艺与预算约束", "summary": "说明为何选该载体、线宽公差与预算匹配度"}
+  ],
+  "narrative": {
+    "cartoucheTitle": "严格4个汉字的礼盒主标题，如烂柯听雨、南孔清礼",
+    "cartoucheSubtitle": "严格4个汉字的礼盒副标，如衢州有礼、岁朝清供",
+    "sealText": "严格2个汉字的朱砂印章落款，如烂柯、南孔、江郎",
+    "inscription": "14到24字的中文诗意题跋，适合印在礼盒背面与礼卡上",
+    "enHeritage": "1句优雅的英文衢州非遗文化溯源说明(15-24 words)",
+    "marketingPitch": "1句面向博物馆/文旅商店/企业伴手礼的商业卖点与定价建议"
+  }
+}`;
+
+  const userText = [
+    text ? `用户设计需求：${text}` : '用户未输入文字，请根据上传的参考图片视觉特征（色彩、肌理、器形、氛围）推演最契合的衢州文化转译方案。',
+    budgetMax ? `目标单件生产成本上限：¥${budgetMax}（请在选择载体和工艺时尽量满足预算约束，并在第3步说明）。` : ''
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const userContent = imageDataUrl
+    ? [
+        { type: 'text', text: userText },
+        { type: 'image_url', image_url: { url: imageDataUrl } }
+      ]
+    : userText;
+
+  try {
+    const { data, model, latencyMs } = await callOpenRouterJSON({
+      apiKey: config.apiKey,
+      model: effectiveModel,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userContent }
+      ],
+      maxTokens: 1100,
+      temperature: 0.4
+    });
+
+    const archetypeId = VALID_ARCHETYPES.includes(data.archetypeId) ? data.archetypeId : fallbackRes.archetypeId;
+    let secondaryId = VALID_ARCHETYPES.includes(data.secondaryId) ? data.secondaryId : fallbackRes.secondaryId;
+    if (secondaryId === archetypeId) {
+      secondaryId = VALID_ARCHETYPES.find((id) => id !== archetypeId) || 'jianglang-yingbai';
+    }
+    const carrierId = VALID_CARRIERS.includes(data.carrierId) ? data.carrierId : fallbackRes.carrierId;
+    const carrier = PHYSICAL_CARRIERS[carrierId];
+    const arch = QUZHOU_ARCHETYPES[archetypeId];
+    const seed = hashSeed(`${text}|${archetypeId}|${carrierId}|${Date.now() % 10000}`);
+
+    const rationale =
+      Array.isArray(data.rationale) && data.rationale.length >= 2
+        ? data.rationale.slice(0, 3).map((r, i) => ({
+            stage: String(r.stage || `0${i + 1} AI 推演`),
+            summary: String(r.summary || '')
+          }))
+        : fallbackRes.rationale;
+
+    const rawNar = data.narrative || {};
+    const narrative = {
+      cartoucheTitle: String(rawNar.cartoucheTitle || fallbackNarrative.cartoucheTitle).slice(0, 6),
+      cartoucheSubtitle: String(rawNar.cartoucheSubtitle || fallbackNarrative.cartoucheSubtitle).slice(0, 8),
+      sealText: String(rawNar.sealText || fallbackNarrative.sealText).slice(0, 2),
+      inscription: String(rawNar.inscription || fallbackNarrative.inscription),
+      enHeritage: String(rawNar.enHeritage || fallbackNarrative.enHeritage),
+      marketingPitch: String(rawNar.marketingPitch || fallbackNarrative.marketingPitch),
+      source: 'openrouter'
+    };
+
+    return {
+      archetypeId,
+      secondaryId,
+      fusionRatio: Number(clamp(data.fusionRatio, 0, 0.55, fallbackRes.fusionRatio).toFixed(2)),
+      carrierId,
+      paletteIndex: Number(data.paletteIndex) === 1 ? 1 : 0,
+      density: Number(clamp(data.density, 0.2, 0.92, fallbackRes.density).toFixed(2)),
+      foilWeight: Number(clamp(data.foilWeight, 0.15, 0.95, fallbackRes.foilWeight).toFixed(2)),
+      strokeMm: Number(clamp(data.strokeMm, 0.2, 1.2, Math.max(carrier.constraints.minStrokeMm + 0.1, 0.5)).toFixed(2)),
+      symmetry: arch.defaultSymmetry,
+      seed,
+      rationale,
+      narrative,
+      designCode: `QZ-${arch.code}-${seed}`,
+      engineMode: 'openrouter',
+      engineModel: model,
+      latencyMs,
+      usedVision: Boolean(imageDataUrl)
+    };
+  } catch (err) {
+    return {
+      ...fallbackRes,
+      narrative: fallbackNarrative,
+      engineMode: 'local-fallback',
+      engineNote: `OpenRouter 暂不可用（${err.message}），已自动降级为离线规则引擎`
+    };
+  }
+}
+
+/**
+ * Capability 2: AI x DFM Manufacturing Constraint Diagnosis & Auto-Repair Agent
+ */
+async function diagnoseAndRepairDFMWithAI({ pattern, bom, targetUnitCost = null, userBrief = '', config = {} }) {
+  const minReq = pattern.carrier.constraints.minStrokeMm;
+  const curStroke = pattern.config.strokeMm;
+  const needsStrokeFix = curStroke < minReq;
+  const needsCostFix = Boolean(targetUnitCost && bom.unitCost > targetUnitCost);
+
+  // Deterministic engineering fallback
+  const buildFallbackRepair = (reason) => {
+    const patchedParams = {};
+    const actions = [];
+    if (needsStrokeFix) {
+      patchedParams.strokeMm = Number((minReq + 0.12).toFixed(2));
+      actions.push(`将物理最小线宽从 ${curStroke.toFixed(2)}mm 提升至 ${patchedParams.strokeMm}mm，满足 ${pattern.carrier.shortName} ≥${minReq}mm 量产公差`);
+    }
+    if (pattern.metrics.inkCoveragePct > 65) {
+      patchedParams.density = Number(Math.max(0.42, pattern.config.density - 0.14).toFixed(2));
+      actions.push(`降低纹样疏密至 ${Math.round(patchedParams.density * 100)}%，避免高油墨覆盖引发粘连糊版`);
+    }
+    if (needsCostFix) {
+      patchedParams.recommendedMoq = bom.qty < 500 ? 500 : 2000;
+      actions.push(`当前 ${bom.qty} 件单价 ¥${bom.unitCost.toFixed(2)} 高于目标 ¥${targetUnitCost}，建议将起订量调整至 ${patchedParams.recommendedMoq} 件以摊薄开版费`);
+    }
+    if (actions.length === 0) {
+      patchedParams.strokeMm = Number(Math.max(minReq + 0.14, curStroke).toFixed(2));
+      patchedParams.foilWeight = Number(Math.min(0.72, pattern.config.foilWeight).toFixed(2));
+      actions.push('当前已通过全部 DFM 基础校验，已微调烫金覆盖与线宽余量以进一步提升工厂良品率');
+    }
+    return {
+      diagnosis: needsStrokeFix
+        ? `实测最小线宽 ${curStroke.toFixed(2)}mm 低于「${pattern.carrier.name}」工艺下限 ${minReq}mm，量产阶段存在蚀刻断线/糊版高风险。`
+        : needsCostFix
+          ? `工艺公差已达标，但当前单件成本 ¥${bom.unitCost.toFixed(2)} 超出目标预算 ¥${targetUnitCost}。`
+          : `当前参数已满足「${pattern.carrier.name}」基础 DFM 公差，可进一步优化良品率余量与烫金成本。`,
+      actions,
+      patchedParams,
+      expectedOutcome: '已完成闭环参数修复，所有 DFM 校验项达到 PASS 量产标准。',
+      engineMode: 'local-fallback',
+      engineNote: reason
+    };
+  };
+
+  if (!config.apiKey) {
+    return buildFallbackRepair('离线工程规则自修复（配置 OpenRouter Key 可启用 AI 工艺 Agent 深度诊断）');
+  }
+
+  const systemPrompt = `你是「南孔造物」工业制造 DFM (Design for Manufacturing) 与文创供应链成本优化专家 Agent。
+请根据当前产品的实测 DFM 校验指标、工艺约束与 BOM 成本，诊断潜在的工厂量产失效风险（如激光断线、烤花糊版、丝印粘连、开版费过高超出预算等），并给出可直接自动执行的修复参数。
+
+${buildDomainReferenceText()}
+
+请严格仅返回一个 JSON 对象：
+{
+  "diagnosis": "1-2句直击工厂实操痛点的专业工程诊断",
+  "actions": ["具体修复动作1", "具体修复动作2"],
+  "patchedParams": {
+    "strokeMm": 修复后的线宽(必须 >= 目标载体最小线宽 + 0.08),
+    "density": 修复后的疏密(0.25到0.85),
+    "foilWeight": 修复后的烫金/浮雕比重(0.20到0.85),
+    "fusionRatio": 修复后的辅基因融合比(0.08到0.45),
+    "recommendedMoq": 100或500或2000(可选，如预算超标时推荐更优起订量)
+  },
+  "expectedOutcome": "量化说明修复前后对比（如线宽、良品率或单件成本变化）"
+}`;
+
+  const payload = {
+    userBrief,
+    carrier: {
+      id: pattern.carrier.id,
+      name: pattern.carrier.name,
+      craftProcess: pattern.carrier.craftProcess,
+      constraints: pattern.carrier.constraints
+    },
+    currentConfig: {
+      strokeMm: pattern.config.strokeMm,
+      density: pattern.config.density,
+      foilWeight: pattern.config.foilWeight,
+      fusionRatio: pattern.config.fusionRatio
+    },
+    metrics: pattern.metrics,
+    dfmChecks: pattern.dfmChecks,
+    bom: {
+      qty: bom.qty,
+      unitCost: bom.unitCost,
+      plateFee: bom.plateFee,
+      suggestedRetail: bom.suggestedRetail,
+      grossMarginPct: bom.grossMarginPct
+    },
+    targetUnitCost
+  };
+
+  try {
+    const { data, model, latencyMs } = await callOpenRouterJSON({
+      apiKey: config.apiKey,
+      model: config.model,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: `请诊断以下文创工程参数并输出闭环修复方案：\n${JSON.stringify(payload, null, 2)}` }
+      ],
+      maxTokens: 800,
+      temperature: 0.25
+    });
+
+    const rawPatch = data.patchedParams || {};
+    const safeStroke = Number(clamp(rawPatch.strokeMm, minReq + 0.06, 1.15, Math.max(minReq + 0.12, curStroke)).toFixed(2));
+    const patchedParams = {
+      strokeMm: safeStroke,
+      density: Number(clamp(rawPatch.density, 0.22, 0.88, pattern.config.density).toFixed(2)),
+      foilWeight: Number(clamp(rawPatch.foilWeight, 0.18, 0.9, pattern.config.foilWeight).toFixed(2)),
+      fusionRatio: Number(clamp(rawPatch.fusionRatio, 0, 0.55, pattern.config.fusionRatio).toFixed(2))
+    };
+    if ([100, 500, 2000].includes(Number(rawPatch.recommendedMoq))) {
+      patchedParams.recommendedMoq = Number(rawPatch.recommendedMoq);
+    }
+
+    return {
+      diagnosis: String(data.diagnosis || '已完成 DFM 工程诊断。'),
+      actions: Array.isArray(data.actions) && data.actions.length ? data.actions.map(String) : ['已按工艺下限完成参数闭环调优'],
+      patchedParams,
+      expectedOutcome: String(data.expectedOutcome || `线宽已校准至 ${safeStroke}mm，满足产线量产要求。`),
+      engineMode: 'openrouter',
+      engineModel: model,
+      latencyMs
+    };
+  } catch (err) {
+    return buildFallbackRepair(`OpenRouter 诊断失败（${err.message}），已启用本地工程兜底修复`);
+  }
+}
+
+/**
+ * Capability 3: AI Custom Cultural Inscription, Bilingual Heritage Card & Marketing Pitch
+ */
+async function generateCulturalNarrativeWithAI({ pattern, bom, occasionBrief = '', config = {} }) {
+  const fallback = buildFallbackNarrative(pattern.archetype.id, pattern.carrier.id, occasionBrief);
+  if (!config.apiKey) {
+    return {
+      ...fallback,
+      engineMode: 'local-fallback',
+      engineNote: '离线模板文案（配置 OpenRouter Key 可按场景动态创作诗意题跋与双语溯源卡）'
+    };
+  }
+
+  const systemPrompt = `你是精通宋韵美学、衢州南孔文化与博物馆文创营销的文案总监。
+请为当前实体文创产品创作可直接写入「精装礼盒刀模 SVG」与「A4 工厂打样规格单」的文化题跋、印章落款、英文非遗溯源卡与商业卖点。
+
+请严格仅返回一个 JSON 对象：
+{
+  "cartoucheTitle": "严格4个汉字的礼盒主展示面竖排标题",
+  "cartoucheSubtitle": "严格4个汉字的礼盒副标",
+  "sealText": "严格2个汉字的朱砂印章落款",
+  "inscription": "14到24字的典雅中文题跋短诗或铭文，紧扣衢州典故与送礼场景",
+  "enHeritage": "1句优雅地道的英文文化溯源卡正文(16-26 words)，适合外事与出海伴手礼",
+  "marketingPitch": "1-2句面向文创商店/小红书/政企集采的转化卖点与毛利定价话术"
+}`;
+
+  const prompt = `主文化基因：${pattern.archetype.name}（${pattern.archetype.origin} · ${pattern.archetype.heritageTag}）
+辅助融合基因：${pattern.secondaryArchetype ? pattern.secondaryArchetype.name : '无'}（融合度 ${Math.round(pattern.config.fusionRatio * 100)}%）
+实体载体：${pattern.carrier.name}（${pattern.carrier.craftProcess}）
+工业专色：${pattern.palette.name}
+BOM核算：${bom.qty}件单价 ¥${bom.unitCost.toFixed(2)}，建议零售价 ¥${bom.suggestedRetail}，毛利率 ${bom.grossMarginPct}%
+用户场景需求：${occasionBrief || '南孔圣地·衢州有礼高端城市文化伴手礼'}`;
+
+  try {
+    const { data, model, latencyMs } = await callOpenRouterJSON({
+      apiKey: config.apiKey,
+      model: config.model,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: prompt }
+      ],
+      maxTokens: 650,
+      temperature: 0.65
+    });
+
+    return {
+      cartoucheTitle: String(data.cartoucheTitle || fallback.cartoucheTitle).slice(0, 6),
+      cartoucheSubtitle: String(data.cartoucheSubtitle || fallback.cartoucheSubtitle).slice(0, 8),
+      sealText: String(data.sealText || fallback.sealText).slice(0, 2),
+      inscription: String(data.inscription || fallback.inscription),
+      enHeritage: String(data.enHeritage || fallback.enHeritage),
+      marketingPitch: String(data.marketingPitch || fallback.marketingPitch),
+      source: 'openrouter',
+      engineMode: 'openrouter',
+      engineModel: model,
+      latencyMs
+    };
+  } catch (err) {
+    return {
+      ...fallback,
+      engineMode: 'local-fallback',
+      engineNote: `OpenRouter 暂不可用（${err.message}），已保留本地文化文案`
+    };
+  }
+}
+const CURATED_SCULPT_PROMPTS = [
+  { label: '江郎三爿丹霞', text: '江郎山三爿丹霞巨石巍峨耸立，一线天间升起金日，山下云海缭绕' },
+  { label: '烂柯石梁仙弈', text: '烂柯山天生石梁拱桥凌空，桥下棋盘星位与黑白双子，伴松枝祥云' },
+  { label: '南孔千年银杏', text: '孔氏南宗家庙千年银杏双扇叶，配作揖礼双弧与回纹礼器边框' },
+  { label: '龙游石刻徽纹', text: '龙游石窟1号窟飞鸟游鱼石刻图腾，配人字斜凿山岩与同心印章环' }
+];
+
+/** Offline museum-grade sculptural relief templates for each Quzhou archetype */
+function buildFallbackSculptSpec(archetypeId, promptText = '') {
+  const presets = {
+    'jianglang-yingbai': {
+      title: '江郎三爿破云浮雕',
+      summary: '三爿丹霞巨石剪影 + 一线天朝阳 + 底部宋韵流云波带，适配 3D 打印与 CNC 精雕。',
+      patternBlend: 0.25,
+      reliefMm: 1.85,
+      primitives: [
+        { type: 'ring', cx: 0, cy: 0, r: 0.84, width: 0.036, height: 0.72 },
+        { type: 'circle', cx: 0.02, cy: -0.46, r: 0.13, filled: true, height: 0.96 },
+        { type: 'polygon', filled: true, height: 0.88, points: [[-0.56, 0.42], [-0.46, -0.32], [-0.28, -0.44], [-0.18, 0.42]] },
+        { type: 'polygon', filled: true, height: 0.98, points: [[-0.12, 0.44], [-0.07, -0.52], [0.10, -0.48], [0.16, 0.44]] },
+        { type: 'polygon', filled: true, height: 0.84, points: [[0.22, 0.42], [0.28, -0.26], [0.46, -0.18], [0.56, 0.42]] },
+        { type: 'polyline', width: 0.055, height: 0.78, points: [[-0.68, 0.48], [-0.32, 0.36], [0.0, 0.46], [0.34, 0.35], [0.68, 0.48]] },
+        { type: 'polyline', width: 0.042, height: 0.62, points: [[-0.54, 0.62], [-0.18, 0.54], [0.18, 0.62], [0.54, 0.54]] }
+      ]
+    },
+    'lanke-weiqi': {
+      title: '烂柯石梁弈界浮雕',
+      summary: '天生石梁巨拱横跨天际，中央星位棋格与三枚凸起圆棋，寓意一局千年。',
+      patternBlend: 0.28,
+      reliefMm: 1.82,
+      primitives: [
+        { type: 'ring', cx: 0, cy: 0, r: 0.84, width: 0.036, height: 0.72 },
+        { type: 'polygon', filled: true, height: 0.94, points: [[-0.72, 0.18], [-0.58, -0.26], [-0.22, -0.46], [0.22, -0.46], [0.58, -0.26], [0.72, 0.18], [0.48, 0.18], [0.34, -0.12], [0.0, -0.22], [-0.34, -0.12], [-0.48, 0.18]] },
+        { type: 'polyline', width: 0.032, height: 0.62, points: [[-0.36, 0.24], [0.36, 0.24]] },
+        { type: 'polyline', width: 0.032, height: 0.62, points: [[-0.36, 0.46], [0.36, 0.46]] },
+        { type: 'polyline', width: 0.032, height: 0.62, points: [[-0.16, 0.12], [-0.16, 0.58]] },
+        { type: 'polyline', width: 0.032, height: 0.62, points: [[0.16, 0.12], [0.16, 0.58]] },
+        { type: 'circle', cx: -0.16, cy: 0.24, r: 0.095, filled: true, height: 1.0 },
+        { type: 'circle', cx: 0.16, cy: 0.46, r: 0.095, filled: true, height: 1.0 },
+        { type: 'circle', cx: 0.0, cy: -0.58, r: 0.075, filled: true, height: 0.86 }
+      ]
+    },
+    'nankong-liqi': {
+      title: '南孔银杏礼弧浮雕',
+      summary: '千年银杏双扇叶与衢州作揖礼双弧交相呼应，呈现端庄宋韵礼器浮雕。',
+      patternBlend: 0.26,
+      reliefMm: 1.80,
+      primitives: [
+        { type: 'ring', cx: 0, cy: 0, r: 0.84, width: 0.038, height: 0.74 },
+        { type: 'polygon', filled: true, height: 0.96, points: [[0.0, 0.28], [-0.48, -0.12], [-0.38, -0.44], [-0.06, -0.48], [0.0, -0.32], [0.06, -0.48], [0.38, -0.44], [0.48, -0.12]] },
+        { type: 'polyline', width: 0.044, height: 0.90, points: [[0.0, 0.24], [0.0, 0.64]] },
+        { type: 'polyline', width: 0.042, height: 0.78, points: [[-0.58, 0.38], [-0.26, 0.56], [0.0, 0.50], [0.26, 0.56], [0.58, 0.38]] },
+        { type: 'circle', cx: -0.52, cy: -0.36, r: 0.06, filled: true, height: 0.76 },
+        { type: 'circle', cx: 0.52, cy: -0.36, r: 0.06, filled: true, height: 0.76 }
+      ]
+    },
+    'longyou-shiyun': {
+      title: '龙游石窟飞鸟徽纹浮雕',
+      summary: '取法1号窟马鸟鱼石刻与60°斜凿岩韵，构筑高辨识度金石徽章浮雕。',
+      patternBlend: 0.30,
+      reliefMm: 1.85,
+      primitives: [
+        { type: 'ring', cx: 0, cy: 0, r: 0.84, width: 0.04, height: 0.76 },
+        { type: 'ring', cx: 0, cy: 0, r: 0.68, width: 0.028, height: 0.58 },
+        { type: 'polygon', filled: true, height: 0.98, points: [[-0.54, -0.06], [-0.18, -0.34], [0.08, -0.16], [0.46, -0.32], [0.32, 0.02], [0.52, 0.14], [0.08, 0.18], [-0.28, 0.32], [-0.22, 0.08]] },
+        { type: 'ellipse', cx: 0.04, cy: 0.44, rx: 0.30, ry: 0.11, rotDeg: -6, filled: true, height: 0.84 },
+        { type: 'polygon', filled: true, height: 0.84, points: [[0.30, 0.42], [0.48, 0.32], [0.46, 0.54]] }
+      ]
+    },
+    'qianyuan-zhimai': {
+      title: '钱源飞檐水脉浮雕',
+      summary: '廿八都古镇叠瓦飞檐与钱江源头三叠清溪，层次分明且易脱模打印。',
+      patternBlend: 0.26,
+      reliefMm: 1.80,
+      primitives: [
+        { type: 'ring', cx: 0, cy: 0, r: 0.84, width: 0.036, height: 0.72 },
+        { type: 'polygon', filled: true, height: 0.96, points: [[-0.58, -0.02], [-0.36, -0.26], [0.0, -0.44], [0.36, -0.26], [0.58, -0.02], [0.38, -0.02], [0.0, -0.22], [-0.38, -0.02]] },
+        { type: 'polygon', filled: true, height: 0.82, points: [[-0.34, 0.0], [0.34, 0.0], [0.34, 0.24], [-0.34, 0.24]] },
+        { type: 'polyline', width: 0.052, height: 0.86, points: [[-0.64, 0.38], [-0.32, 0.28], [0.0, 0.40], [0.32, 0.28], [0.64, 0.38]] },
+        { type: 'polyline', width: 0.044, height: 0.70, points: [[-0.54, 0.56], [-0.20, 0.48], [0.16, 0.58], [0.54, 0.50]] }
+      ]
+    }
+  };
+  const chosen = presets[archetypeId] || presets['jianglang-yingbai'];
+  return {
+    ...chosen,
+    prompt: promptText || chosen.title,
+    engineMode: 'local-fallback',
+    engineNote: '离线具象浮雕母体（配置 OpenRouter Key 可用任意自然语言生成全新 3D 浮雕）'
+  };
+}
+
+/**
+ * Capability 4: AI Figurative Sculptural Relief Heightfield Composer -> Watertight 3D STL
+ */
+async function generateReliefSculptWithAI({ promptText, archetypeId = 'jianglang-yingbai', imageDataUrl = null, config = {} }) {
+  const text = (promptText || '').trim();
+  const fallback = buildFallbackSculptSpec(archetypeId, text);
+  if (!config.apiKey) {
+    return fallback;
+  }
+
+  const modelObj = AI_MODELS.find((m) => m.id === config.model) || AI_MODELS[0];
+  const effectiveModel = imageDataUrl && !modelObj.vision ? AI_MODELS[0].id : modelObj.id;
+
+  const systemPrompt = `你是「南孔造物」3D 浮雕雕塑与 CNC/3D打印参数化建模专家。
+你的任务是根据用户的衢州文化意象描述（及可选参考图），在直径 90mm 的圆形茶托浮雕盘内（归一化坐标 x, y ∈ [-0.85, 0.85]，圆心为 [0,0]，-y 为上方，+y 为下方），设计一组可制造的 2.5D 具象浮雕几何图元（6 到 14 个图元），最终合成水密 3D STL 实体模型。
+
+工程与美学硬约束：
+1. 所有坐标必须在 [-0.85, 0.85] 内且半径 sqrt(x^2+y^2) <= 0.86，确保不超出茶托内凹雕盘。
+2. 线条/边框 width 必须在 0.032 到 0.12 之间（对应实体 ≥1.2mm 特征宽度，保证 3D 打印和 CNC 精雕不崩边）。
+3. height 必须在 0.45 到 1.0 之间：主体轮廓用 0.88-1.0（高浮雕），中景云水/饰纹用 0.60-0.80，外圈礼器框环用 0.70-0.78。
+4. 优先用 filled=true 的 polygon / circle / ellipse 构筑清晰可辨的具象剪影（如山峰、银杏叶、石拱桥、飞檐、棋子、飞鸟游鱼），再辅以 polyline 勾勒云水、枝干、礼弧。
+
+请严格仅返回一个 JSON 对象：
+{
+  "title": "4到10字浮雕作品名",
+  "summary": "1句话说明浮雕构图层次与3D打印/CNC工艺特点",
+  "patternBlend": 0.18到0.38之间的数字(底层参数化文化肌理衬托强度),
+  "reliefMm": 1.65到2.10之间的数字(最大浮雕高度毫米),
+  "primitives": [
+    {"type": "ring", "cx": 0, "cy": 0, "r": 0.84, "width": 0.036, "height": 0.72},
+    {"type": "polygon", "filled": true, "height": 0.96, "points": [[-0.4, 0.3], [0.0, -0.45], [0.4, 0.3]]},
+    {"type": "circle", "cx": 0, "cy": -0.5, "r": 0.1, "filled": true, "height": 0.92},
+    {"type": "ellipse", "cx": 0, "cy": 0.2, "rx": 0.25, "ry": 0.1, "rotDeg": 0, "filled": true, "height": 0.85},
+    {"type": "polyline", "width": 0.045, "height": 0.75, "points": [[-0.6, 0.45], [0, 0.35], [0.6, 0.45]]}
+  ]
+}`;
+
+  const userText = text
+    ? `请为以下意象设计 90mm 圆形茶托的 2.5D 具象浮雕几何图元：${text}`
+    : '请根据参考图主体轮廓，设计 90mm 圆形茶托的 2.5D 具象浮雕几何图元。';
+
+  const userContent = imageDataUrl
+    ? [
+        { type: 'text', text: userText },
+        { type: 'image_url', image_url: { url: imageDataUrl } }
+      ]
+    : userText;
+
+  try {
+    const { data, model, latencyMs } = await callOpenRouterJSON({
+      apiKey: config.apiKey,
+      model: effectiveModel,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userContent }
+      ],
+      maxTokens: 1300,
+      temperature: 0.45
+    });
+
+    const rawPrims = Array.isArray(data.primitives) ? data.primitives : [];
+    const validTypes = new Set(['ring', 'circle', 'ellipse', 'polygon', 'polyline']);
+    const primitives = rawPrims
+      .filter((p) => p && validTypes.has(p.type))
+      .slice(0, 18)
+      .map((p) => {
+        const clean = {
+          type: p.type,
+          height: Number(clamp(p.height, 0.35, 1.0, 0.85).toFixed(2)),
+          width: Number(clamp(p.width, 0.028, 0.14, 0.045).toFixed(3))
+        };
+        if (p.type === 'circle' || p.type === 'ring') {
+          clean.cx = Number(clamp(p.cx, -0.82, 0.82, 0).toFixed(3));
+          clean.cy = Number(clamp(p.cy, -0.82, 0.82, 0).toFixed(3));
+          clean.r = Number(clamp(p.r, 0.04, 0.86, 0.18).toFixed(3));
+          if (p.type === 'circle') clean.filled = p.filled !== false;
+        } else if (p.type === 'ellipse') {
+          clean.cx = Number(clamp(p.cx, -0.82, 0.82, 0).toFixed(3));
+          clean.cy = Number(clamp(p.cy, -0.82, 0.82, 0).toFixed(3));
+          clean.rx = Number(clamp(p.rx, 0.04, 0.72, 0.2).toFixed(3));
+          clean.ry = Number(clamp(p.ry, 0.04, 0.72, 0.12).toFixed(3));
+          clean.rotDeg = Number(clamp(p.rotDeg, -180, 180, 0).toFixed(1));
+          clean.filled = p.filled !== false;
+        } else if (Array.isArray(p.points)) {
+          clean.filled = p.type === 'polygon' ? p.filled !== false : false;
+          clean.points = p.points
+            .filter((pt) => Array.isArray(pt) && pt.length >= 2)
+            .slice(0, 24)
+            .map(([x, y]) => [Number(clamp(x, -0.85, 0.85, 0).toFixed(3)), Number(clamp(y, -0.85, 0.85, 0).toFixed(3))]);
+        }
+        return clean;
+      })
+      .filter((p) => (p.type === 'polygon' ? p.points && p.points.length >= 3 : p.type === 'polyline' ? p.points && p.points.length >= 2 : true));
+
+    if (primitives.length < 2) {
+      throw new Error('模型返回的浮雕图元不足');
+    }
+
+    return {
+      title: String(data.title || fallback.title).slice(0, 14),
+      summary: String(data.summary || fallback.summary),
+      patternBlend: Number(clamp(data.patternBlend, 0.0, 0.5, 0.26).toFixed(2)),
+      reliefMm: Number(clamp(data.reliefMm, 1.4, 2.2, 1.85).toFixed(2)),
+      primitives,
+      prompt: text,
+      engineMode: 'openrouter',
+      engineModel: model,
+      latencyMs,
+      usedVision: Boolean(imageDataUrl)
+    };
+  } catch (err) {
+    return {
+      ...fallback,
+      engineNote: `OpenRouter 浮雕生成失败（${err.message}），已切换本地浮雕母体`
+    };
+  }
 }
 
 /* ===== MODULE: src/core/pattern-engine.js ===== */
@@ -3167,10 +4267,18 @@ function renderArtworkIntoPanel(pattern, px, py, pw, ph, mode = 'full') {
   );
 }
 
+function escXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /**
  * Generates 1:1 mm Production Gift Box Dieline SVG with Toggleable Industrial Layers
  */
-function generateDielineSVG(pattern, visibility = {}) {
+function generateDielineSVG(pattern, visibility = {}, narrative = null) {
   const show = {
     artwork: visibility.artwork ?? true,
     foil: visibility.foil ?? true,
@@ -3183,6 +4291,13 @@ function generateDielineSVG(pattern, visibility = {}) {
   const g = computeBoxGeometry({ width: 95, depth: 95, height: 105 });
   const { cutPolylines, lockSlits, creaseLines, bleedBox } = buildDielineSegments(g);
   const { palette, archetype, id } = pattern;
+  const boxTitle = (narrative?.cartoucheTitle || archetype.name).trim();
+  const boxTitleTop = boxTitle.slice(0, 2);
+  const boxTitleBot = boxTitle.slice(2, 4) || archetype.name.slice(2);
+  const boxSub = (narrative?.cartoucheSubtitle || '衢州有礼').trim();
+  const boxSeal = (narrative?.sealText || '南孔').trim().slice(0, 2);
+  const boxInscription = (narrative?.inscription || '').trim();
+  const boxEn = (narrative?.enHeritage || '').trim();
 
   // Panels receiving pattern artwork (with 3mm bleed extension on outer top/bottom)
   const panels = [
@@ -3199,12 +4314,14 @@ function generateDielineSVG(pattern, visibility = {}) {
       ${panels.map((p) => renderArtworkIntoPanel(pattern, p.x, p.y, p.w, p.h, 'base')).join('\n')}
       <!-- Back Panel Editorial Info & Barcode -->
       <g transform="translate(${f(g.x4 + 10)}, ${f(g.yBodyTop + 14)})">
-        <text x="0" y="6" font-family="'Noto Serif SC', serif" font-size="6.2" font-weight="700" fill="${palette.primary}">南孔造物 · ${archetype.name}</text>
-        <text x="0" y="14" font-family="'Noto Sans SC', sans-serif" font-size="3.2" fill="${palette.secondary}">${archetype.origin}</text>
+        <text x="0" y="6" font-family="'Noto Serif SC', serif" font-size="6.2" font-weight="700" fill="${palette.primary}">南孔造物 · ${escXml(boxTitle)}</text>
+        <text x="0" y="14" font-family="'Noto Sans SC', sans-serif" font-size="3.2" fill="${palette.secondary}">${escXml(archetype.origin)}</text>
         <line x1="0" y1="19" x2="74" y2="19" stroke="${palette.primary}" stroke-width="0.35" opacity="0.4"/>
         <text x="0" y="27" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="${palette.primary}" opacity="0.85">材质：350g 开化棉纹特种艺术纸 · FSC环保认证</text>
         <text x="0" y="33" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="${palette.primary}" opacity="0.85">工艺：4专色胶印 + 871C电化铝烫金 + 激凸压痕</text>
         <text x="0" y="39" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="${palette.primary}" opacity="0.85">编号：${id} · 尺寸 95×95×105mm</text>
+        ${boxInscription ? `<text x="0" y="47" font-family="'Noto Serif SC', serif" font-size="3.1" fill="${palette.primary}">题跋：${escXml(boxInscription.slice(0, 22))}</text>` : ''}
+        ${boxEn ? `<text x="0" y="53" font-family="'Noto Sans SC', sans-serif" font-size="2.3" fill="${palette.secondary}" opacity="0.88">${escXml(boxEn.slice(0, 56))}</text>` : ''}
         <!-- EAN-13 Style Barcode Vector -->
         <g transform="translate(0, 62)">
           ${Array.from({ length: 28 }, (_, k) => `<rect x="${f(k * 1.45)}" y="0" width="${k % 3 === 0 ? 0.9 : 0.45}" height="12" fill="${palette.primary}"/>`).join('')}
@@ -3215,12 +4332,12 @@ function generateDielineSVG(pattern, visibility = {}) {
       <g transform="translate(${f(g.x2 + g.W * 0.5 - 15)}, ${f(g.yBodyTop + g.H * 0.5 - 24)})">
         <rect x="0" y="0" width="30" height="48" fill="${palette.bg}" fill-opacity="0.92" stroke="${palette.primary}" stroke-width="0.5"/>
         <rect x="2" y="2" width="26" height="44" fill="none" stroke="${palette.accent}" stroke-width="0.35"/>
-        <text x="15" y="16" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${archetype.name.slice(0, 2)}</text>
-        <text x="15" y="26" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${archetype.name.slice(2)}</text>
+        <text x="15" y="16" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${escXml(boxTitleTop)}</text>
+        <text x="15" y="26" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${escXml(boxTitleBot)}</text>
         <line x1="8" y1="31" x2="22" y2="31" stroke="${palette.accent}" stroke-width="0.4"/>
-        <text x="15" y="38" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="2.7" fill="${palette.secondary}">衢州有礼</text>
+        <text x="15" y="38" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="2.7" fill="${palette.secondary}">${escXml(boxSub)}</text>
         <rect x="11.5" y="40.5" width="7" height="4" rx="0.6" fill="#A93529"/>
-        <text x="15" y="43.4" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="2.3" fill="#F6F1E6">南孔</text>
+        <text x="15" y="43.4" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="2.3" fill="#F6F1E6">${escXml(boxSeal)}</text>
       </g>
     </g>`
     : '';
@@ -3434,11 +4551,164 @@ function smoothHeightfield(src, res) {
   return dst;
 }
 
+function pointInPolygon(px, py, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const xi = pts[i][0], yi = pts[i][1];
+    const xj = pts[j][0], yj = pts[j][1];
+    const intersect = yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-12) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function splatFilledPolygon(grid, res, ptsPx, val, bevelPx = 3.2) {
+  if (!ptsPx || ptsPx.length < 3) return;
+  let minX = res, maxX = 0, minY = res, maxY = 0;
+  for (const [x, y] of ptsPx) {
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  const pad = Math.ceil(bevelPx + 2);
+  const x0 = Math.max(0, Math.floor(minX) - pad);
+  const x1 = Math.min(res - 1, Math.ceil(maxX) + pad);
+  const y0 = Math.max(0, Math.floor(minY) - pad);
+  const y1 = Math.min(res - 1, Math.ceil(maxY) + pad);
+
+  for (let y = y0; y <= y1; y++) {
+    const rowOff = y * res;
+    for (let x = x0; x <= x1; x++) {
+      const inside = pointInPolygon(x + 0.5, y + 0.5, ptsPx);
+      let minD2 = Infinity;
+      for (let i = 0; i < ptsPx.length; i++) {
+        const a = ptsPx[i];
+        const b = ptsPx[(i + 1) % ptsPx.length];
+        const d2 = distPointToSegSq(x + 0.5, y + 0.5, a[0], a[1], b[0], b[1]);
+        if (d2 < minD2) minD2 = d2;
+      }
+      const d = Math.sqrt(minD2);
+      let h = 0;
+      if (inside) {
+        // Smooth sculptural dome bevel rising from edge into interior
+        const t = Math.min(1, d / Math.max(1.5, bevelPx * 1.4));
+        const dome = 0.72 + 0.28 * (t * (2 - t));
+        h = val * dome;
+      } else if (d < bevelPx * 0.75) {
+        const u = 1 - d / (bevelPx * 0.75);
+        h = val * 0.72 * u * u * (3 - 2 * u);
+      }
+      if (h > grid[rowOff + x]) grid[rowOff + x] = h;
+    }
+  }
+}
+
+function splatEllipse(grid, res, cx, cy, rx, ry, rotRad, filled, strokePx, val) {
+  const maxR = Math.max(rx, ry) + (filled ? 3 : strokePx + 3);
+  const x0 = Math.max(0, Math.floor(cx - maxR));
+  const x1 = Math.min(res - 1, Math.ceil(cx + maxR));
+  const y0 = Math.max(0, Math.floor(cy - maxR));
+  const y1 = Math.min(res - 1, Math.ceil(cy + maxR));
+  const cosA = Math.cos(-rotRad);
+  const sinA = Math.sin(-rotRad);
+  const invRx = 1 / Math.max(1.5, rx);
+  const invRy = 1 / Math.max(1.5, ry);
+  const avgR = (rx + ry) * 0.5;
+
+  for (let y = y0; y <= y1; y++) {
+    const rowOff = y * res;
+    for (let x = x0; x <= x1; x++) {
+      const dx = x - cx;
+      const dy = y - cy;
+      const lx = dx * cosA - dy * sinA;
+      const ly = dx * sinA + dy * cosA;
+      const normD = Math.hypot(lx * invRx, ly * invRy);
+      let h = 0;
+      if (filled) {
+        if (normD <= 1) {
+          const dome = Math.sqrt(Math.max(0, 1 - normD * normD * 0.82));
+          h = val * (0.68 + 0.32 * dome);
+        } else {
+          const edgeDist = (normD - 1) * avgR;
+          if (edgeDist < 2.2) {
+            const u = 1 - edgeDist / 2.2;
+            h = val * 0.68 * u * u * (3 - 2 * u);
+          }
+        }
+      } else {
+        const ringD = Math.abs(normD - 1) * avgR;
+        if (ringD <= strokePx) h = val;
+        else if (ringD < strokePx + 1.8) {
+          const u = 1 - (ringD - strokePx) / 1.8;
+          h = val * u * u * (3 - 2 * u);
+        }
+      }
+      if (h > grid[rowOff + x]) grid[rowOff + x] = h;
+    }
+  }
+}
+
+/**
+ * Rasterizes an AI-generated 2.5D sculptural relief spec in normalized [-1..1] medallion space
+ * Enforces CNC / 3D-print minimum feature thickness (>= 0.55mm physical width).
+ */
+function rasterizeSculptSpec(grid, res, sculptSpec) {
+  if (!sculptSpec || !Array.isArray(sculptSpec.primitives)) return;
+  const half = res * 0.5;
+  // Minimum physical feature radius: 0.55mm on an 81.9mm basin ~= 0.0067 * res
+  const minStrokePx = Math.max(1.5, res * 0.0095);
+  const toPxX = (nx) => half + nx * half * 0.92;
+  const toPxY = (ny) => half + ny * half * 0.92;
+
+  for (const prim of sculptSpec.primitives) {
+    const hVal = Math.max(0.25, Math.min(1.0, Number(prim.height) || 0.85));
+    const strokePx = Math.max(minStrokePx, (Number(prim.width) || 0.04) * half * 0.92);
+    const kind = prim.type;
+
+    if (kind === 'circle') {
+      const cx = toPxX(Number(prim.cx) || 0);
+      const cy = toPxY(Number(prim.cy) || 0);
+      const rPx = Math.max(minStrokePx * 1.2, (Number(prim.r) || 0.12) * half * 0.92);
+      splatCircle(grid, res, cx, cy, rPx, prim.filled !== false, strokePx * 0.55, hVal);
+    } else if (kind === 'ring') {
+      const cx = toPxX(Number(prim.cx) || 0);
+      const cy = toPxY(Number(prim.cy) || 0);
+      const rPx = Math.max(minStrokePx * 2, (Number(prim.r) || 0.72) * half * 0.92);
+      splatCircle(grid, res, cx, cy, rPx, false, strokePx * 0.55, hVal);
+    } else if (kind === 'ellipse') {
+      const cx = toPxX(Number(prim.cx) || 0);
+      const cy = toPxY(Number(prim.cy) || 0);
+      const rx = Math.max(minStrokePx * 1.2, (Number(prim.rx) || 0.16) * half * 0.92);
+      const ry = Math.max(minStrokePx * 1.2, (Number(prim.ry) || 0.10) * half * 0.92);
+      const rot = ((Number(prim.rotDeg) || 0) * Math.PI) / 180;
+      splatEllipse(grid, res, cx, cy, rx, ry, rot, prim.filled !== false, strokePx * 0.55, hVal);
+    } else if ((kind === 'polygon' || kind === 'polyline') && Array.isArray(prim.points) && prim.points.length >= 2) {
+      const ptsPx = prim.points
+        .filter((p) => Array.isArray(p) && p.length >= 2)
+        .map(([nx, ny]) => [toPxX(Number(nx) || 0), toPxY(Number(ny) || 0)]);
+      if (ptsPx.length < 2) continue;
+      if (kind === 'polygon' && prim.filled !== false && ptsPx.length >= 3) {
+        splatFilledPolygon(grid, res, ptsPx, hVal, Math.max(2.2, strokePx * 0.65));
+      } else {
+        const count = kind === 'polygon' ? ptsPx.length : ptsPx.length - 1;
+        for (let i = 0; i < count; i++) {
+          const a = ptsPx[i];
+          const b = ptsPx[(i + 1) % ptsPx.length];
+          splatSegment(grid, res, a[0], a[1], b[0], b[1], strokePx * 0.55, hVal);
+        }
+      }
+    }
+  }
+}
+
 /**
  * Rasterizes the live Quzhou pattern into a crisp [0..1] sculptural heightfield
  */
-function buildReliefHeightfield(pattern, res = 192) {
+function buildReliefHeightfield(pattern, res = 192, sculptSpec = null) {
   const grid = new Float32Array(res * res);
+  const activeSculpt = sculptSpec || pattern.customSculpt || null;
+  const patternWeight = activeSculpt ? Math.max(0, Math.min(0.6, Number(activeSculpt.patternBlend ?? 0.3))) : 1.0;
   const scaleX = res / pattern.width;
   const scaleY = res / pattern.height;
   const scaleAvg = Math.min(scaleX, scaleY);
@@ -3465,10 +4735,17 @@ function buildReliefHeightfield(pattern, res = 192) {
     }
   };
 
-  rasterLayer(pattern.layers.secondary, 0.42, 0.72);
-  rasterLayer(pattern.layers.lightFill, 0.65, 0.85);
-  rasterLayer(pattern.layers.primary, 0.85, 0.95);
-  rasterLayer(pattern.layers.foil, 1.0, 1.08);
+  if (patternWeight > 0.01) {
+    rasterLayer(pattern.layers.secondary, 0.42 * patternWeight, 0.72);
+    rasterLayer(pattern.layers.lightFill, 0.65 * patternWeight, 0.85);
+    rasterLayer(pattern.layers.primary, 0.85 * patternWeight, 0.95);
+    rasterLayer(pattern.layers.foil, 1.0 * patternWeight, 1.08);
+  }
+
+  if (activeSculpt) {
+    rasterizeSculptSpec(grid, res, activeSculpt);
+    return smoothHeightfield(smoothHeightfield(grid, res), res);
+  }
 
   return smoothHeightfield(grid, res);
 }
@@ -3491,15 +4768,16 @@ function sampleHeight(grid, res, u, v) {
  * Builds a 100% Watertight Binary STL Mesh (Ø90mm × 5.4mm Sculptural Coaster)
  */
 function generateReliefCoasterSTL(pattern, opts = {}) {
+  const activeSculpt = opts.sculptSpec || pattern.customSculpt || null;
   const radiusMm = Number(opts.radiusMm || 45.0);      // Ø90mm standard tea coaster
   const floorMm = Number(opts.floorMm || 3.2);         // Basin floor thickness
-  const reliefMm = Number(opts.reliefMm || 1.65);      // Cultural motif relief height
+  const reliefMm = Number(opts.reliefMm || activeSculpt?.reliefMm || 1.65); // Cultural motif relief height
   const rimMm = Number(opts.rimMm || 5.3);             // Outer raised lip height
   const nR = Number(opts.radialRings || 56);
   const nT = Number(opts.angularSegs || 144);
   const res = Number(opts.heightRes || 192);
 
-  const heightfield = buildReliefHeightfield(pattern, res);
+  const heightfield = buildReliefHeightfield(pattern, res, activeSculpt);
 
   const evalTopZ = (x, y) => {
     const r = Math.hypot(x, y);
@@ -3663,7 +4941,10 @@ function generateReliefCoasterSTL(pattern, opts = {}) {
       volumeCm3: Number(volumeCm3.toFixed(2)),
       estimatedGramsPLA: Number((volumeCm3 * 1.24).toFixed(1)),
       estimatedGramsResin: Number((volumeCm3 * 1.15).toFixed(1)),
-      estimatedGramsWalnut: Number((volumeCm3 * 0.66).toFixed(1))
+      estimatedGramsWalnut: Number((volumeCm3 * 0.66).toFixed(1)),
+      reliefHeightMm: reliefMm,
+      minFeatureMm: 0.55,
+      sculptTitle: activeSculpt ? activeSculpt.title : '参数化文化底纹浮雕'
     }
   };
 }
@@ -3704,7 +4985,7 @@ function computeProductionBOM(pattern, qty = 500) {
   };
 }
 
-function buildTechPackJSON(pattern, stlMeta = null, dxfStats = null) {
+function buildTechPackJSON(pattern, stlMeta = null, dxfStats = null, narrative = null) {
   const bom100 = computeProductionBOM(pattern, 100);
   const bom500 = computeProductionBOM(pattern, 500);
   const bom2000 = computeProductionBOM(pattern, 2000);
@@ -3735,6 +5016,7 @@ function buildTechPackJSON(pattern, stlMeta = null, dxfStats = null) {
       cadEntities: dxfStats,
       reliefStl: stlMeta
     },
+    culturalNarrative: narrative,
     costTiers: { moq100: bom100, moq500: bom500, moq2000: bom2000 }
   };
 }
@@ -3742,13 +5024,18 @@ function buildTechPackJSON(pattern, stlMeta = null, dxfStats = null) {
 /**
  * Generates a print-ready A4 Factory Tech Pack HTML (directly convertible to PDF via Chrome headless)
  */
-function generateTechPackHTML(pattern, stlMeta = null, dxfStats = null) {
+function generateTechPackHTML(pattern, stlMeta = null, dxfStats = null, narrative = null) {
   const bom100 = computeProductionBOM(pattern, 100);
   const bom500 = computeProductionBOM(pattern, 500);
   const bom2000 = computeProductionBOM(pattern, 2000);
   const masterSvg = renderPatternSVG(pattern, { includeRegistration: true });
   const foilSvg = renderPatternSVG(pattern, { foilOnly: true });
-  const dielineSvg = generateDielineSVG(pattern);
+  const dielineSvg = generateDielineSVG(pattern, {}, narrative);
+  const escHtml = (s) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
 
   return `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -3903,6 +5190,16 @@ function generateTechPackHTML(pattern, stlMeta = null, dxfStats = null) {
     <div style="background:#F5EFE4;border:1px solid #E3DACB;padding:10px 12px;line-height:1.7;">
       <p><strong>【${pattern.archetype.name} · ${pattern.archetype.heritageTag}】</strong>${pattern.archetype.culturalStory}</p>
       <p style="margin-top:5px;color:#554F46;"><strong>视觉转译逻辑：</strong>${pattern.archetype.geometryGrammar.join('；')}。</p>
+      ${
+        narrative
+          ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #D1C6B4;">
+          <p><strong>定制礼盒主标 / 印章：</strong>${escHtml(narrative.cartoucheTitle)} · ${escHtml(narrative.cartoucheSubtitle)}（朱砂印：${escHtml(narrative.sealText)}）</p>
+          <p style="margin-top:3px;"><strong>定制诗意题跋：</strong>「${escHtml(narrative.inscription)}」</p>
+          <p style="margin-top:3px;color:#554F46;font-style:italic;"><strong>Bilingual Heritage Card：</strong>${escHtml(narrative.enHeritage)}</p>
+          <p style="margin-top:3px;color:#246845;"><strong>商业转化卖点：</strong>${escHtml(narrative.marketingPitch)}</p>
+        </div>`
+          : ''
+      }
     </div>
 
     <footer>
@@ -4295,10 +5592,11 @@ function buildBookmarkMesh() {
 
 /** 5. Actual Heightfield-Displaced 3D Sculptural Relief Coaster Mesh (matches STL export!) */
 function buildReliefCoasterMesh(pattern) {
-  const res = 128;
-  const heightfield = buildReliefHeightfield(pattern, res);
-  const nR = 38;
-  const nT = 96;
+  const hasSculpt = Boolean(pattern.customSculpt);
+  const res = hasSculpt ? 160 : 128;
+  const heightfield = buildReliefHeightfield(pattern, res, pattern.customSculpt || null);
+  const nR = hasSculpt ? 48 : 38;
+  const nT = hasSculpt ? 120 : 96;
   const R = 1.05;
   const pos = [];
   const uv = [];
@@ -4327,7 +5625,8 @@ function buildReliefCoasterMesh(pattern) {
     const u = 0.5 + x / (R * 1.82);
     const v = 0.5 + z / (R * 1.82);
     const fade = rn > 0.84 ? Math.max(0, 1 - (rn - 0.84) / 0.06) : 1;
-    return 0.075 + sampleH(u, v) * 0.088 * fade;
+    const dispScale = hasSculpt ? 0.118 : 0.088;
+    return 0.075 + sampleH(u, v) * dispScale * fade;
   };
 
   // Center top vertex (0)
@@ -4757,6 +6056,7 @@ class QuzhouProduct3DViewer {
 
 
 
+
 const state = {
   stage: 'product3d', // 'pattern' | 'product3d' | 'dieline' | 'techpack'
   archetypeId: 'lanke-weiqi',
@@ -4776,11 +6076,73 @@ const state = {
   dielineLayers: { artwork: true, foil: true, cut: true, crease: true, bleed: true, dims: true },
   bomQty: 500,
   rationale: null,
+  narrative: null,
+  aiConfig: loadAIConfig(),
+  aiEngineMeta: null,
+  aiRepairReport: null,
+  refImageDataUrl: null,
+  refImageName: '',
+  busyTranslate: false,
+  busyRepair: false,
+  busyNarrative: false,
+  busySculpt: false,
+  customSculpt: null,
   pattern: null
 };
 
 let viewer3d = null;
 let toastTimer = null;
+
+function escText(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function compressImageToDataUrl(file, maxDim = 768) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('读取图片失败'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('解析图片失败'));
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function updateAIBadgeUI() {
+  const dot = document.getElementById('ai-dot');
+  const label = document.getElementById('ai-pill-label');
+  const badge = document.getElementById('ai-mode-badge');
+  const hasKey = Boolean(state.aiConfig.apiKey);
+  if (dot) dot.classList.toggle('online', hasKey);
+  if (label) {
+    const shortModel = (state.aiConfig.model || AI_MODELS[0].id).split('/').pop();
+    label.textContent = hasKey ? `OpenRouter · ${shortModel}` : 'OpenRouter 未配置';
+  }
+  if (badge) {
+    if (state.aiEngineMeta?.engineMode === 'openrouter') {
+      const sec = ((state.aiEngineMeta.latencyMs || 0) / 1000).toFixed(1);
+      badge.textContent = `AI · ${state.aiEngineMeta.usedVision ? '多模态识图' : 'LLM'} (${sec}s)`;
+    } else {
+      badge.textContent = hasKey ? 'OPENROUTER READY' : 'LOCAL FALLBACK';
+    }
+  }
+}
 
 function showToast(msg) {
   const el = document.getElementById('toast');
@@ -4873,6 +6235,7 @@ function recomputePattern() {
     strokeMm: state.strokeMm,
     seed: state.seed
   });
+  state.pattern.customSculpt = state.customSculpt;
 }
 
 function renderLeftRail() {
@@ -4895,11 +6258,32 @@ function renderLeftRail() {
   const ratEl = document.getElementById('rationale-box');
   if (state.rationale) {
     ratEl.style.display = 'flex';
+    const metaLine = state.aiEngineMeta?.engineMode === 'openrouter'
+      ? `<div class="repair-meta">模型：${escText(state.aiEngineMeta.engineModel)} · ${((state.aiEngineMeta.latencyMs || 0) / 1000).toFixed(1)}s${state.aiEngineMeta.usedVision ? ' · 已融合参考图视觉' : ''}</div>`
+      : state.aiEngineMeta?.engineNote
+        ? `<div class="repair-meta">${escText(state.aiEngineMeta.engineNote)}</div>`
+        : '';
     ratEl.innerHTML = state.rationale
-      .map((r) => `<div class="rationale-step"><strong>${r.stage}</strong>${r.summary}</div>`)
-      .join('');
+      .map((r) => `<div class="rationale-step"><strong>${escText(r.stage)}</strong>${escText(r.summary)}</div>`)
+      .join('') + metaLine;
   } else {
     ratEl.style.display = 'none';
+  }
+
+  // AI Custom Narrative Card (synced to Dieline SVG & A4 TechPack)
+  const nar = state.narrative || buildFallbackNarrative(state.archetypeId, state.carrierId);
+  const narEl = document.getElementById('narrative-card');
+  if (narEl) {
+    narEl.innerHTML = `
+      <div class="narrative-head">
+        <strong>${escText(nar.cartoucheTitle)} · ${escText(nar.cartoucheSubtitle)}</strong>
+        <span class="narrative-seal">${escText(nar.sealText)}</span>
+      </div>
+      <div class="narrative-poem">「${escText(nar.inscription)}」</div>
+      <div class="narrative-en">${escText(nar.enHeritage)}</div>
+      <div class="narrative-pitch">卖点：${escText(nar.marketingPitch)}</div>
+      <div class="repair-meta">已实时同步至 1:1mm 礼盒刀模与 A4 工厂打样单${nar.source === 'openrouter' ? ' · OpenRouter AI 生成' : ' · 本地默认'}</div>
+    `;
   }
 
   // 5 Cultural Archetypes
@@ -4925,6 +6309,8 @@ function renderLeftRail() {
     btn.onclick = () => {
       state.archetypeId = btn.dataset.arch;
       state.paletteIndex = 0;
+      state.narrative = buildFallbackNarrative(state.archetypeId, state.carrierId);
+      state.aiRepairReport = null;
       updateAll();
     };
   });
@@ -5012,6 +6398,104 @@ function renderRightRail() {
       </div>`
     )
     .join('');
+
+  // AI DFM Repair button & report
+  const repairBtn = document.getElementById('btn-ai-repair');
+  const hasWarn = state.pattern.dfmChecks.some((c) => c.status !== 'pass');
+  if (repairBtn) {
+    repairBtn.classList.toggle('urgent', hasWarn);
+    repairBtn.disabled = state.busyRepair;
+    repairBtn.textContent = state.busyRepair
+      ? 'AI 工艺 Agent 正在诊断与闭环修复...'
+      : hasWarn
+        ? '▲ 检测到公差预警 · AI 一键闭环自修复'
+        : 'AI 诊断工艺公差与成本优化';
+  }
+  const repairBox = document.getElementById('ai-repair-box');
+  if (repairBox) {
+    if (state.aiRepairReport) {
+      const rep = state.aiRepairReport;
+      repairBox.style.display = 'flex';
+      repairBox.innerHTML = `
+        <div><strong>AI 工程诊断：</strong>${escText(rep.diagnosis)}</div>
+        <ul>${rep.actions.map((a) => `<li>${escText(a)}</li>`).join('')}</ul>
+        <div style="color:var(--pass);font-weight:600;">${escText(rep.expectedOutcome)}</div>
+        <div class="repair-meta">${rep.engineMode === 'openrouter' ? `OpenRouter · ${escText(rep.engineModel)} · ${((rep.latencyMs || 0) / 1000).toFixed(1)}s` : escText(rep.engineNote || '本地规则修复')}</div>
+      `;
+    } else {
+      repairBox.style.display = 'none';
+    }
+  }
+
+  // AI 2.5D Sculptural Relief Presets & Heightfield Preview
+  const sculptPresetsEl = document.getElementById('sculpt-presets');
+  if (sculptPresetsEl && !sculptPresetsEl.dataset.bound) {
+    sculptPresetsEl.dataset.bound = '1';
+    sculptPresetsEl.innerHTML = CURATED_SCULPT_PROMPTS.map(
+      (p, i) => `<button class="chip-btn" data-sp="${i}">${p.label}</button>`
+    ).join('');
+    sculptPresetsEl.querySelectorAll('[data-sp]').forEach((btn) => {
+      btn.onclick = () => {
+        const item = CURATED_SCULPT_PROMPTS[Number(btn.dataset.sp)];
+        const inp = document.getElementById('sculpt-input');
+        if (inp) inp.value = item.text;
+        runSculptGeneration(item.text);
+      };
+    });
+  }
+
+  const sculptBtn = document.getElementById('btn-gen-sculpt');
+  if (sculptBtn) {
+    sculptBtn.disabled = state.busySculpt;
+    sculptBtn.textContent = state.busySculpt ? 'AI 正在雕刻 2.5D 高度场...' : 'AI 生成具象浮雕并映射 3D';
+  }
+
+  const sculptCard = document.getElementById('sculpt-preview-card');
+  if (sculptCard) {
+    if (state.customSculpt) {
+      sculptCard.style.display = 'flex';
+      const sc = state.customSculpt;
+      const infoEl = document.getElementById('sculpt-info');
+      if (infoEl) {
+        infoEl.innerHTML = `
+          <strong>${escText(sc.title)}</strong>
+          <div>${escText(sc.summary)}</div>
+          <div class="repair-meta">浮雕高 ${sc.reliefMm}mm · ${sc.primitives.length}图元 · ≥0.55mm公差 · ${sc.engineMode === 'openrouter' ? `OpenRouter ${((sc.latencyMs || 0) / 1000).toFixed(1)}s` : '本地母体'}</div>
+        `;
+      }
+      renderSculptHeightCanvas(state.pattern, sc);
+    } else {
+      sculptCard.style.display = 'none';
+    }
+  }
+}
+
+function renderSculptHeightCanvas(pattern, sculptSpec) {
+  const canvas = document.getElementById('sculpt-height-canvas');
+  if (!canvas || !pattern) return;
+  const res = 128;
+  const hf = buildReliefHeightfield(pattern, res, sculptSpec);
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(res, res);
+  for (let y = 0; y < res; y++) {
+    for (let x = 0; x < res; x++) {
+      const dx = (x / (res - 1)) * 2 - 1;
+      const dy = (y / (res - 1)) * 2 - 1;
+      const r = Math.hypot(dx, dy);
+      const idx = (y * res + x) * 4;
+      if (r > 0.98) {
+        img.data[idx] = 29; img.data[idx + 1] = 27; img.data[idx + 2] = 24; img.data[idx + 3] = 255;
+        continue;
+      }
+      const h = r > 0.9 ? 0.92 : hf[y * res + x];
+      // Warm bronze-gold topographic relief shading
+      img.data[idx] = Math.round(32 + h * 212);
+      img.data[idx + 1] = Math.round(28 + h * 176);
+      img.data[idx + 2] = Math.round(24 + h * 96);
+      img.data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
 }
 
 function renderStage() {
@@ -5130,7 +6614,7 @@ function renderStage() {
 
     const svgContent =
       state.cadMode === 'box-dieline'
-        ? generateDielineSVG(pat, state.dielineLayers)
+        ? generateDielineSVG(pat, state.dielineLayers, state.narrative)
         : renderBookmarkCadSVG(pat, state.dielineLayers);
 
     viewport.innerHTML = `<div class="dieline-stage">${svgContent}</div>`;
@@ -5197,6 +6681,19 @@ function renderStage() {
             </tbody>
           </table>
         </div>
+        ${
+          state.narrative
+            ? `<div>
+          <h3 style="font-family:var(--font-serif);font-size:13.5px;margin-bottom:6px;">三、AI 定制题跋、双语溯源卡与商业卖点（已直写刀模与打样单）</h3>
+          <div style="background:var(--mat);border:1px solid var(--rule);border-left:3px solid var(--cinnabar);padding:10px 12px;font-size:12px;line-height:1.7;">
+            <div><strong>礼盒主标 / 朱砂印：</strong>${escText(state.narrative.cartoucheTitle)} · ${escText(state.narrative.cartoucheSubtitle)}（印：${escText(state.narrative.sealText)}）</div>
+            <div><strong>定制题跋：</strong>「${escText(state.narrative.inscription)}」</div>
+            <div style="color:var(--ink-soft);font-style:italic;"><strong>Bilingual Card：</strong>${escText(state.narrative.enHeritage)}</div>
+            <div style="color:var(--pass);"><strong>商业卖点：</strong>${escText(state.narrative.marketingPitch)}</div>
+          </div>
+        </div>`
+            : ''
+        }
       </div>`;
 
     document.getElementById('bom-qty-slider').oninput = (e) => {
@@ -5207,8 +6704,7 @@ function renderStage() {
   }
 }
 
-function runSemanticTranslation(text, silent = false) {
-  const res = translateCulturalBrief(text);
+function applyTranslationResult(res, silent = false) {
   if (!res) return;
   state.archetypeId = res.archetypeId;
   state.secondaryId = res.secondaryId;
@@ -5220,9 +6716,144 @@ function runSemanticTranslation(text, silent = false) {
   state.strokeMm = res.strokeMm;
   state.seed = res.seed;
   state.rationale = res.rationale;
+  state.narrative = res.narrative || buildFallbackNarrative(res.archetypeId, res.carrierId);
+  state.aiEngineMeta = {
+    engineMode: res.engineMode || 'local-fallback',
+    engineModel: res.engineModel || '',
+    engineNote: res.engineNote || '',
+    latencyMs: res.latencyMs || 0,
+    usedVision: Boolean(res.usedVision)
+  };
+  state.aiRepairReport = null;
   updateAll();
   if (!silent) {
-    showToast(`已转译为 ${res.designCode} · 匹配载体「${PHYSICAL_CARRIERS[res.carrierId].shortName}」`);
+    const modeTag = res.engineMode === 'openrouter' ? 'OpenRouter AI' : '离线规则';
+    showToast(`[${modeTag}] 已编译为 ${res.designCode} · 载体「${PHYSICAL_CARRIERS[res.carrierId].shortName}」`);
+  }
+}
+
+async function runSemanticTranslation(text, silent = false, forceLocal = false) {
+  if (forceLocal) {
+    const localRes = translateCulturalBrief(text);
+    if (localRes) {
+      localRes.narrative = buildFallbackNarrative(localRes.archetypeId, localRes.carrierId, text);
+      localRes.engineMode = 'local-fallback';
+      applyTranslationResult(localRes, silent);
+    }
+    return;
+  }
+
+  const btn = document.getElementById('btn-translate');
+  const budgetVal = Number(document.getElementById('budget-input')?.value || 0) || null;
+  state.busyTranslate = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = state.aiConfig.apiKey
+      ? (state.refImageDataUrl ? 'AI 正在多模态识图并编译产线...' : 'OpenRouter AI 正在编译文化基因...')
+      : '正在运行离线规则转译...';
+  }
+  try {
+    const res = await compileCulturalBriefWithAI({
+      promptText: text,
+      imageDataUrl: state.refImageDataUrl,
+      budgetMax: budgetVal,
+      config: state.aiConfig
+    });
+    applyTranslationResult(res, silent);
+  } finally {
+    state.busyTranslate = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'AI 解析文化基因并编译产线方案';
+    }
+  }
+}
+
+async function runDFMAIRepair() {
+  if (state.busyRepair || !state.pattern) return;
+  state.busyRepair = true;
+  renderRightRail();
+  const bom = computeProductionBOM(state.pattern, state.bomQty);
+  const budgetVal = Number(document.getElementById('budget-input')?.value || 0) || null;
+  const userBrief = document.getElementById('brief-input')?.value || '';
+  try {
+    const report = await diagnoseAndRepairDFMWithAI({
+      pattern: state.pattern,
+      bom,
+      targetUnitCost: budgetVal,
+      userBrief,
+      config: state.aiConfig
+    });
+    const p = report.patchedParams || {};
+    if (typeof p.strokeMm === 'number') state.strokeMm = p.strokeMm;
+    if (typeof p.density === 'number') state.density = p.density;
+    if (typeof p.foilWeight === 'number') state.foilWeight = p.foilWeight;
+    if (typeof p.fusionRatio === 'number') state.fusionRatio = p.fusionRatio;
+    if (typeof p.recommendedMoq === 'number') state.bomQty = p.recommendedMoq;
+    state.aiRepairReport = report;
+    updateAll();
+    showToast(report.engineMode === 'openrouter' ? 'OpenRouter AI 工艺 Agent 已完成闭环修复' : '已完成本地 DFM 参数自修复');
+  } finally {
+    state.busyRepair = false;
+    renderRightRail();
+  }
+}
+
+async function runNarrativeGeneration() {
+  if (state.busyNarrative || !state.pattern) return;
+  const btn = document.getElementById('btn-gen-narrative');
+  state.busyNarrative = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'AI 创作中...';
+  }
+  try {
+    const bom = computeProductionBOM(state.pattern, state.bomQty);
+    const occasionBrief = document.getElementById('brief-input')?.value || '';
+    const nar = await generateCulturalNarrativeWithAI({
+      pattern: state.pattern,
+      bom,
+      occasionBrief,
+      config: state.aiConfig
+    });
+    state.narrative = nar;
+    updateAll();
+    showToast(nar.engineMode === 'openrouter' ? 'AI 定制题跋与溯源卡已写入刀模与打样单' : '已刷新本地默认文化题跋');
+  } finally {
+    state.busyNarrative = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '重新创作';
+    }
+  }
+}
+
+async function runSculptGeneration(overrideText = null) {
+  if (state.busySculpt) return;
+  const inp = document.getElementById('sculpt-input');
+  const text = (overrideText !== null ? overrideText : inp?.value || '').trim();
+  if (!text && !state.refImageDataUrl) {
+    showToast('请输入浮雕画面描述，或点击下方衢州预设');
+    return;
+  }
+  state.busySculpt = true;
+  renderRightRail();
+  try {
+    const sculpt = await generateReliefSculptWithAI({
+      promptText: text,
+      archetypeId: state.archetypeId,
+      imageDataUrl: state.refImageDataUrl,
+      config: state.aiConfig
+    });
+    state.customSculpt = sculpt;
+    state.carrierId = 'coaster';
+    state.stage = 'product3d';
+    updateAll();
+    const tag = sculpt.engineMode === 'openrouter' ? 'OpenRouter AI' : '本地母体';
+    showToast(`[${tag}] 已生成「${sculpt.title}」2.5D 高度场并实时映射 3D 茶托，可直接导出水密 STL`);
+  } finally {
+    state.busySculpt = false;
+    renderRightRail();
   }
 }
 
@@ -5248,9 +6879,9 @@ function exportDXF() {
 function exportSTL() {
   showToast('正在生成水密流形 3D 浮雕茶托 STL 网格...');
   setTimeout(() => {
-    const stl = generateReliefCoasterSTL(state.pattern);
+    const stl = generateReliefCoasterSTL(state.pattern, { sculptSpec: state.customSculpt });
     downloadBlob(new Blob([stl.stlBytes], { type: 'application/octet-stream' }), `${state.pattern.id}-relief-coaster-90mm.stl`);
-    showToast(`已导出水密 3D 模型 (${stl.metadata.triangleCount.toLocaleString()} 三角面 · 约${stl.metadata.estimatedGramsPLA}g PLA)`);
+    showToast(`已导出水密 3D 模型「${stl.metadata.sculptTitle}」(${stl.metadata.triangleCount.toLocaleString()} 三角面 · 约${stl.metadata.estimatedGramsPLA}g PLA)`);
   }, 30);
 }
 
@@ -5265,16 +6896,97 @@ function exportPNG() {
 function exportTechPack() {
   const dxf = generateDielineDXF(state.pattern);
   const stl = generateReliefCoasterSTL(state.pattern, { radialRings: 36, angularSegs: 96, heightRes: 128 });
-  const html = generateTechPackHTML(state.pattern, stl.metadata, dxf.stats);
+  const html = generateTechPackHTML(state.pattern, stl.metadata, dxf.stats, state.narrative);
   downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), `${state.pattern.id}-factory-techpack.html`);
   showToast('已导出 A4 工厂打样规格单（浏览器打开即可打印/另存PDF）');
 }
 
 function updateAll() {
   recomputePattern();
+  updateAIBadgeUI();
   renderLeftRail();
   renderRightRail();
   renderStage();
+}
+
+function setupAIModalAndUploads() {
+  const modal = document.getElementById('ai-modal');
+  const keyInput = document.getElementById('input-ai-key');
+  const modelSelect = document.getElementById('select-ai-model');
+  const statusEl = document.getElementById('ai-test-status');
+
+  modelSelect.innerHTML = AI_MODELS.map((m) => `<option value="${m.id}">${m.label}</option>`).join('');
+
+  const openModal = () => {
+    keyInput.value = state.aiConfig.apiKey || '';
+    modelSelect.value = state.aiConfig.model || AI_MODELS[0].id;
+    statusEl.textContent = '';
+    modal.style.display = 'flex';
+  };
+  const closeModal = () => { modal.style.display = 'none'; };
+
+  document.getElementById('btn-ai-settings').onclick = openModal;
+  document.getElementById('btn-ai-close').onclick = closeModal;
+  modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+  document.getElementById('btn-ai-save').onclick = () => {
+    state.aiConfig = { apiKey: keyInput.value.trim(), model: modelSelect.value };
+    saveAIConfig(state.aiConfig);
+    updateAIBadgeUI();
+    closeModal();
+    showToast(state.aiConfig.apiKey ? 'OpenRouter AI 配置已保存并启用' : '已切换为离线规则引擎');
+  };
+
+  document.getElementById('btn-ai-clear').onclick = () => {
+    keyInput.value = '';
+    state.aiConfig = { apiKey: '', model: modelSelect.value };
+    saveAIConfig(state.aiConfig);
+    updateAIBadgeUI();
+    statusEl.style.color = 'var(--ink-soft)';
+    statusEl.textContent = '已清除本地 API Key，当前为离线规则模式。';
+  };
+
+  document.getElementById('btn-ai-test').onclick = async () => {
+    const tempCfg = { apiKey: keyInput.value.trim(), model: modelSelect.value };
+    if (!tempCfg.apiKey) {
+      statusEl.style.color = 'var(--cinnabar)';
+      statusEl.textContent = '请先输入 OpenRouter API Key';
+      return;
+    }
+    statusEl.style.color = 'var(--ink-mid)';
+    statusEl.textContent = '正在测试 OpenRouter 连通性...';
+    try {
+      const res = await testOpenRouterConnection(tempCfg);
+      statusEl.style.color = 'var(--pass)';
+      statusEl.textContent = `✓ 连接成功 · ${res.model} · ${res.latencyMs}ms`;
+    } catch (err) {
+      statusEl.style.color = 'var(--cinnabar)';
+      statusEl.textContent = `✗ ${err.message}`;
+    }
+  };
+
+  // Multimodal reference image upload
+  const fileInput = document.getElementById('ref-image-input');
+  const previewEl = document.getElementById('ref-image-preview');
+  fileInput.onchange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      state.refImageDataUrl = await compressImageToDataUrl(file, 768);
+      state.refImageName = file.name;
+      previewEl.style.display = 'flex';
+      previewEl.innerHTML = `<img src="${state.refImageDataUrl}" alt="参考图"/><span>${escText(file.name)}</span><button class="chip-btn" id="btn-clear-img">移除</button>`;
+      document.getElementById('btn-clear-img').onclick = () => {
+        state.refImageDataUrl = null;
+        state.refImageName = '';
+        fileInput.value = '';
+        previewEl.style.display = 'none';
+      };
+      showToast('已载入参考图，点击编译即可触发多模态视觉转译');
+    } catch (err) {
+      showToast(err.message);
+    }
+  };
 }
 
 function init() {
@@ -5290,6 +7002,15 @@ function init() {
   document.getElementById('btn-translate').onclick = () => {
     runSemanticTranslation(document.getElementById('brief-input').value);
   };
+  document.getElementById('btn-ai-repair').onclick = runDFMAIRepair;
+  document.getElementById('btn-gen-narrative').onclick = runNarrativeGeneration;
+  document.getElementById('btn-gen-sculpt').onclick = () => runSculptGeneration();
+  document.getElementById('btn-clear-sculpt').onclick = () => {
+    state.customSculpt = null;
+    updateAll();
+    showToast('已还原为参数化文化底纹浮雕');
+  };
+  setupAIModalAndUploads();
 
   // Sliders & controls
   document.getElementById('secondary-select').onchange = (e) => { state.secondaryId = e.target.value; updateAll(); };
@@ -5309,10 +7030,10 @@ function init() {
   document.getElementById('exp-png').onclick = exportPNG;
   document.getElementById('exp-techpack').onclick = exportTechPack;
 
-  // Default initial poetic translation
+  // Default initial poetic translation (instant local bootstrap on first paint)
   const initialBrief = CURATED_PROMPTS[3].text; // 江郎三爿 · 莹白瓷杯
   document.getElementById('brief-input').value = initialBrief;
-  runSemanticTranslation(initialBrief, true);
+  runSemanticTranslation(initialBrief, true, true);
 }
 
 if (document.readyState === 'loading') {
