@@ -1,0 +1,186 @@
+{
+  "schema": "quzhou-craft-techpack/v1",
+  "generatedAt": "2026-11-28T03:25:30.646Z",
+  "designId": "QZ-LK-4092",
+  "culturalDNA": {
+    "primary": "烂柯弈界",
+    "origin": "浙江衢州 · 柯城区烂柯山天生石梁",
+    "heritageTag": "国家级非遗 · 围棋文化发源圣地",
+    "secondaryFusion": "江郎莹白",
+    "fusionRatio": 0.16,
+    "palette": "石梁黛墨",
+    "pantones": [
+      {
+        "role": "底色 / 开化素宣",
+        "code": "PANTONE Warm Gray 1 C",
+        "hex": "#F2EDE3",
+        "cmyk": "4 / 5 / 10 / 0"
+      },
+      {
+        "role": "主纹 / 石梁黛黑",
+        "code": "PANTONE 433 C",
+        "hex": "#1E242B",
+        "cmyk": "78 / 65 / 54 / 72"
+      },
+      {
+        "role": "辅纹 / 斧柯古赭",
+        "code": "PANTONE 7573 C",
+        "hex": "#8F5A3C",
+        "cmyk": "28 / 60 / 72 / 24"
+      },
+      {
+        "role": "烫金 / 仙弈星金",
+        "code": "PANTONE 871 C",
+        "hex": "#C49A45",
+        "cmyk": "20 / 34 / 78 / 6"
+      }
+    ]
+  },
+  "productSpec": {
+    "carrierId": "scarf",
+    "carrierName": "烂柯 · 90cm 真丝方巾",
+    "craftProcess": "16姆米桑蚕素绉缎 · 300DPI数码渗透印 / 12mm手工卷边",
+    "materialSpec": "100% 6A级桑蚕丝 16姆米斜纹绸 · 活性环保染料双面渗透 · 12mm手工精细卷边",
+    "localSupplyChain": "浙西丝绸数码印染中心 / 杭州万事利协作打样线",
+    "dimensionsMm": {
+      "width": 900,
+      "height": 900,
+      "hemMm": 12
+    }
+  },
+  "manufacturingMetrics": {
+    "totalPaths": 183,
+    "totalPathMm": 44156.6,
+    "foilPathMm": 5812.5,
+    "inkCoveragePct": 38,
+    "foilCoveragePct": 12,
+    "strokePass": true,
+    "dfmChecks": [
+      {
+        "id": "stroke-tolerance",
+        "label": "最小线宽公差 (≥ 0.25mm)",
+        "value": "0.52mm",
+        "status": "pass",
+        "detail": "符合工厂蚀刻/烫金/印染清晰成像下限"
+      },
+      {
+        "id": "spot-colors",
+        "label": "专色分版数 (≤ 4色)",
+        "value": "4 专色",
+        "status": "pass",
+        "detail": "已分离主纹/辅纹/烫金独立图层，可直接出菲林"
+      },
+      {
+        "id": "seamless-closure",
+        "label": "安全出血与构图边距",
+        "value": "12mm 出血",
+        "status": "pass",
+        "detail": "已预留 18mm 裁切/卷边安全区"
+      },
+      {
+        "id": "craft-path",
+        "label": "矢量路径与加工总长",
+        "value": "183 路径 · 44.16m",
+        "status": "pass",
+        "detail": "烫金/重点雕刻路径 5.81m，油墨覆盖率约 38%"
+      }
+    ],
+    "cadEntities": {
+      "bookmark": {
+        "CUT": 2,
+        "CREASE": 0,
+        "ENGRAVE": 267,
+        "FOIL": 150,
+        "BLEED": 0
+      },
+      "dieline": {
+        "CUT": 11,
+        "CREASE": 7,
+        "ENGRAVE": 0,
+        "FOIL": 2,
+        "BLEED": 1
+      }
+    },
+    "reliefStl": {
+      "triangleCount": 32256,
+      "watertight": true,
+      "boundingBoxMm": [
+        90,
+        90,
+        5.3
+      ],
+      "volumeCm3": 24.54,
+      "estimatedGramsPLA": 30.4,
+      "estimatedGramsResin": 28.2,
+      "estimatedGramsWalnut": 16.2
+    }
+  },
+  "costTiers": {
+    "moq100": {
+      "qty": 100,
+      "tier": {
+        "qty": 100,
+        "plateFee": 600,
+        "material": 78,
+        "process": 26,
+        "packaging": 14,
+        "retail": 398
+      },
+      "plateFee": 600,
+      "platePerUnit": 6,
+      "materialUnit": 78,
+      "processUnit": 26,
+      "packagingUnit": 14,
+      "unitCost": 124,
+      "totalBudget": 12400,
+      "suggestedRetail": 398,
+      "grossMarginPct": 68.8,
+      "leadTimeDays": "7-10 工作日",
+      "dfmPassed": true
+    },
+    "moq500": {
+      "qty": 500,
+      "tier": {
+        "qty": 500,
+        "plateFee": 0,
+        "material": 68,
+        "process": 18,
+        "packaging": 9.5,
+        "retail": 398
+      },
+      "plateFee": 0,
+      "platePerUnit": 0,
+      "materialUnit": 68,
+      "processUnit": 18,
+      "packagingUnit": 9.5,
+      "unitCost": 95.5,
+      "totalBudget": 47750,
+      "suggestedRetail": 398,
+      "grossMarginPct": 76,
+      "leadTimeDays": "12-16 工作日",
+      "dfmPassed": true
+    },
+    "moq2000": {
+      "qty": 2000,
+      "tier": {
+        "qty": 2000,
+        "plateFee": 0,
+        "material": 61,
+        "process": 13.5,
+        "packaging": 7.2,
+        "retail": 398
+      },
+      "plateFee": 0,
+      "platePerUnit": 0,
+      "materialUnit": 61,
+      "processUnit": 13.5,
+      "packagingUnit": 7.2,
+      "unitCost": 81.7,
+      "totalBudget": 163400,
+      "suggestedRetail": 398,
+      "grossMarginPct": 79.5,
+      "leadTimeDays": "18-24 工作日",
+      "dfmPassed": true
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "quzhou-craft-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "南孔造物 · 衢州在地文化AI视觉转译与实体产线生成引擎 (From Quzhou Cultural Symbols to Manufacturable Physical Products)",
+  "scripts": {
+    "build": "node scripts/build-production-pack.mjs"
+  }
+}

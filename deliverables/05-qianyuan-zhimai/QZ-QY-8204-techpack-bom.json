@@ -1,0 +1,187 @@
+{
+  "schema": "quzhou-craft-techpack/v1",
+  "generatedAt": "2026-11-28T03:25:30.754Z",
+  "designId": "QZ-QY-8204",
+  "culturalDNA": {
+    "primary": "钱源纸脉",
+    "origin": "浙江衢州 · 开化钱江源国家公园 & 江山廿八都",
+    "heritageTag": "明清御用开化纸 · 纸寿千年 · 钱塘源头",
+    "secondaryFusion": "南孔礼器",
+    "fusionRatio": 0.15,
+    "palette": "纸脉青源",
+    "pantones": [
+      {
+        "role": "底色 / 开化本白",
+        "code": "PANTONE 7500 C",
+        "hex": "#F2ECE0",
+        "cmyk": "5 / 6 / 13 / 0"
+      },
+      {
+        "role": "主纹 / 溪源青靛",
+        "code": "PANTONE 5405 C",
+        "hex": "#233C4E",
+        "cmyk": "86 / 62 / 42 / 38"
+      },
+      {
+        "role": "辅纹 / 钱源苔绿",
+        "code": "PANTONE 5555 C",
+        "hex": "#52735E",
+        "cmyk": "66 / 34 / 58 / 18"
+      },
+      {
+        "role": "点缀 / 印泥赭朱",
+        "code": "PANTONE 7579 C",
+        "hex": "#B85A3A",
+        "cmyk": "18 / 68 / 76 / 10"
+      }
+    ]
+  },
+  "productSpec": {
+    "carrierId": "coaster",
+    "carrierName": "钱源 · 3D浮雕文创茶托",
+    "craftProcess": "CNC紫光檀/胡桃木精雕 或 陶瓷硅胶注浆母模 (水密STL直出)",
+    "materialSpec": "Ø90mm × 5.6mm 水密3D浮雕模型 · 适配光固化树脂母模翻制莹白瓷 / 3轴CNC黑胡桃木精雕 / 桌面FDM直打验证",
+    "localSupplyChain": "开化根雕木艺CNC精雕工坊 / 衢州3D打印树脂母模中心",
+    "dimensionsMm": {
+      "diameter": 90,
+      "baseMm": 3.8,
+      "reliefMm": 1.8,
+      "rimMm": 5.2
+    }
+  },
+  "manufacturingMetrics": {
+    "totalPaths": 154,
+    "totalPathMm": 3430.1,
+    "foilPathMm": 984.5,
+    "inkCoveragePct": 37,
+    "foilCoveragePct": 11,
+    "strokePass": true,
+    "dfmChecks": [
+      {
+        "id": "stroke-tolerance",
+        "label": "最小线宽公差 (≥ 0.55mm)",
+        "value": "0.58mm",
+        "status": "pass",
+        "detail": "符合工厂蚀刻/烫金/印染清晰成像下限"
+      },
+      {
+        "id": "spot-colors",
+        "label": "专色分版数 (≤ 2色)",
+        "value": "4 专色",
+        "status": "pass",
+        "detail": "已分离主纹/辅纹/烫金独立图层，可直接出菲林"
+      },
+      {
+        "id": "seamless-closure",
+        "label": "安全出血与构图边距",
+        "value": "0mm 出血",
+        "status": "pass",
+        "detail": "已预留 4.5mm 裁切/卷边安全区"
+      },
+      {
+        "id": "craft-path",
+        "label": "矢量路径与加工总长",
+        "value": "154 路径 · 3.43m",
+        "status": "pass",
+        "detail": "烫金/重点雕刻路径 0.98m，油墨覆盖率约 37%"
+      }
+    ],
+    "cadEntities": {
+      "bookmark": {
+        "CUT": 2,
+        "CREASE": 0,
+        "ENGRAVE": 268,
+        "FOIL": 79,
+        "BLEED": 0
+      },
+      "dieline": {
+        "CUT": 11,
+        "CREASE": 7,
+        "ENGRAVE": 0,
+        "FOIL": 2,
+        "BLEED": 1
+      }
+    },
+    "reliefStl": {
+      "triangleCount": 32256,
+      "watertight": true,
+      "boundingBoxMm": [
+        90,
+        90,
+        5.3
+      ],
+      "volumeCm3": 23.99,
+      "estimatedGramsPLA": 29.8,
+      "estimatedGramsResin": 27.6,
+      "estimatedGramsWalnut": 15.8
+    }
+  },
+  "costTiers": {
+    "moq100": {
+      "qty": 100,
+      "tier": {
+        "qty": 100,
+        "plateFee": 1200,
+        "material": 14,
+        "process": 12.5,
+        "packaging": 6.5,
+        "retail": 118
+      },
+      "plateFee": 1200,
+      "platePerUnit": 12,
+      "materialUnit": 14,
+      "processUnit": 12.5,
+      "packagingUnit": 6.5,
+      "unitCost": 45,
+      "totalBudget": 4500,
+      "suggestedRetail": 118,
+      "grossMarginPct": 61.9,
+      "leadTimeDays": "7-10 工作日",
+      "dfmPassed": true
+    },
+    "moq500": {
+      "qty": 500,
+      "tier": {
+        "qty": 500,
+        "plateFee": 1200,
+        "material": 10.5,
+        "process": 7.4,
+        "packaging": 4.8,
+        "retail": 118
+      },
+      "plateFee": 1200,
+      "platePerUnit": 2.4,
+      "materialUnit": 10.5,
+      "processUnit": 7.4,
+      "packagingUnit": 4.8,
+      "unitCost": 25.1,
+      "totalBudget": 12550,
+      "suggestedRetail": 118,
+      "grossMarginPct": 78.7,
+      "leadTimeDays": "12-16 工作日",
+      "dfmPassed": true
+    },
+    "moq2000": {
+      "qty": 2000,
+      "tier": {
+        "qty": 2000,
+        "plateFee": 0,
+        "material": 8.2,
+        "process": 4.9,
+        "packaging": 3.2,
+        "retail": 118
+      },
+      "plateFee": 0,
+      "platePerUnit": 0,
+      "materialUnit": 8.2,
+      "processUnit": 4.9,
+      "packagingUnit": 3.2,
+      "unitCost": 16.3,
+      "totalBudget": 32600,
+      "suggestedRetail": 118,
+      "grossMarginPct": 86.2,
+      "leadTimeDays": "18-24 工作日",
+      "dfmPassed": true
+    }
+  }
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "folder": "01-lanke-weiqi",
+    "stl": {
+      "tri_count": 32256,
+      "non_manifold_edges": 0,
+      "bad_winding_edges": 0,
+      "watertight": true,
+      "bbox_mm": [
+        90.0,
+        90.0,
+        5.3
+      ],
+      "volume_cm3": 24.54
+    },
+    "bookmark_dxf_segments": {
+      "CUT": 60,
+      "ENGRAVE": 2503,
+      "FOIL": 2151
+    },
+    "dieline_dxf_segments": {
+      "CUT": 38,
+      "CREASE": 7,
+      "BLEED": 4,
+      "FOIL": 5
+    },
+    "pdf_bytes": 2028013,
+    "svg_proof_png": "QZ-LK-4092-master-vector-300dpi-proof.png"
+  },
+  {
+    "folder": "02-nankong-liqi",
+    "stl": {
+      "tri_count": 32256,
+      "non_manifold_edges": 0,
+      "bad_winding_edges": 0,
+      "watertight": true,
+      "bbox_mm": [
+        90.0,
+        90.0,
+        5.3
+      ],
+      "volume_cm3": 24.98
+    },
+    "bookmark_dxf_segments": {
+      "CUT": 60,
+      "ENGRAVE": 2676,
+      "FOIL": 6446
+    },
+    "dieline_dxf_segments": {
+      "CUT": 38,
+      "CREASE": 7,
+      "BLEED": 4,
+      "FOIL": 5
+    },
+    "pdf_bytes": 2490536,
+    "svg_proof_png": "QZ-NK-5128-master-vector-300dpi-proof.png"
+  },
+  {
+    "folder": "03-longyou-shiyun",
+    "stl": {
+      "tri_count": 32256,
+      "non_manifold_edges": 0,
+      "bad_winding_edges": 0,
+      "watertight": true,
+      "bbox_mm": [
+        90.0,
+        90.0,
+        5.3
+      ],
+      "volume_cm3": 25.93
+    },
+    "bookmark_dxf_segments": {
+      "CUT": 60,
+      "ENGRAVE": 1120,
+      "FOIL": 758
+    },
+    "dieline_dxf_segments": {
+      "CUT": 38,
+      "CREASE": 7,
+      "BLEED": 4,
+      "FOIL": 5
+    },
+    "pdf_bytes": 2276734,
+    "svg_proof_png": "QZ-LY-6084-master-vector-300dpi-proof.png"
+  },
+  {
+    "folder": "04-jianglang-yingbai",
+    "stl": {
+      "tri_count": 32256,
+      "non_manifold_edges": 0,
+      "bad_winding_edges": 0,
+      "watertight": true,
+      "bbox_mm": [
+        90.0,
+        90.0,
+        5.3
+      ],
+      "volume_cm3": 24.39
+    },
+    "bookmark_dxf_segments": {
+      "CUT": 60,
+      "ENGRAVE": 1233,
+      "FOIL": 208
+    },
+    "dieline_dxf_segments": {
+      "CUT": 38,
+      "CREASE": 7,
+      "BLEED": 4,
+      "FOIL": 5
+    },
+    "pdf_bytes": 1805013,
+    "svg_proof_png": "QZ-JL-7315-master-vector-300dpi-proof.png"
+  },
+  {
+    "folder": "05-qianyuan-zhimai",
+    "stl": {
+      "tri_count": 32256,
+      "non_manifold_edges": 0,
+      "bad_winding_edges": 0,
+      "watertight": true,
+      "bbox_mm": [
+        90.0,
+        90.0,
+        5.3
+      ],
+      "volume_cm3": 23.99
+    },
+    "bookmark_dxf_segments": {
+      "CUT": 60,
+      "ENGRAVE": 3518,
+      "FOIL": 1662
+    },
+    "dieline_dxf_segments": {
+      "CUT": 38,
+      "CREASE": 7,
+      "BLEED": 4,
+      "FOIL": 5
+    },
+    "pdf_bytes": 1892468,
+    "svg_proof_png": "QZ-QY-8204-master-vector-300dpi-proof.png"
+  }
+]

@@ -1,0 +1,187 @@
+{
+  "schema": "quzhou-craft-techpack/v1",
+  "generatedAt": "2026-11-28T03:25:30.693Z",
+  "designId": "QZ-NK-5128",
+  "culturalDNA": {
+    "primary": "南孔礼器",
+    "origin": "浙江衢州 · 府山街道孔氏南宗家庙",
+    "heritageTag": "国家级非遗 · 衢州祭孔大典 · 南孔圣地",
+    "secondaryFusion": "钱源纸脉",
+    "fusionRatio": 0.14,
+    "palette": "家庙朱丹",
+    "pantones": [
+      {
+        "role": "底色 / 礼笺宣白",
+        "code": "PANTONE 7527 C",
+        "hex": "#F6F0E4",
+        "cmyk": "3 / 5 / 11 / 0"
+      },
+      {
+        "role": "主纹 / 阙里朱漆",
+        "code": "PANTONE 7621 C",
+        "hex": "#9F2F25",
+        "cmyk": "22 / 88 / 86 / 20"
+      },
+      {
+        "role": "辅纹 / 碑拓松烟",
+        "code": "PANTONE Black 6 C",
+        "hex": "#26211D",
+        "cmyk": "68 / 66 / 65 / 78"
+      },
+      {
+        "role": "烫金 / 银杏古金",
+        "code": "PANTONE 871 C",
+        "hex": "#C99B3B",
+        "cmyk": "19 / 34 / 82 / 5"
+      }
+    ]
+  },
+  "productSpec": {
+    "carrierId": "box",
+    "carrierName": "南孔有礼 · 烫金礼盒包装",
+    "craftProcess": "350g特种开化棉纹纸 · 专色胶印 + 871C电化铝烫金 + 模切压痕",
+    "materialSpec": "350g FSC认证开化棉麻特种艺术纸 · 4专色胶印 + 局部激凸(0.4mm) + 库尔兹871C哑金烫印 + 激光刀模压痕",
+    "localSupplyChain": "衢州智造新城特种纸包装厂 / 开化手工纸联名面纸",
+    "dimensionsMm": {
+      "width": 95,
+      "depth": 95,
+      "height": 105,
+      "bleedMm": 3
+    }
+  },
+  "manufacturingMetrics": {
+    "totalPaths": 429,
+    "totalPathMm": 7279.7,
+    "foilPathMm": 2453.1,
+    "inkCoveragePct": 50,
+    "foilCoveragePct": 13,
+    "strokePass": true,
+    "dfmChecks": [
+      {
+        "id": "stroke-tolerance",
+        "label": "最小线宽公差 (≥ 0.3mm)",
+        "value": "0.50mm",
+        "status": "pass",
+        "detail": "符合工厂蚀刻/烫金/印染清晰成像下限"
+      },
+      {
+        "id": "spot-colors",
+        "label": "专色分版数 (≤ 4色)",
+        "value": "4 专色",
+        "status": "pass",
+        "detail": "已分离主纹/辅纹/烫金独立图层，可直接出菲林"
+      },
+      {
+        "id": "seamless-closure",
+        "label": "周期四方/周长闭环校验",
+        "value": "0.00mm 误差",
+        "status": "pass",
+        "detail": "三角周期谐波+边界镜像映射，无缝拼接"
+      },
+      {
+        "id": "craft-path",
+        "label": "矢量路径与加工总长",
+        "value": "429 路径 · 7.28m",
+        "status": "pass",
+        "detail": "烫金/重点雕刻路径 2.45m，油墨覆盖率约 50%"
+      }
+    ],
+    "cadEntities": {
+      "bookmark": {
+        "CUT": 2,
+        "CREASE": 0,
+        "ENGRAVE": 662,
+        "FOIL": 198,
+        "BLEED": 0
+      },
+      "dieline": {
+        "CUT": 11,
+        "CREASE": 7,
+        "ENGRAVE": 0,
+        "FOIL": 2,
+        "BLEED": 1
+      }
+    },
+    "reliefStl": {
+      "triangleCount": 32256,
+      "watertight": true,
+      "boundingBoxMm": [
+        90,
+        90,
+        5.3
+      ],
+      "volumeCm3": 24.98,
+      "estimatedGramsPLA": 31,
+      "estimatedGramsResin": 28.7,
+      "estimatedGramsWalnut": 16.5
+    }
+  },
+  "costTiers": {
+    "moq100": {
+      "qty": 100,
+      "tier": {
+        "qty": 100,
+        "plateFee": 2400,
+        "material": 8.5,
+        "process": 7.2,
+        "packaging": 1.5,
+        "retail": 68
+      },
+      "plateFee": 2400,
+      "platePerUnit": 24,
+      "materialUnit": 8.5,
+      "processUnit": 7.2,
+      "packagingUnit": 1.5,
+      "unitCost": 41.2,
+      "totalBudget": 4120,
+      "suggestedRetail": 68,
+      "grossMarginPct": 39.4,
+      "leadTimeDays": "7-10 工作日",
+      "dfmPassed": true
+    },
+    "moq500": {
+      "qty": 500,
+      "tier": {
+        "qty": 500,
+        "plateFee": 2400,
+        "material": 6.2,
+        "process": 4.1,
+        "packaging": 1,
+        "retail": 68
+      },
+      "plateFee": 2400,
+      "platePerUnit": 4.8,
+      "materialUnit": 6.2,
+      "processUnit": 4.1,
+      "packagingUnit": 1,
+      "unitCost": 16.1,
+      "totalBudget": 8050,
+      "suggestedRetail": 68,
+      "grossMarginPct": 76.3,
+      "leadTimeDays": "12-16 工作日",
+      "dfmPassed": true
+    },
+    "moq2000": {
+      "qty": 2000,
+      "tier": {
+        "qty": 2000,
+        "plateFee": 0,
+        "material": 4.6,
+        "process": 2.4,
+        "packaging": 0.6,
+        "retail": 68
+      },
+      "plateFee": 0,
+      "platePerUnit": 0,
+      "materialUnit": 4.6,
+      "processUnit": 2.4,
+      "packagingUnit": 0.6,
+      "unitCost": 7.6,
+      "totalBudget": 15200,
+      "suggestedRetail": 68,
+      "grossMarginPct": 88.8,
+      "leadTimeDays": "18-24 工作日",
+      "dfmPassed": true
+    }
+  }
+}

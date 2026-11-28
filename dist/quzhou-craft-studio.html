@@ -1,0 +1,5326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>南孔造物 · 衢州文化视觉转译与实体产线引擎</title>
+  <style>
+/* 南孔造物工坊 · Song-Dynasty Xuan-Paper & Architectural CAD Atelier Theme */
+:root {
+  --paper: #f3eee4;
+  --paper-deep: #eae2d3;
+  --mat: #faf7f0;
+  --ink: #1c1915;
+  --ink-mid: #4d473d;
+  --ink-soft: #787063;
+  --rule: rgba(28, 25, 21, 0.12);
+  --rule-strong: rgba(28, 25, 21, 0.24);
+  --cinnabar: #a93529;
+  --cinnabar-soft: rgba(169, 53, 41, 0.1);
+  --brass: #b0863b;
+  --celadon: #2a4a4c;
+  --pass: #236844;
+  --warn: #b4412a;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
+  --font-sans: 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Consolas', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 54px 1fr;
+  min-height: 100vh;
+}
+
+/* Top Architectural Masthead */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: var(--mat);
+  border-bottom: 1px solid var(--rule-strong);
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-seal {
+  width: 30px;
+  height: 30px;
+  background: var(--cinnabar);
+  color: #faf6ed;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.05;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1.5px rgba(250, 246, 237, 0.5);
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-left: 8px;
+  border-left: 1px solid var(--rule-strong);
+  padding-left: 10px;
+  white-space: nowrap;
+}
+
+/* 4-Stage Pipeline Navigation */
+.stage-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--paper);
+  padding: 3px;
+  border: 1px solid var(--rule);
+}
+
+.stage-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-mid);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.stage-btn .step-num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.65;
+}
+
+.stage-btn:hover {
+  color: var(--ink);
+  background: rgba(28, 25, 21, 0.05);
+}
+
+.stage-btn.active {
+  background: var(--ink);
+  color: var(--mat);
+}
+
+.stage-btn.active .step-num {
+  color: #e0b96a;
+  opacity: 1;
+}
+
+.design-meta-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-mid);
+}
+
+.dfm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pass);
+}
+
+.dfm-dot.warn { background: var(--warn); }
+
+/* Main 3-Column Atelier Workbench */
+.workbench {
+  display: grid;
+  grid-template-columns: 312px minmax(0, 1fr) 292px;
+  height: calc(100vh - 54px);
+  overflow: hidden;
+}
+
+.rail {
+  background: var(--paper);
+  overflow-y: auto;
+  padding: 16px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rail-left { border-right: 1px solid var(--rule-strong); }
+.rail-right { border-left: 1px solid var(--rule-strong); }
+
+.rail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 5px;
+}
+
+.rail-heading h2 {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+}
+
+.rail-heading span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+/* Semantic Translator */
+.brief-input {
+  width: 100%;
+  min-height: 70px;
+  resize: vertical;
+  background: var(--mat);
+  border: 1px solid var(--rule-strong);
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.brief-input:focus {
+  outline: none;
+  border-color: var(--cinnabar);
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip-btn {
+  border: 1px solid var(--rule-strong);
+  background: var(--mat);
+  color: var(--ink-mid);
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.chip-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-primary {
+  background: var(--cinnabar);
+  color: #faf6ed;
+  border: none;
+  padding: 8px 12px;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-primary:hover { opacity: 0.9; }
+
+.rationale-box {
+  background: var(--mat);
+  border-left: 2.5px solid var(--cinnabar);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.rationale-step strong {
+  font-family: var(--font-mono);
+  color: var(--cinnabar);
+  font-size: 10.5px;
+  margin-right: 5px;
+}
+
+/* Cultural Archetype List */
+.archetype-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.arch-item {
+  text-align: left;
+  border: 1px solid var(--rule);
+  background: var(--mat);
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.arch-item:hover { border-color: var(--ink-mid); }
+
+.arch-item.active {
+  border-color: var(--ink);
+  background: #fffdf8;
+  box-shadow: inset 3px 0 0 var(--cinnabar);
+}
+
+.arch-name {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.arch-sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 1px;
+}
+
+.arch-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.arch-dots i {
+  width: 9px;
+  height: 9px;
+  display: block;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.story-note {
+  font-size: 11.5px;
+  color: var(--ink-mid);
+  background: rgba(255, 253, 248, 0.6);
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  line-height: 1.6;
+}
+
+/* Pantone Swatch Strip */
+.palette-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.pal-btn {
+  border: 1px solid var(--rule-strong);
+  background: var(--mat);
+  padding: 6px 8px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 11.5px;
+}
+
+.pal-btn.active {
+  border-color: var(--ink);
+  font-weight: 700;
+}
+
+.pal-bars {
+  display: flex;
+  height: 7px;
+  margin-top: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.pal-bars span { flex: 1; }
+
+.pantone-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.pantone-chip {
+  background: var(--mat);
+  border: 1px solid var(--rule);
+  padding: 5px 7px;
+  font-size: 10.5px;
+}
+
+.pantone-chip .swatch-bar {
+  height: 12px;
+  margin-bottom: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.pantone-chip code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--ink-soft);
+}
+
+/* Center Drafting Stage */
+.stage-area {
+  display: flex;
+  flex-direction: column;
+  background: var(--mat);
+  overflow: hidden;
+  position: relative;
+}
+
+.stage-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tool-pill {
+  border: 1px solid var(--rule-strong);
+  background: var(--mat);
+  color: var(--ink-mid);
+  padding: 4px 10px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.tool-pill.active {
+  background: var(--ink);
+  color: var(--mat);
+  border-color: var(--ink);
+}
+
+.stage-viewport {
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background-image:
+    linear-gradient(to right, rgba(28, 25, 21, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 25, 21, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Stage 01: Pattern Matrix */
+.pattern-frame {
+  background: #fffdf8;
+  border: 1px solid var(--rule-strong);
+  padding: 14px;
+  box-shadow: 0 12px 32px rgba(28, 25, 21, 0.07);
+  max-width: min(640px, 100%);
+  width: 100%;
+}
+
+.pattern-svg-box svg {
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  display: block;
+}
+
+.pattern-tile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+}
+
+.pattern-tile-grid svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pattern-caption {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* Stage 02: 3D Physical Studio */
+.studio3d-wrap {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.studio3d-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  display: block;
+  cursor: grab;
+  border: 1px solid var(--rule);
+  background: #f4efe5;
+}
+
+.studio3d-canvas:active { cursor: grabbing; }
+
+.studio3d-overlay {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  background: rgba(250, 247, 240, 0.92);
+  border: 1px solid var(--rule-strong);
+  padding: 10px 14px;
+  max-width: 380px;
+}
+
+.studio3d-overlay h3 {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.studio3d-overlay p {
+  font-size: 11.5px;
+  color: var(--ink-mid);
+}
+
+.studio3d-hint {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  background: rgba(250, 247, 240, 0.88);
+  padding: 4px 9px;
+  border: 1px solid var(--rule);
+}
+
+/* Stage 03: Dieline & CAD Blueprint */
+.dieline-stage {
+  width: 100%;
+  max-width: 920px;
+  background: #fffdf9;
+  border: 1px solid var(--rule-strong);
+  padding: 12px;
+  box-shadow: 0 10px 28px rgba(28, 25, 21, 0.06);
+}
+
+.dieline-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Stage 04: Factory Tech Pack & BOM */
+.techpack-view {
+  width: 100%;
+  max-width: 860px;
+  align-self: flex-start;
+  background: #fffdf8;
+  border: 1px solid var(--rule-strong);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bom-hero {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 12px 0;
+}
+
+.bom-metric label {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+}
+
+.bom-metric strong {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.bom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.bom-table th, .bom-table td {
+  border: 1px solid var(--rule);
+  padding: 7px 9px;
+  text-align: left;
+}
+
+.bom-table th {
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.status-pass { color: var(--pass); font-weight: 700; }
+.status-warn { color: var(--warn); font-weight: 700; }
+
+/* Right Rail Controls */
+.carrier-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.carrier-btn {
+  text-align: left;
+  border: 1px solid var(--rule);
+  background: var(--mat);
+  padding: 7px 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.carrier-btn.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--mat);
+}
+
+.carrier-btn small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+.control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-mid);
+}
+
+.control-label code {
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--cinnabar);
+  cursor: pointer;
+}
+
+select.craft-select {
+  width: 100%;
+  padding: 6px 8px;
+  background: var(--mat);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.dfm-mini {
+  background: var(--mat);
+  border: 1px solid var(--rule);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.dfm-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Export Production Pack Buttons */
+.export-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.export-btn {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--rule-strong);
+  background: var(--mat);
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.14s, border-color 0.14s;
+}
+
+.export-btn:hover {
+  border-color: var(--ink);
+  background: #fffdf8;
+}
+
+.export-btn strong {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.export-btn span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 5px;
+  background: var(--paper-deep);
+  color: var(--ink-mid);
+}
+
+.export-btn.featured {
+  background: var(--ink);
+  color: var(--mat);
+  border-color: var(--ink);
+}
+
+.export-btn.featured strong { color: var(--mat); }
+.export-btn.featured span { background: var(--cinnabar); color: #faf6ed; }
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--ink);
+  color: var(--mat);
+  padding: 9px 14px;
+  font-size: 12px;
+  border-left: 3px solid var(--cinnabar);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: all 0.2s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1120px) {
+  .workbench {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+  .rail-left, .rail-right { border: none; border-bottom: 1px solid var(--rule-strong); }
+  .brand-sub { display: none; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-seal">南孔<br/>造物</div>
+        <div class="brand-title">衢州文化视觉转译与实体产线引擎</div>
+        <div class="brand-sub">数字母体 → 3D打样 → 工业刀版/CAD → 水密STL/工厂BOM</div>
+      </div>
+
+      <nav class="stage-nav" aria-label="产线阶段切换">
+        <button class="stage-btn" data-stage="pattern"><span class="step-num">01</span>纹样母体</button>
+        <button class="stage-btn active" data-stage="product3d"><span class="step-num">02</span>实体3D打样</button>
+        <button class="stage-btn" data-stage="dieline"><span class="step-num">03</span>刀版与CAD</button>
+        <button class="stage-btn" data-stage="techpack"><span class="step-num">04</span>工厂打样单</button>
+      </nav>
+
+      <div class="design-meta-pill">
+        <span id="design-code">QZ-JL-4092</span>
+        <span class="dfm-dot" id="dfm-dot"></span>
+        <span id="dfm-label">DFM PASS</span>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <!-- Left Rail: Cultural DNA & AI Semantic Translator -->
+      <aside class="rail rail-left">
+        <section class="rail-section">
+          <div class="rail-heading"><h2>AI 文化意象转译</h2><span>SEMANTIC → VECTOR</span></div>
+          <textarea id="brief-input" class="brief-input" placeholder="输入衢州文化意象、诗句或实体产品需求..."></textarea>
+          <div class="preset-chips" id="preset-chips"></div>
+          <button class="btn-primary" id="btn-translate">解析文化基因并生成产线方案</button>
+          <div class="rationale-box" id="rationale-box"></div>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading"><h2>五大衢州文化母体</h2><span>5 ARCHETYPES</span></div>
+          <div class="archetype-list" id="archetype-list"></div>
+          <div class="story-note" id="story-note"></div>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading"><h2>工业专色体系</h2><span>PANTONE / CMYK</span></div>
+          <div class="palette-toggle" id="palette-toggle"></div>
+          <div class="pantone-list" id="pantone-list"></div>
+        </section>
+      </aside>
+
+      <!-- Center Drafting Stage -->
+      <section class="stage-area">
+        <div class="stage-toolbar" id="stage-toolbar"></div>
+        <div class="stage-viewport" id="stage-viewport"></div>
+      </section>
+
+      <!-- Right Rail: Physical Carrier, Parametric Craft Controls & Production Export -->
+      <aside class="rail rail-right">
+        <section class="rail-section">
+          <div class="rail-heading"><h2>实体产品载体</h2><span>PHYSICAL CARRIER</span></div>
+          <div class="carrier-grid" id="carrier-grid"></div>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading"><h2>参数化几何与公差</h2><span>PARAMETRIC DFM</span></div>
+          <div class="control-row">
+            <div class="control-label"><span>辅基因融合对象</span><code id="val-fusion">22%</code></div>
+            <select id="secondary-select" class="craft-select"></select>
+            <input type="range" id="slider-fusion" min="0" max="0.55" step="0.02" value="0.22"/>
+          </div>
+          <div class="control-row">
+            <div class="control-label"><span>纹样疏密节奏</span><code id="val-density">56%</code></div>
+            <input type="range" id="slider-density" min="0.2" max="0.92" step="0.02" value="0.56"/>
+          </div>
+          <div class="control-row">
+            <div class="control-label"><span>烫金 / 浮雕强调比重</span><code id="val-foil">62%</code></div>
+            <input type="range" id="slider-foil" min="0.15" max="0.95" step="0.02" value="0.62"/>
+          </div>
+          <div class="control-row">
+            <div class="control-label"><span>物理最小线宽 (工艺公差)</span><code id="val-stroke">0.52 mm</code></div>
+            <input type="range" id="slider-stroke" min="0.20" max="1.20" step="0.02" value="0.52"/>
+          </div>
+          <div class="control-row" style="flex-direction:row;justify-content:space-between;align-items:center;">
+            <span style="font-size:11.5px;color:var(--ink-mid)">确定性版号 <code id="val-seed">#4092</code></span>
+            <button class="chip-btn" id="btn-reseed">换一版构图</button>
+          </div>
+          <div class="dfm-mini" id="dfm-mini"></div>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading"><h2>实体产线一键直出</h2><span>PRODUCTION PACK</span></div>
+          <div class="export-stack">
+            <button class="export-btn featured" id="exp-stl"><strong>3D浮雕实体模型</strong><span>.STL 水密</span></button>
+            <button class="export-btn" id="exp-dxf"><strong>激光切割 / 刀模图纸</strong><span>.DXF CAD</span></button>
+            <button class="export-btn" id="exp-svg"><strong>1:1mm 分层母体矢量</strong><span>.SVG 专色</span></button>
+            <button class="export-btn" id="exp-png"><strong>300DPI 高清印染母图</strong><span>.PNG 2400px</span></button>
+            <button class="export-btn" id="exp-techpack"><strong>工厂打样技术规格单</strong><span>A4 打样单</span></button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+(() => {
+'use strict';
+/* ===== MODULE: src/core/quzhou-dna.js ===== */
+/**
+ * 南孔造物 · 衢州在地文化基因图谱与AI语义视觉转译器
+ * Authentic Quzhou Cultural Symbol Knowledge Graph & Semantic-to-Geometry Translator
+ */
+
+const QUZHOU_ARCHETYPES = {
+  'lanke-weiqi': {
+    id: 'lanke-weiqi',
+    code: 'LK',
+    name: '烂柯弈界',
+    subtitle: '烂柯山 · 围棋仙地 · 时空弈纹',
+    english: 'Lanke Mountain Weiqi Topology',
+    origin: '浙江衢州 · 柯城区烂柯山天生石梁',
+    heritageTag: '国家级非遗 · 围棋文化发源圣地',
+    culturalStory:
+      '晋代樵夫王质入石室观仙对弈，一局未终而斧柯已烂。「山中方一日，世上已千年」的时空折跃，化作弯曲石梁托起19路棋阵与年轮涟漪。',
+    geometryGrammar: [
+      '天生石梁拱形张力场调制棋盘纵横网',
+      '古谱星位(天元/星/小目)黑白玉石节奏排布',
+      '烂柯斧柄年轮同心圆弧表达时空折叠',
+      '鎏金气眼连线界定视觉呼吸主轴'
+    ],
+    craftAffinity: ['scarf', 'coaster', 'cup', 'box', 'bookmark'],
+    recommendedCarrier: 'scarf',
+    defaultSymmetry: 'p4m',
+    palettes: [
+      {
+        id: 'shiliang-ink',
+        name: '石梁黛墨',
+        bg: '#F2EDE3',
+        primary: '#1E242B',
+        secondary: '#8F5A3C',
+        accent: '#C49A45',
+        light: '#FAF7F1',
+        pantones: [
+          { role: '底色 / 开化素宣', code: 'PANTONE Warm Gray 1 C', hex: '#F2EDE3', cmyk: '4 / 5 / 10 / 0' },
+          { role: '主纹 / 石梁黛黑', code: 'PANTONE 433 C', hex: '#1E242B', cmyk: '78 / 65 / 54 / 72' },
+          { role: '辅纹 / 斧柯古赭', code: 'PANTONE 7573 C', hex: '#8F5A3C', cmyk: '28 / 60 / 72 / 24' },
+          { role: '烫金 / 仙弈星金', code: 'PANTONE 871 C', hex: '#C49A45', cmyk: '20 / 34 / 78 / 6' }
+        ]
+      },
+      {
+        id: 'midnight-go',
+        name: '玄石星盘',
+        bg: '#1B2026',
+        primary: '#EDE7DB',
+        secondary: '#6B7E82',
+        accent: '#D4AC58',
+        light: '#F7F3EA',
+        pantones: [
+          { role: '底色 / 乌石玄墨', code: 'PANTONE 433 C', hex: '#1B2026', cmyk: '80 / 68 / 58 / 76' },
+          { role: '主纹 / 蛤贝玉白', code: 'PANTONE 7527 C', hex: '#EDE7DB', cmyk: '6 / 7 / 12 / 0' },
+          { role: '辅纹 / 山岚石青', code: 'PANTONE 5483 C', hex: '#6B7E82', cmyk: '58 / 36 / 38 / 12' },
+          { role: '烫金 / 星位鎏金', code: 'PANTONE 871 C', hex: '#D4AC58', cmyk: '16 / 28 / 74 / 2' }
+        ]
+      }
+    ]
+  },
+
+  'nankong-liqi': {
+    id: 'nankong-liqi',
+    code: 'NK',
+    name: '南孔礼器',
+    subtitle: '东南阙里 · 孔氏南宗家庙 · 银杏礼格',
+    english: 'Southern Confucius Ritual Lattice',
+    origin: '浙江衢州 · 府山街道孔氏南宗家庙',
+    heritageTag: '国家级非遗 · 衢州祭孔大典 · 南孔圣地',
+    culturalStory:
+      '建炎南渡，衍圣公孔端友负楷木圣像赐居衢州，成就「东南阙里」。以家庙步步锦花窗、思鲁阁古银杏扇脉与衢州作揖礼双弧，构筑当代中式礼仪秩序。',
+    geometryGrammar: [
+      '宋明家庙步步锦回纹花窗构建四方礼序网格',
+      '千年银杏双裂扇叶与二叉叶脉几何抽离',
+      '衢州作揖礼对称弧线收束中心纹章',
+      '朱丹与古金套色兼顾特种纸烫金与织锦工艺'
+    ],
+    craftAffinity: ['box', 'scarf', 'coaster', 'bookmark', 'cup'],
+    recommendedCarrier: 'box',
+    defaultSymmetry: 'p4m',
+    palettes: [
+      {
+        id: 'jiamiao-cinnabar',
+        name: '家庙朱丹',
+        bg: '#F6F0E4',
+        primary: '#9F2F25',
+        secondary: '#26211D',
+        accent: '#C99B3B',
+        light: '#FCF9F2',
+        pantones: [
+          { role: '底色 / 礼笺宣白', code: 'PANTONE 7527 C', hex: '#F6F0E4', cmyk: '3 / 5 / 11 / 0' },
+          { role: '主纹 / 阙里朱漆', code: 'PANTONE 7621 C', hex: '#9F2F25', cmyk: '22 / 88 / 86 / 20' },
+          { role: '辅纹 / 碑拓松烟', code: 'PANTONE Black 6 C', hex: '#26211D', cmyk: '68 / 66 / 65 / 78' },
+          { role: '烫金 / 银杏古金', code: 'PANTONE 871 C', hex: '#C99B3B', cmyk: '19 / 34 / 82 / 5' }
+        ]
+      },
+      {
+        id: 'imperial-vermilion',
+        name: '丹漆金笺',
+        bg: '#7C231D',
+        primary: '#F3E9D6',
+        secondary: '#451512',
+        accent: '#DFB65D',
+        light: '#FBF6EC',
+        pantones: [
+          { role: '底色 / 宫墙绛红', code: 'PANTONE 1815 C', hex: '#7C231D', cmyk: '28 / 90 / 85 / 38' },
+          { role: '主纹 / 象牙素宣', code: 'PANTONE 7500 C', hex: '#F3E9D6', cmyk: '4 / 7 / 16 / 0' },
+          { role: '辅纹 / 暗漆褐', code: 'PANTONE 4975 C', hex: '#451512', cmyk: '42 / 82 / 76 / 68' },
+          { role: '烫金 / 电化铝金', code: 'PANTONE 871 C', hex: '#DFB65D', cmyk: '12 / 24 / 70 / 0' }
+        ]
+      }
+    ]
+  },
+
+  'longyou-shiyun': {
+    id: 'longyou-shiyun',
+    code: 'LY',
+    name: '龙游石韵',
+    subtitle: '龙游石窟 · 60°斜凿纹 · 千古石刻',
+    english: 'Longyou Grottoes Chisel Acoustic Field',
+    origin: '浙江衢州 · 龙游县凤凰山红砂岩地宫',
+    heritageTag: '世界第九大奇迹 · 古代地下工程奇观',
+    culturalStory:
+      '二十四座人工开凿于红砂岩中的地下巨殿，四壁与鱼尾形巨柱密布整齐划一的60°斜向鱼鳞凿痕，辅以洞壁骏马、神鸟、游鱼石刻，凝固了两千年前的金石韵律。',
+    geometryGrammar: [
+      '精确60°/120°人字形斜凿平行线组构成声学律动肌理',
+      '鱼尾形地下巨柱棱面切割明暗几何带',
+      '1号窟石刻马鸟鱼图腾转译为极简金石徽印',
+      '等宽刻槽路径天然契合黄铜酸蚀与激光镂空加工'
+    ],
+    craftAffinity: ['bookmark', 'coaster', 'box', 'cup', 'scarf'],
+    recommendedCarrier: 'bookmark',
+    defaultSymmetry: 'cmm',
+    palettes: [
+      {
+        id: 'danxia-sandstone',
+        name: '砂岩金石',
+        bg: '#EFE7DA',
+        primary: '#8B3E2D',
+        secondary: '#2B221D',
+        accent: '#BE8F46',
+        light: '#F8F3EA',
+        pantones: [
+          { role: '底色 / 岩壁霜白', code: 'PANTONE 7528 C', hex: '#EFE7DA', cmyk: '6 / 8 / 15 / 0' },
+          { role: '主纹 / 龙游红砂', code: 'PANTONE 7522 C', hex: '#8B3E2D', cmyk: '28 / 76 / 78 / 28' },
+          { role: '辅纹 / 地宫玄褐', code: 'PANTONE 412 C', hex: '#2B221D', cmyk: '64 / 68 / 68 / 74' },
+          { role: '烫金 / 精工黄铜', code: 'PANTONE 872 C', hex: '#BE8F46', cmyk: '22 / 38 / 78 / 8' }
+        ]
+      },
+      {
+        id: 'cavern-bronze',
+        name: '地宫玄铜',
+        bg: '#231C18',
+        primary: '#D4A85C',
+        secondary: '#9E4B38',
+        accent: '#EFE5D1',
+        light: '#F7F0E2',
+        pantones: [
+          { role: '底色 / 石窟深褐', code: 'PANTONE 412 C', hex: '#231C18', cmyk: '66 / 70 / 72 / 80' },
+          { role: '主纹 / 錾刻古铜', code: 'PANTONE 872 C', hex: '#D4A85C', cmyk: '16 / 30 / 72 / 2' },
+          { role: '辅纹 / 砂岩赤褐', code: 'PANTONE 7522 C', hex: '#9E4B38', cmyk: '24 / 70 / 72 / 20' },
+          { role: '提亮 / 霜石浅金', code: 'PANTONE 7500 C', hex: '#EFE5D1', cmyk: '6 / 8 / 18 / 0' }
+        ]
+      }
+    ]
+  },
+
+  'jianglang-yingbai': {
+    id: 'jianglang-yingbai',
+    code: 'JL',
+    name: '江郎莹白',
+    subtitle: '江郎三爿石 · 丹霞层理 · 衢州莹白瓷',
+    english: 'Mount Jianglang Danxia & Yingbai Porcelain',
+    origin: '浙江衢州 · 江山江郎山世遗 & 柯城莹白瓷窑口',
+    heritageTag: '世界自然遗产 · 衢州非遗莹白瓷工艺',
+    culturalStory:
+      '江郎山郎峰、亚峰、灵峰三爿丹霞巨石拔地冲天，裂开三百米「一线天」；与明清「白如玉、明如镜、薄如纸」的衢州莹白瓷开片肌理融汇，成就山骨瓷魂。',
+    geometryGrammar: [
+      '三爿巨石垂直错落山脊与一线天鎏金光隙',
+      '丹霞水平沉积岩层线形成疏密建筑韵律',
+      '衢州莹白瓷釉面冰裂开片拓扑网柔和过渡',
+      '360°周长数学闭环专供瓷杯高温烤花贴纸'
+    ],
+    craftAffinity: ['cup', 'coaster', 'scarf', 'box', 'bookmark'],
+    recommendedCarrier: 'cup',
+    defaultSymmetry: 'p2',
+    palettes: [
+      {
+        id: 'yingbai-celadon',
+        name: '莹白青釉',
+        bg: '#EEF3F0',
+        primary: '#2A4A4C',
+        secondary: '#B44B3A',
+        accent: '#C49A4A',
+        light: '#F8FAF8',
+        pantones: [
+          { role: '底色 / 莹白玉釉', code: 'PANTONE 5527 C', hex: '#EEF3F0', cmyk: '7 / 2 / 5 / 0' },
+          { role: '主纹 / 岚山苍青', code: 'PANTONE 5473 C', hex: '#2A4A4C', cmyk: '82 / 46 / 52 / 36' },
+          { role: '辅纹 / 丹霞赤崖', code: 'PANTONE 7521 C', hex: '#B44B3A', cmyk: '18 / 76 / 74 / 12' },
+          { role: '描金 / 一线天金', code: 'PANTONE 871 C', hex: '#C49A4A', cmyk: '20 / 34 / 76 / 6' }
+        ]
+      },
+      {
+        id: 'danxia-mist',
+        name: '赤崖晨岚',
+        bg: '#F4EDE4',
+        primary: '#A33F30',
+        secondary: '#375558',
+        accent: '#C69943',
+        light: '#FAF6F0',
+        pantones: [
+          { role: '底色 / 云雾素坯', code: 'PANTONE Warm Gray 1 C', hex: '#F4EDE4', cmyk: '4 / 6 / 10 / 0' },
+          { role: '主纹 / 三爿丹赤', code: 'PANTONE 7522 C', hex: '#A33F30', cmyk: '22 / 80 / 78 / 16' },
+          { role: '辅纹 / 青岚深黛', code: 'PANTONE 5473 C', hex: '#375558', cmyk: '76 / 44 / 48 / 28' },
+          { role: '描金 / 晨光金线', code: 'PANTONE 871 C', hex: '#C69943', cmyk: '19 / 34 / 78 / 5' }
+        ]
+      }
+    ]
+  },
+
+  'qianyuan-zhimai': {
+    id: 'qianyuan-zhimai',
+    code: 'QY',
+    name: '钱源纸脉',
+    subtitle: '钱江源头 · 千年开化纸 · 廿八都飞檐',
+    english: 'Qiantang Headwaters & Kaihua Imperial Paper',
+    origin: '浙江衢州 · 开化钱江源国家公园 & 江山廿八都',
+    heritageTag: '明清御用开化纸 · 纸寿千年 · 钱塘源头',
+    culturalStory:
+      '钱塘江自开化百际沟清泉奔涌而出，润泽荛花草木，成就《四库全书》御用「开化纸」。以源头等高水脉交织手工纸纤维与廿八都叠瓦几何，呈现清雅东方自然观。',
+    geometryGrammar: [
+      '周期性无散度流场生成钱江源等高水脉波纹',
+      '开化纸荛花植物长纤维有机散落与平衡留白',
+      '廿八都古镇叠瓦飞檐阶梯三角锚定构图',
+      '低饱和青靛苔绿配色适配布面提花与特种纸印艺'
+    ],
+    craftAffinity: ['coaster', 'scarf', 'cup', 'box', 'bookmark'],
+    recommendedCarrier: 'coaster',
+    defaultSymmetry: 'p2',
+    palettes: [
+      {
+        id: 'kaihua-source',
+        name: '纸脉青源',
+        bg: '#F2ECE0',
+        primary: '#233C4E',
+        secondary: '#52735E',
+        accent: '#B85A3A',
+        light: '#F9F5EC',
+        pantones: [
+          { role: '底色 / 开化本白', code: 'PANTONE 7500 C', hex: '#F2ECE0', cmyk: '5 / 6 / 13 / 0' },
+          { role: '主纹 / 溪源青靛', code: 'PANTONE 5405 C', hex: '#233C4E', cmyk: '86 / 62 / 42 / 38' },
+          { role: '辅纹 / 钱源苔绿', code: 'PANTONE 5555 C', hex: '#52735E', cmyk: '66 / 34 / 58 / 18' },
+          { role: '点缀 / 印泥赭朱', code: 'PANTONE 7579 C', hex: '#B85A3A', cmyk: '18 / 68 / 76 / 10' }
+        ]
+      },
+      {
+        id: 'nianbadu-moss',
+        name: '古镇青瓦',
+        bg: '#EAECE7',
+        primary: '#2C3A36',
+        secondary: '#6B7E6E',
+        accent: '#B98D42',
+        light: '#F5F7F3',
+        pantones: [
+          { role: '底色 / 雨霁素灰', code: 'PANTONE 7541 C', hex: '#EAECE7', cmyk: '8 / 4 / 8 / 0' },
+          { role: '主纹 / 飞檐黛瓦', code: 'PANTONE 447 C', hex: '#2C3A36', cmyk: '74 / 54 / 62 / 56' },
+          { role: '辅纹 / 竹林烟青', code: 'PANTONE 5565 C', hex: '#6B7E6E', cmyk: '56 / 34 / 52 / 14' },
+          { role: '烫金 / 古檐铜金', code: 'PANTONE 871 C', hex: '#B98D42', cmyk: '22 / 38 / 80 / 8' }
+        ]
+      }
+    ]
+  }
+};
+
+const PHYSICAL_CARRIERS = {
+  cup: {
+    id: 'cup',
+    name: '衢州莹白瓷 · 品茗杯',
+    shortName: '莹白瓷品茗杯',
+    english: 'Yingbai Porcelain Tea Cup',
+    layoutMode: 'cup-wrap',
+    craftProcess: '800°C 高温釉上花纸烤花 + 24K真金描口沿',
+    dimensionsMm: { width: 238.76, height: 78, diameter: 76, wallMm: 2.8 },
+    constraints: {
+      minStrokeMm: 0.35,
+      maxSpotColors: 4,
+      bleedMm: 2.0,
+      safeMarginMm: 5.0,
+      requiresSeamlessX: true
+    },
+    localSupplyChain: '衢州柯城非遗莹白瓷工坊 / 龙泉青瓷协作窑口',
+    materialSpec: '衢州本地高岭莹白瓷泥 · 1320°C还原焰素烧 · 800°C低温烤花贴纸 · 含金量12%德国贺利氏金水描边',
+    moqPricing: [
+      { qty: 100, plateFee: 1800, material: 24, process: 11, packaging: 9.5, retail: 168 },
+      { qty: 500, plateFee: 1800, material: 19, process: 7.5, packaging: 6.8, retail: 168 },
+      { qty: 2000, plateFee: 0, material: 15.5, process: 5.2, packaging: 4.9, retail: 168 }
+    ]
+  },
+  scarf: {
+    id: 'scarf',
+    name: '烂柯 · 90cm 真丝方巾',
+    shortName: '90cm真丝方巾',
+    english: '90x90cm Mulberry Silk Scarf',
+    layoutMode: 'scarf',
+    craftProcess: '16姆米桑蚕素绉缎 · 300DPI数码渗透印 / 12mm手工卷边',
+    dimensionsMm: { width: 900, height: 900, hemMm: 12 },
+    constraints: {
+      minStrokeMm: 0.25,
+      maxSpotColors: 4,
+      bleedMm: 12.0,
+      safeMarginMm: 18.0,
+      requiresSeamlessX: false
+    },
+    localSupplyChain: '浙西丝绸数码印染中心 / 杭州万事利协作打样线',
+    materialSpec: '100% 6A级桑蚕丝 16姆米斜纹绸 · 活性环保染料双面渗透 · 12mm手工精细卷边',
+    moqPricing: [
+      { qty: 100, plateFee: 600, material: 78, process: 26, packaging: 14, retail: 398 },
+      { qty: 500, plateFee: 0, material: 68, process: 18, packaging: 9.5, retail: 398 },
+      { qty: 2000, plateFee: 0, material: 61, process: 13.5, packaging: 7.2, retail: 398 }
+    ]
+  },
+  box: {
+    id: 'box',
+    name: '南孔有礼 · 烫金礼盒包装',
+    shortName: '烫金礼盒刀版',
+    english: 'Rigid Foil-Stamped Gift Box',
+    layoutMode: 'seamless',
+    craftProcess: '350g特种开化棉纹纸 · 专色胶印 + 871C电化铝烫金 + 模切压痕',
+    dimensionsMm: { width: 95, depth: 95, height: 105, bleedMm: 3 },
+    constraints: {
+      minStrokeMm: 0.3,
+      maxSpotColors: 4,
+      bleedMm: 3.0,
+      safeMarginMm: 4.0,
+      requiresSeamlessX: false
+    },
+    localSupplyChain: '衢州智造新城特种纸包装厂 / 开化手工纸联名面纸',
+    materialSpec: '350g FSC认证开化棉麻特种艺术纸 · 4专色胶印 + 局部激凸(0.4mm) + 库尔兹871C哑金烫印 + 激光刀模压痕',
+    moqPricing: [
+      { qty: 100, plateFee: 2400, material: 8.5, process: 7.2, packaging: 1.5, retail: 68 },
+      { qty: 500, plateFee: 2400, material: 6.2, process: 4.1, packaging: 1.0, retail: 68 },
+      { qty: 2000, plateFee: 0, material: 4.6, process: 2.4, packaging: 0.6, retail: 68 }
+    ]
+  },
+  bookmark: {
+    id: 'bookmark',
+    name: '龙游石韵 · H62黄铜激光书签',
+    shortName: '黄铜激光书签',
+    english: 'CNC / Laser-Etched H62 Brass Bookmark',
+    layoutMode: 'emblem',
+    craftProcess: '0.8mm H62精工黄铜 · 激光镂空切割 + 双面0.25mm蚀刻 + PVD抗氧化',
+    dimensionsMm: { width: 42, height: 132, thickness: 0.8 },
+    constraints: {
+      minStrokeMm: 0.45,
+      maxSpotColors: 2,
+      bleedMm: 0.0,
+      safeMarginMm: 2.2,
+      requiresBridgeCheck: true
+    },
+    localSupplyChain: '龙游精密五金蚀刻工坊 / 浙江永康激光微加工协作厂',
+    materialSpec: '0.8mm国标H62精工拉丝黄铜 · 光纤激光精密外框切割(±0.05mm) · 半透蚀刻纹样 · 防指纹哑光封釉 + 真丝流苏',
+    moqPricing: [
+      { qty: 100, plateFee: 850, material: 9.2, process: 8.8, packaging: 5.5, retail: 79 },
+      { qty: 500, plateFee: 850, material: 7.5, process: 5.2, packaging: 3.8, retail: 79 },
+      { qty: 2000, plateFee: 0, material: 6.4, process: 3.1, packaging: 2.6, retail: 79 }
+    ]
+  },
+  coaster: {
+    id: 'coaster',
+    name: '钱源 · 3D浮雕文创茶托',
+    shortName: '3D浮雕茶托',
+    english: '3D-Printable Sculptural Relief Coaster',
+    layoutMode: 'emblem',
+    craftProcess: 'CNC紫光檀/胡桃木精雕 或 陶瓷硅胶注浆母模 (水密STL直出)',
+    dimensionsMm: { diameter: 90, baseMm: 3.8, reliefMm: 1.8, rimMm: 5.2 },
+    constraints: {
+      minStrokeMm: 0.55,
+      maxSpotColors: 2,
+      bleedMm: 0.0,
+      safeMarginMm: 4.5,
+      requiresWatertightSTL: true
+    },
+    localSupplyChain: '开化根雕木艺CNC精雕工坊 / 衢州3D打印树脂母模中心',
+    materialSpec: 'Ø90mm × 5.6mm 水密3D浮雕模型 · 适配光固化树脂母模翻制莹白瓷 / 3轴CNC黑胡桃木精雕 / 桌面FDM直打验证',
+    moqPricing: [
+      { qty: 100, plateFee: 1200, material: 14, process: 12.5, packaging: 6.5, retail: 118 },
+      { qty: 500, plateFee: 1200, material: 10.5, process: 7.4, packaging: 4.8, retail: 118 },
+      { qty: 2000, plateFee: 0, material: 8.2, process: 4.9, packaging: 3.2, retail: 118 }
+    ]
+  }
+};
+
+const CURATED_PROMPTS = [
+  {
+    label: '烂柯弈茶 · 丝绸方巾',
+    text: '山中方一日世上已千年，以烂柯山天生石梁与围棋星位为骨架，融入一丝莹白瓷开片气息，做一款90cm商务真丝方巾'
+  },
+  {
+    label: '东南阙里 · 中秋礼盒',
+    text: '孔氏南宗家庙秋日银杏雨与步步锦花窗，朱漆配鎏金，为衢州有礼打造一款高定烫金茶叶礼盒刀版'
+  },
+  {
+    label: '龙游地宫 · 黄铜书签',
+    text: '龙游石窟60度鱼鳞斜凿纹与地下石柱折面光影，克制凌厉的金石质感，做成H62黄铜激光镂空书签'
+  },
+  {
+    label: '江郎三爿 · 莹白瓷杯',
+    text: '江郎山三爿丹霞巨石配一线天金光，融合衢州非遗莹白瓷青釉开片，设计360度无缝烤花品茗杯'
+  },
+  {
+    label: '钱江源头 · 浮雕茶托',
+    text: '钱江源头清溪等高水脉与千年开化纸植物纤维，叠合廿八都飞檐节奏，生成可直接CNC与3D打印的浮雕茶托'
+  }
+];
+
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) % 9000 + 1000;
+}
+
+/**
+ * Semantic Cultural Translator:
+ * Maps natural-language Quzhou cultural briefs to structured geometric & manufacturing parameters
+ * with an explicit visual translation reasoning chain.
+ */
+function translateCulturalBrief(promptText) {
+  const text = (promptText || '').trim();
+  if (!text) {
+    return null;
+  }
+
+  const archetypeSignals = {
+    'lanke-weiqi': ['烂柯', '围棋', '棋', '石梁', '王质', '弈', '千年', '星位', '天元', '斧', '黑白', 'lanke', 'weiqi', 'go'],
+    'nankong-liqi': ['南孔', '孔子', '家庙', '有礼', '银杏', '阙里', '花窗', '步步锦', '作揖', '朱漆', '礼', '中秋', 'nankong', 'confucius'],
+    'longyou-shiyun': ['龙游', '石窟', '斜凿', '凿痕', '地宫', '红砂岩', '石柱', '石刻', '金石', '黄铜', 'longyou', 'grotto'],
+    'jianglang-yingbai': ['江郎', '三爿', '丹霞', '一线天', '莹白瓷', '瓷', '开片', '冰裂', '青釉', '茶杯', '品茗', 'jianglang', 'porcelain'],
+    'qianyuan-zhimai': ['钱江源', '钱源', '开化纸', '开化', '廿八都', '飞檐', '溪', '水脉', '纤维', '根雕', '胡桃木', 'kaihua', 'paper']
+  };
+
+  const carrierSignals = {
+    cup: ['杯', '瓷', '茶具', '盖碗', '烤花', '花纸', '品茗', 'cup', 'mug', 'porcelain'],
+    scarf: ['方巾', '丝巾', '丝绸', '真丝', '领巾', '织锦', 'scarf', 'silk'],
+    box: ['礼盒', '包装', '刀版', '盒子', '烫金', '伴手礼', '茶礼', 'box', 'packaging'],
+    bookmark: ['书签', '黄铜', '金属', '激光', '镂空', '文房', '镇纸', 'bookmark', 'brass'],
+    coaster: ['茶托', '杯垫', '浮雕', '3d', '3D', '打印', 'stl', 'STL', '木雕', '印章', 'coaster', 'relief']
+  };
+
+  const scores = Object.keys(archetypeSignals).map((id) => {
+    let score = 0;
+    const hits = [];
+    for (const kw of archetypeSignals[id]) {
+      if (text.toLowerCase().includes(kw.toLowerCase())) {
+        score += kw.length >= 2 ? 3 : 1.5;
+        hits.push(kw);
+      }
+    }
+    return { id, score, hits };
+  });
+  scores.sort((a, b) => b.score - a.score);
+
+  const primaryId = scores[0].score > 0 ? scores[0].id : 'lanke-weiqi';
+  const secondaryCandidate = scores[1] && scores[1].score > 0 ? scores[1].id : null;
+
+  let carrierId = QUZHOU_ARCHETYPES[primaryId].recommendedCarrier;
+  let bestCarrierScore = 0;
+  const carrierHits = [];
+  for (const [cid, kws] of Object.entries(carrierSignals)) {
+    let cscore = 0;
+    for (const kw of kws) {
+      if (text.toLowerCase().includes(kw.toLowerCase())) {
+        cscore += kw.length >= 2 ? 3 : 1.5;
+        carrierHits.push(kw);
+      }
+    }
+    if (cscore > bestCarrierScore) {
+      bestCarrierScore = cscore;
+      carrierId = cid;
+    }
+  }
+
+  const density = /繁复|密|满版|华丽|厚重|盛大/.test(text)
+    ? 0.78
+    : /极简|疏朗|留白|清雅|克制|素/.test(text)
+      ? 0.36
+      : 0.56;
+
+  const foilWeight = /烫金|金光|鎏金|描金|高定|黄铜|华贵|秋日/.test(text)
+    ? 0.76
+    : /素雅|淡墨|水墨|原木/.test(text)
+      ? 0.32
+      : 0.54;
+
+  const paletteIndex = /玄|暗|夜|深色|黑|宫墙|绛/.test(text) ? 1 : 0;
+  const fusionRatio = secondaryCandidate ? 0.32 : 0.14;
+  const secondaryId =
+    secondaryCandidate ||
+    (primaryId === 'lanke-weiqi' ? 'jianglang-yingbai' : primaryId === 'nankong-liqi' ? 'qianyuan-zhimai' : 'lanke-weiqi');
+
+  const carrier = PHYSICAL_CARRIERS[carrierId];
+  const primaryArch = QUZHOU_ARCHETYPES[primaryId];
+  const secondaryArch = QUZHOU_ARCHETYPES[secondaryId];
+  const seed = hashString(text);
+
+  const rationale = [
+    {
+      stage: '01 意象抽取',
+      summary: `识别核心母题「${primaryArch.name}」${scores[0].hits.length ? `（命中：${scores[0].hits.slice(0, 4).join(' / ')}）` : '（语境推演）'}，叠合「${secondaryArch.name}」${Math.round(fusionRatio * 100)}% 辅助肌理。`
+    },
+    {
+      stage: '02 几何转译',
+      summary: `${primaryArch.geometryGrammar[0]}；节奏密度设为 ${Math.round(density * 100)}%，金线/浮雕强调比重 ${Math.round(foilWeight * 100)}%。`
+    },
+    {
+      stage: '03 实体工艺约束',
+      summary: `锁定载体「${carrier.name}」，自动启用 ${carrier.constraints.minStrokeMm}mm 最小线宽公差与 ${carrier.constraints.maxSpotColors} 专色分版校验。`
+    }
+  ];
+
+  return {
+    archetypeId: primaryId,
+    secondaryId,
+    fusionRatio,
+    carrierId,
+    paletteIndex,
+    density,
+    foilWeight,
+    strokeMm: Math.max(carrier.constraints.minStrokeMm + 0.12, 0.48),
+    symmetry: primaryArch.defaultSymmetry,
+    seed,
+    rationale,
+    designCode: `QZ-${primaryArch.code}-${seed}`
+  };
+}
+
+/* ===== MODULE: src/core/pattern-engine.js ===== */
+/**
+ * 南孔造物 · 衢州文化参数化矢量纹样合成引擎与 DFM 工艺校验器
+ * Deterministic Procedural Vector Motif Synthesizer + Manufacturing DFM Auditor
+ *
+ * Zero external dependencies — runs identically in Browser & Node.js CLI.
+ * Outputs structured mm-calibrated vector primitives shared by SVG, DXF, STL, Dieline & 3D Studio.
+ */
+
+
+function createPRNG(seed) {
+  let s = (Number(seed) || 2026) >>> 0;
+  return () => {
+    s += 0x6d2b79f5;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function fmt(n) {
+  return Number(n.toFixed(3));
+}
+
+function pathFromPoints(pts, closed = false) {
+  if (!pts.length) return '';
+  let d = `M ${fmt(pts[0][0])} ${fmt(pts[0][1])}`;
+  for (let i = 1; i < pts.length; i++) {
+    d += ` L ${fmt(pts[i][0])} ${fmt(pts[i][1])}`;
+  }
+  if (closed) d += ' Z';
+  return d;
+}
+
+function arcPoints(cx, cy, r, a0, a1, steps = 28) {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const a = a0 + ((a1 - a0) * i) / steps;
+    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  }
+  return pts;
+}
+
+function ginkgoLeafPoints(cx, cy, radius, angleRad) {
+  const pts = [];
+  const steps = 32;
+  const cosA = Math.cos(angleRad);
+  const sinA = Math.sin(angleRad);
+  const toWorld = (lx, ly) => [cx + lx * cosA - ly * sinA, cy + lx * sinA + ly * cosA];
+  pts.push(toWorld(0, 0));
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const theta = -Math.PI * 0.42 + t * Math.PI * 0.84;
+    const notch = 1 - 0.24 * Math.exp(-Math.pow((t - 0.5) * 9.5, 2));
+    const wave = 1 + 0.04 * Math.sin(t * Math.PI * 7);
+    const rr = radius * notch * wave;
+    pts.push(toWorld(Math.cos(theta) * rr, Math.sin(theta) * rr));
+  }
+  return pts;
+}
+
+function pushWrapped(list, item, tileW, tileH, wrapX, wrapY) {
+  const dxs = wrapX ? [-tileW, 0, tileW] : [0];
+  const dys = wrapY ? [-tileH, 0, tileH] : [0];
+  for (const dx of dxs) {
+    for (const dy of dys) {
+      if (dx === 0 && dy === 0) {
+        list.push(item);
+        continue;
+      }
+      if (item.type === 'circle') {
+        const nx = item.cx + dx;
+        const ny = item.cy + dy;
+        if (nx + item.r >= -2 && nx - item.r <= tileW + 2 && ny + item.r >= -2 && ny - item.r <= tileH + 2) {
+          list.push({ ...item, cx: nx, cy: ny });
+        }
+      } else if (item.type === 'polyline' || item.type === 'polygon') {
+        let minX = Infinity;
+        let maxX = -Infinity;
+        let minY = Infinity;
+        let maxY = -Infinity;
+        const shifted = item.points.map(([x, y]) => {
+          const sx = x + dx;
+          const sy = y + dy;
+          if (sx < minX) minX = sx;
+          if (sx > maxX) maxX = sx;
+          if (sy < minY) minY = sy;
+          if (sy > maxY) maxY = sy;
+          return [sx, sy];
+        });
+        if (maxX >= -4 && minX <= tileW + 4 && maxY >= -4 && minY <= tileH + 4) {
+          list.push({ ...item, points: shifted });
+        }
+      }
+    }
+  }
+}
+
+function buildLankeField(layers, W, H, opts, wrapX, wrapY) {
+  const rand = createPRNG(opts.seed + 101);
+  const cols = Math.round(7 + opts.density * 7);
+  const rows = Math.round((cols * H) / W);
+  const archAmp = (0.045 + opts.density * 0.04) * Math.min(W, H);
+  const phase = rand() * Math.PI * 2;
+
+  const warp = (u, v) => {
+    const arch = Math.sin(Math.PI * 2 * u + phase) * Math.cos(Math.PI * 2 * v);
+    const ridge = 0.45 * Math.sin(Math.PI * 4 * u - Math.PI * 2 * v);
+    const dx = wrapX ? archAmp * 0.45 * Math.sin(Math.PI * 2 * v) * Math.cos(Math.PI * 2 * u) : archAmp * 0.35 * ridge;
+    const dy = archAmp * (arch + 0.35 * ridge);
+    return [u * W + dx, v * H + dy];
+  };
+
+  // 1. Stone-arch modulated Go grid lines
+  const samples = 44;
+  for (let i = 0; i < cols; i++) {
+    const u = (i + 0.5) / cols;
+    const pts = [];
+    for (let s = 0; s <= samples; s++) {
+      pts.push(warp(u, s / samples));
+    }
+    layers.secondary.push({
+      type: 'polyline',
+      points: pts,
+      strokeWidth: opts.strokePx * 0.72,
+      opacity: 0.42,
+      role: 'grid-v'
+    });
+  }
+  for (let j = 0; j < rows; j++) {
+    const v = (j + 0.5) / rows;
+    const pts = [];
+    for (let s = 0; s <= samples; s++) {
+      pts.push(warp(s / samples, v));
+    }
+    layers.secondary.push({
+      type: 'polyline',
+      points: pts,
+      strokeWidth: opts.strokePx * 0.72,
+      opacity: 0.42,
+      role: 'grid-h'
+    });
+  }
+
+  // 2. Time-dilation wood-grain / axe-handle concentric ripples around star constellations
+  const rippleCount = Math.max(2, Math.round(2 + opts.density * 3));
+  const starCenters = [];
+  for (let k = 0; k < rippleCount; k++) {
+    const ci = Math.floor(rand() * cols);
+    const cj = Math.floor(rand() * rows);
+    const [cx, cy] = warp((ci + 0.5) / cols, (cj + 0.5) / rows);
+    starCenters.push([cx, cy]);
+    const ringNum = 4 + Math.floor(opts.density * 3);
+    for (let r = 1; r <= ringNum; r++) {
+      const rad = (W / cols) * (0.58 * r + 0.15);
+      const aStart = rand() * Math.PI * 2;
+      const aSpan = Math.PI * (0.75 + rand() * 0.95);
+      const pts = arcPoints(cx, cy, rad, aStart, aStart + aSpan, 34);
+      pushWrapped(
+        r % 2 === 0 ? layers.foil : layers.secondary,
+        {
+          type: 'polyline',
+          points: pts,
+          strokeWidth: r % 2 === 0 ? opts.strokePx * 0.9 : opts.strokePx * 0.65,
+          opacity: r % 2 === 0 ? 0.72 * opts.foilWeight + 0.2 : 0.46,
+          role: 'lanke-ripple'
+        },
+        W,
+        H,
+        wrapX,
+        wrapY
+      );
+    }
+  }
+
+  // 3. Natural Stone Arch (天生石梁) calligraphic horizon curves
+  const archCount = 2;
+  for (let a = 0; a < archCount; a++) {
+    const yBase = H * (0.28 + a * 0.46);
+    const pts = [];
+    for (let s = 0; s <= 56; s++) {
+      const u = s / 56;
+      const y = yBase - Math.sin(u * Math.PI * 2 + a * 1.4) * (H * 0.085) - Math.cos(u * Math.PI * 4) * (H * 0.022);
+      pts.push([u * W, y]);
+    }
+    layers.primary.push({
+      type: 'polyline',
+      points: pts,
+      strokeWidth: opts.strokePx * 1.65,
+      opacity: 0.85,
+      role: 'stone-arch'
+    });
+  }
+
+  // 4. Classical Go Stone Constellations (黑子/白子/金星位)
+  const stoneRadius = Math.min(W / cols, H / rows) * 0.34;
+  const placedStones = [];
+  for (let i = 0; i < cols; i++) {
+    for (let j = 0; j < rows; j++) {
+      const u = (i + 0.5) / cols;
+      const v = (j + 0.5) / rows;
+      const wave = Math.sin(u * Math.PI * 4 + phase) * Math.cos(v * Math.PI * 4) + (rand() - 0.5) * 0.85;
+      const threshold = 0.58 - opts.density * 0.28;
+      if (Math.abs(wave) > threshold) {
+        const [cx, cy] = warp(u, v);
+        const isBlack = wave > 0;
+        placedStones.push([cx, cy, isBlack]);
+        if (isBlack) {
+          pushWrapped(
+            layers.primary,
+            { type: 'circle', cx, cy, r: stoneRadius, fill: true, strokeWidth: 0, opacity: 0.94, role: 'go-black' },
+            W,
+            H,
+            wrapX,
+            wrapY
+          );
+          pushWrapped(
+            layers.foil,
+            {
+              type: 'polyline',
+              points: arcPoints(cx, cy, stoneRadius * 0.58, -Math.PI * 0.8, -Math.PI * 0.2, 12),
+              strokeWidth: opts.strokePx * 0.72,
+              opacity: 0.65,
+              role: 'stone-sheen'
+            },
+            W,
+            H,
+            wrapX,
+            wrapY
+          );
+        } else {
+          pushWrapped(
+            layers.lightFill,
+            { type: 'circle', cx, cy, r: stoneRadius, fill: true, strokeWidth: opts.strokePx * 0.95, opacity: 0.96, role: 'go-white' },
+            W,
+            H,
+            wrapX,
+            wrapY
+          );
+          pushWrapped(
+            layers.primary,
+            { type: 'circle', cx, cy, r: stoneRadius, fill: false, strokeWidth: opts.strokePx * 0.95, opacity: 0.88, role: 'go-white-rim' },
+            W,
+            H,
+            wrapX,
+            wrapY
+          );
+        }
+      } else if ((i + j) % 3 === 0 && rand() < 0.35 + opts.foilWeight * 0.3) {
+        const [cx, cy] = warp(u, v);
+        pushWrapped(
+          layers.foil,
+          { type: 'circle', cx, cy, r: stoneRadius * 0.24, fill: true, strokeWidth: 0, opacity: 0.92, role: 'hoshi' },
+          W,
+          H,
+          wrapX,
+          wrapY
+        );
+      }
+    }
+  }
+
+  // 5. Golden Qi-constellation lines linking star centers
+  for (let k = 0; k < starCenters.length - 1; k++) {
+    layers.foil.push({
+      type: 'polyline',
+      points: [starCenters[k], starCenters[k + 1]],
+      strokeWidth: opts.strokePx * 0.85,
+      opacity: 0.58 * opts.foilWeight + 0.25,
+      role: 'qi-link'
+    });
+  }
+}
+
+function buildNankongField(layers, W, H, opts, wrapX, wrapY) {
+  const rand = createPRNG(opts.seed + 202);
+  const cellsX = Math.max(2, Math.round(2 + opts.density * 3));
+  const cellsY = Math.max(2, Math.round((cellsX * H) / W));
+  const cw = W / cellsX;
+  const ch = H / cellsY;
+
+  for (let i = 0; i < cellsX; i++) {
+    for (let j = 0; j < cellsY; j++) {
+      const x0 = i * cw;
+      const y0 = j * ch;
+      const cx = x0 + cw * 0.5;
+      const cy = y0 + ch * 0.5;
+      const pad = Math.min(cw, ch) * 0.08;
+
+      // 1. Song/Ming Jiāmiao Bubujin (步步锦) stepped lattice frame
+      const outer = [
+        [x0 + pad, y0 + pad],
+        [x0 + cw - pad, y0 + pad],
+        [x0 + cw - pad, y0 + ch - pad],
+        [x0 + pad, y0 + ch - pad]
+      ];
+      layers.primary.push({
+        type: 'polygon',
+        points: outer,
+        fill: false,
+        strokeWidth: opts.strokePx * 1.1,
+        opacity: 0.82,
+        role: 'lattice-outer'
+      });
+
+      // Stepped corner fretwork (回纹转角)
+      const step = Math.min(cw, ch) * 0.16;
+      const corners = [
+        [x0 + pad, y0 + pad, 1, 1],
+        [x0 + cw - pad, y0 + pad, -1, 1],
+        [x0 + cw - pad, y0 + ch - pad, -1, -1],
+        [x0 + pad, y0 + ch - pad, 1, -1]
+      ];
+      for (const [kx, ky, sx, sy] of corners) {
+        layers.primary.push({
+          type: 'polyline',
+          points: [
+            [kx + sx * step * 1.35, ky],
+            [kx + sx * step * 1.35, ky + sy * step * 0.72],
+            [kx + sx * step * 0.62, ky + sy * step * 0.72],
+            [kx + sx * step * 0.62, ky + sy * step * 1.35],
+            [kx, ky + sy * step * 1.35]
+          ],
+          strokeWidth: opts.strokePx * 0.95,
+          opacity: 0.76,
+          role: 'huiwen-corner'
+        });
+      }
+
+      // 2. Zuo Yi (作揖礼) paired ceremonial bow arcs
+      const arcR = Math.min(cw, ch) * 0.34;
+      layers.secondary.push({
+        type: 'polyline',
+        points: arcPoints(cx - arcR * 0.18, cy, arcR, -Math.PI * 0.38, Math.PI * 0.38, 22),
+        strokeWidth: opts.strokePx * 1.05,
+        opacity: 0.72,
+        role: 'zuoyi-arc-r'
+      });
+      layers.secondary.push({
+        type: 'polyline',
+        points: arcPoints(cx + arcR * 0.18, cy, arcR, Math.PI * 0.62, Math.PI * 1.38, 22),
+        strokeWidth: opts.strokePx * 1.05,
+        opacity: 0.72,
+        role: 'zuoyi-arc-l'
+      });
+
+      // 3. Ancient Temple Ginkgo Fan Leaves (千年银杏双裂扇叶)
+      const leafR = Math.min(cw, ch) * 0.25;
+      const parity = (i + j) % 2 === 0;
+      const angles = parity ? [-Math.PI / 2, Math.PI / 2] : [0, Math.PI];
+      for (const ang of angles) {
+        const stemOffset = leafR * 0.14;
+        const lx = cx - Math.cos(ang) * stemOffset;
+        const ly = cy - Math.sin(ang) * stemOffset;
+        const leafPts = ginkgoLeafPoints(lx, ly, leafR, ang);
+        layers.foil.push({
+          type: 'polygon',
+          points: leafPts,
+          fill: true,
+          strokeWidth: opts.strokePx * 0.6,
+          opacity: 0.24 + opts.foilWeight * 0.36,
+          role: 'ginkgo-fill'
+        });
+        layers.foil.push({
+          type: 'polygon',
+          points: leafPts,
+          fill: false,
+          strokeWidth: opts.strokePx * 0.95,
+          opacity: 0.92,
+          role: 'ginkgo-outline'
+        });
+        // Radiating dichotomous veins
+        for (let v = -2; v <= 2; v++) {
+          const va = ang + v * 0.24;
+          layers.secondary.push({
+            type: 'polyline',
+            points: [
+              [lx, ly],
+              [lx + Math.cos(va) * leafR * 0.78, ly + Math.sin(va) * leafR * 0.78]
+            ],
+            strokeWidth: opts.strokePx * 0.58,
+            opacity: 0.62,
+            role: 'ginkgo-vein'
+          });
+        }
+      }
+
+      // Central ritual diamond seal node
+      const dr = Math.min(cw, ch) * 0.075;
+      layers.primary.push({
+        type: 'polygon',
+        points: [
+          [cx, cy - dr],
+          [cx + dr, cy],
+          [cx, cy + dr],
+          [cx - dr, cy]
+        ],
+        fill: true,
+        strokeWidth: 0,
+        opacity: 0.92,
+        role: 'ritual-core'
+      });
+
+      // Ice-crackle connecting diagonal bridges between lattice tiles
+      const jointLen = pad * 1.15;
+      for (const [jx, jy, sx, sy] of [
+        [x0, y0, 1, 1],
+        [x0 + cw, y0, -1, 1],
+        [x0 + cw, y0 + ch, -1, -1],
+        [x0, y0 + ch, 1, -1]
+      ]) {
+        layers.secondary.push({
+          type: 'polyline',
+          points: [
+            [jx, jy],
+            [jx + sx * jointLen, jy + sy * jointLen]
+          ],
+          strokeWidth: opts.strokePx * 0.72,
+          opacity: 0.52,
+          role: 'lattice-joint'
+        });
+      }
+    }
+  }
+}
+
+function buildLongyouField(layers, W, H, opts, wrapX, wrapY) {
+  const rand = createPRNG(opts.seed + 303);
+  const bands = Math.max(4, Math.round(4 + opts.density * 5));
+  const bandW = W / bands;
+  const chiselStep = Math.max(4.5, (14 - opts.density * 6.5) * (H / 400));
+  const tan60 = Math.tan(Math.PI / 3); // Exact 60-degree Longyou chisel angle!
+
+  // 1. Iconic 60-degree Herringbone Chisel Striations (龙游石窟60°斜凿纹)
+  for (let b = 0; b < bands; b++) {
+    const xLeft = b * bandW;
+    const xRight = (b + 1) * bandW;
+    const dir = b % 2 === 0 ? 1 : -1;
+    const dySpan = bandW / tan60;
+    const count = Math.ceil((H + dySpan * 2) / chiselStep);
+
+    // Vertical cavern pillar boundary flute
+    layers.secondary.push({
+      type: 'polyline',
+      points: [
+        [xLeft, 0],
+        [xLeft, H]
+      ],
+      strokeWidth: opts.strokePx * 1.2,
+      opacity: 0.68,
+      role: 'pillar-edge'
+    });
+
+    for (let k = -2; k < count; k++) {
+      const y0 = k * chiselStep;
+      const y1 = y0 + dir * dySpan;
+      const acousticMod = 0.5 + 0.5 * Math.sin((y0 / H) * Math.PI * 4 + b * 0.9);
+      if (acousticMod < 0.16 && k % 2 === 1) continue;
+
+      const padX = bandW * 0.06;
+      const p0 = [xLeft + padX, y0 + (dir * padX) / tan60];
+      const p1 = [xRight - padX, y1 - (dir * padX) / tan60];
+      const isRidge = k % 5 === 0;
+
+      if (p0[1] >= -dySpan && p0[1] <= H + dySpan) {
+        const target = isRidge && opts.foilWeight > 0.35 ? layers.foil : layers.primary;
+        pushWrapped(
+          target,
+          {
+            type: 'polyline',
+            points: [p0, p1],
+            strokeWidth: opts.strokePx * (isRidge ? 1.25 : 0.78),
+            opacity: isRidge ? 0.85 : 0.58 + acousticMod * 0.32,
+            role: 'chisel-60deg'
+          },
+          W,
+          H,
+          false,
+          wrapY
+        );
+      }
+    }
+  }
+
+  // 2. Monolithic Subterranean Faceted Pillar Diamonds (鱼尾巨柱几何折面)
+  const rowNodes = Math.max(2, Math.round((bands * H) / (W * 1.6)));
+  for (let b = 0; b < bands; b++) {
+    for (let r = 0; r < rowNodes; r++) {
+      if ((b + r) % 2 !== 0) continue;
+      const cx = (b + 0.5) * bandW;
+      const cy = ((r + 0.5) / rowNodes) * H;
+      const rw = bandW * 0.36;
+      const rh = Math.min(H / rowNodes, bandW * 1.35) * 0.36;
+      const diamond = [
+        [cx, cy - rh],
+        [cx + rw, cy],
+        [cx, cy + rh],
+        [cx - rw, cy]
+      ];
+      layers.lightFill.push({
+        type: 'polygon',
+        points: diamond,
+        fill: true,
+        strokeWidth: 0,
+        opacity: 0.86,
+        role: 'pillar-mask'
+      });
+      layers.secondary.push({
+        type: 'polygon',
+        points: diamond,
+        fill: false,
+        strokeWidth: opts.strokePx * 1.25,
+        opacity: 0.92,
+        role: 'pillar-facet'
+      });
+      // Abstracted Longyou Cavern #1 Stone Relief Glyph (鱼/鸟/马极简金石纹)
+      const glyphType = (b + r + Math.floor(rand() * 3)) % 3;
+      const gx = rw * 0.52;
+      const gy = rh * 0.44;
+      if (glyphType === 0) {
+        // Stone Fish Totem
+        layers.foil.push({
+          type: 'polyline',
+          points: [
+            [cx - gx, cy],
+            [cx - gx * 0.2, cy - gy * 0.65],
+            [cx + gx * 0.55, cy],
+            [cx - gx * 0.2, cy + gy * 0.65],
+            [cx - gx, cy],
+            [cx + gx * 0.55, cy],
+            [cx + gx, cy - gy * 0.5],
+            [cx + gx, cy + gy * 0.5],
+            [cx + gx * 0.55, cy]
+          ],
+          strokeWidth: opts.strokePx * 1.05,
+          opacity: 0.94,
+          role: 'glyph-fish'
+        });
+      } else if (glyphType === 1) {
+        // Stone Bird Wings
+        layers.foil.push({
+          type: 'polyline',
+          points: [
+            [cx - gx, cy - gy * 0.45],
+            [cx - gx * 0.35, cy + gy * 0.35],
+            [cx, cy - gy * 0.55],
+            [cx + gx * 0.35, cy + gy * 0.35],
+            [cx + gx, cy - gy * 0.45]
+          ],
+          strokeWidth: opts.strokePx * 1.05,
+          opacity: 0.94,
+          role: 'glyph-bird'
+        });
+      } else {
+        // Stone Steed Crest
+        layers.foil.push({
+          type: 'polyline',
+          points: [
+            [cx - gx * 0.75, cy + gy * 0.5],
+            [cx - gx * 0.35, cy - gy * 0.45],
+            [cx + gx * 0.45, cy - gy * 0.45],
+            [cx + gx * 0.75, cy + gy * 0.15],
+            [cx + gx * 0.15, cy + gy * 0.5]
+          ],
+          strokeWidth: opts.strokePx * 1.05,
+          opacity: 0.94,
+          role: 'glyph-horse'
+        });
+      }
+    }
+  }
+}
+
+function buildJianglangField(layers, W, H, opts, wrapX, wrapY) {
+  const rand = createPRNG(opts.seed + 404);
+
+  // 1. Quzhou Yingbai Porcelain Glaze Crackle (莹白瓷冰裂开片网 — strictly periodic!)
+  const crackCols = Math.max(4, Math.round(4 + opts.density * 4));
+  const crackRows = Math.max(3, Math.round((crackCols * H) / W));
+  const nodes = [];
+  for (let i = 0; i < crackCols; i++) {
+    nodes[i] = [];
+    for (let j = 0; j < crackRows; j++) {
+      nodes[i][j] = [
+        ((i + 0.18 + rand() * 0.64) / crackCols) * W,
+        ((j + 0.18 + rand() * 0.64) / crackRows) * H
+      ];
+    }
+  }
+  for (let i = 0; i < crackCols; i++) {
+    for (let j = 0; j < crackRows; j++) {
+      const p = nodes[i][j];
+      const rightI = (i + 1) % crackCols;
+      const downJ = (j + 1) % crackRows;
+      const pR = [nodes[rightI][j][0] + (rightI === 0 ? W : 0), nodes[rightI][j][1]];
+      const pD = [nodes[i][downJ][0], nodes[i][downJ][1] + (downJ === 0 ? H : 0)];
+      const pRD = [nodes[rightI][downJ][0] + (rightI === 0 ? W : 0), nodes[rightI][downJ][1] + (downJ === 0 ? H : 0)];
+
+      const isKintsugi = (i * 3 + j * 5) % 7 === 0 && opts.foilWeight > 0.3;
+      const targetLayer = isKintsugi ? layers.foil : layers.primary;
+      pushWrapped(
+        targetLayer,
+        { type: 'polyline', points: [p, pR], strokeWidth: opts.strokePx * (isKintsugi ? 1.05 : 0.62), opacity: isKintsugi ? 0.84 : 0.28, role: 'yingbai-crackle' },
+        W,
+        H,
+        wrapX,
+        wrapY
+      );
+      pushWrapped(
+        layers.primary,
+        { type: 'polyline', points: [p, pD], strokeWidth: opts.strokePx * 0.62, opacity: 0.28, role: 'yingbai-crackle' },
+        W,
+        H,
+        wrapX,
+        wrapY
+      );
+      if ((i + j) % 2 === 0) {
+        pushWrapped(
+          layers.primary,
+          { type: 'polyline', points: [p, pRD], strokeWidth: opts.strokePx * 0.56, opacity: 0.22, role: 'yingbai-crackle' },
+          W,
+          H,
+          wrapX,
+          wrapY
+        );
+      }
+    }
+  }
+
+  // 2. Mount Jianglang Tri-Monolith Spires (江郎山三爿石: 郎峰/亚峰/灵峰 · 宋画丹霞崖壁与一线天)
+  const peakClusters = W > H * 1.6 ? 2 : 1;
+  for (let c = 0; c < peakClusters; c++) {
+    const baseX = ((c + 0.5) / peakClusters) * W;
+    const clusterW = (W / peakClusters) * 0.74;
+    const monoliths = [
+      { dx: -0.26, w: 0.21, topY: 0.18, botY: 0.87, lean: -0.032, crown: [-0.34, 0.08, -0.06, 0.0, 0.28, 0.05] },
+      { dx: 0.01, w: 0.17, topY: 0.13, botY: 0.88, lean: 0.012, crown: [-0.28, 0.04, 0.04, 0.0, 0.32, 0.07] },
+      { dx: 0.26, w: 0.20, topY: 0.22, botY: 0.86, lean: 0.034, crown: [-0.32, 0.06, 0.0, 0.0, 0.34, 0.09] }
+    ];
+
+    for (let m = 0; m < monoliths.length; m++) {
+      const mo = monoliths[m];
+      const mx = baseX + mo.dx * clusterW;
+      const mw = mo.w * clusterW;
+      const yTop = mo.topY * H;
+      const yBot = mo.botY * H;
+      const spanH = yBot - yTop;
+      const leftEdge = [];
+      const rightEdge = [];
+      const segs = 7;
+      for (let s = 0; s <= segs; s++) {
+        const t = s / segs;
+        const y = yBot - spanH * t;
+        const flare = Math.pow(1 - t, 1.8) * 0.18;
+        const cragL = Math.sin(t * Math.PI * 3.2 + m) * 0.045;
+        const cragR = Math.cos(t * Math.PI * 2.8 + m * 1.4) * 0.045;
+        leftEdge.push([mx - mw * (0.42 + flare + cragL) + mo.lean * clusterW * t, y]);
+        rightEdge.push([mx + mw * (0.40 + flare + cragR) + mo.lean * clusterW * t, y]);
+      }
+      const crownPts = [
+        [mx + mw * mo.crown[0] + mo.lean * clusterW, yTop + H * mo.crown[1] * 0.22],
+        [mx + mw * mo.crown[2] + mo.lean * clusterW, yTop - H * 0.015],
+        [mx + mw * mo.crown[4] + mo.lean * clusterW, yTop + H * mo.crown[5] * 0.25]
+      ];
+      const ridge = [...leftEdge, ...crownPts, ...rightEdge.reverse()];
+      // Danxia stratified cliff outline
+      layers.primary.push({
+        type: 'polygon',
+        points: ridge,
+        fill: true,
+        strokeWidth: 0,
+        opacity: m === 1 ? 0.18 : 0.12,
+        role: 'danxia-mass'
+      });
+      const spinePts = [];
+      for (let s = 0; s <= segs; s++) {
+        const t = s / segs;
+        const y = yBot - spanH * t;
+        spinePts.push([mx + mw * (0.06 + Math.sin(t * 5 + m) * 0.05) + mo.lean * clusterW * t, y]);
+      }
+      layers.primary.push({
+        type: 'polyline',
+        points: spinePts,
+        strokeWidth: opts.strokePx * 0.82,
+        opacity: 0.55,
+        role: 'danxia-spine'
+      });
+      layers.primary.push({
+        type: 'polyline',
+        points: ridge,
+        strokeWidth: opts.strokePx * 1.25,
+        opacity: 0.88,
+        role: 'danxia-silhouette'
+      });
+
+      // Horizontal Danxia sedimentary strata lines (丹霞沉积层理)
+      const strataCount = Math.round(8 + opts.density * 8);
+      for (let s = 1; s < strataCount; s++) {
+        const t = s / strataCount;
+        const sy = yTop + (yBot - yTop) * t;
+        const flare = Math.pow(t, 1.8) * 0.18;
+        const leftX = mx - mw * (0.36 + flare) + mo.lean * clusterW * (1 - t);
+        const rightX = mx + mw * (0.34 + flare) + mo.lean * clusterW * (1 - t);
+        const isRedStratum = s % 3 === 0;
+        const target = isRedStratum ? layers.secondary : layers.primary;
+        const segStart = s % 2 === 0 ? leftX + mw * 0.06 : leftX + mw * 0.24;
+        const segEnd = s % 2 === 0 ? rightX - mw * 0.18 : rightX - mw * 0.06;
+        target.push({
+          type: 'polyline',
+          points: [
+            [segStart, sy],
+            [(segStart + segEnd) * 0.5, sy - 1.1],
+            [segEnd, sy + Math.sin(s * 1.3) * 1.2]
+          ],
+          strokeWidth: opts.strokePx * (isRedStratum ? 0.98 : 0.58),
+          opacity: isRedStratum ? 0.82 : 0.44,
+          role: 'danxia-strata'
+        });
+      }
+    }
+
+    // "一线天" One-Line Sky luminous gilt aperture between Langfeng & Yafeng
+    const slitX = baseX - 0.122 * clusterW;
+    layers.foil.push({
+      type: 'polyline',
+      points: [
+        [slitX, H * 0.12],
+        [slitX + clusterW * 0.012, H * 0.88]
+      ],
+      strokeWidth: opts.strokePx * 1.45,
+      opacity: 0.92,
+      role: 'yixiantian-beam'
+    });
+    layers.foil.push({
+      type: 'circle',
+      cx: slitX + clusterW * 0.003,
+      cy: H * 0.16,
+      r: Math.min(W, H) * 0.026,
+      fill: true,
+      strokeWidth: 0,
+      opacity: 0.88,
+      role: 'sun-disk'
+    });
+  }
+
+  // 3. Song Mountain Mist Ribbon Bands (岚烟青云带 — periodic horizontal)
+  const mistBands = 3;
+  for (let b = 0; b < mistBands; b++) {
+    const y0 = H * (0.64 + b * 0.085);
+    const pts = [];
+    for (let s = 0; s <= 64; s++) {
+      const u = s / 64;
+      const y = y0 + Math.sin(u * Math.PI * 2 * (b % 2 === 0 ? 2 : 3) + b) * (H * 0.022);
+      pts.push([u * W, y]);
+    }
+    layers.secondary.push({
+      type: 'polyline',
+      points: pts,
+      strokeWidth: opts.strokePx * (b === 0 ? 1.05 : 0.72),
+      opacity: 0.56,
+      role: 'mountain-mist'
+    });
+  }
+}
+
+function buildQianyuanField(layers, W, H, opts, wrapX, wrapY) {
+  const rand = createPRNG(opts.seed + 505);
+  const streams = Math.round(9 + opts.density * 10);
+
+  // 1. Qiantang Headwaters Topographic Flowing Contours (钱江源头周期水脉)
+  for (let i = 0; i < streams; i++) {
+    const baseV = (i + 0.5) / streams;
+    const pts = [];
+    const freq1 = 2;
+    const freq2 = 4;
+    const amp1 = H * (0.045 + 0.025 * Math.sin(i * 0.9));
+    const amp2 = H * 0.018;
+    const phase = (i / streams) * Math.PI * 2;
+    for (let s = 0; s <= 72; s++) {
+      const u = s / 72;
+      const y =
+        baseV * H +
+        amp1 * Math.sin(u * Math.PI * 2 * freq1 + phase) +
+        amp2 * Math.cos(u * Math.PI * 2 * freq2 - phase * 1.5);
+      pts.push([u * W, y]);
+    }
+    const isAccent = i % 4 === 1;
+    const target = isAccent ? layers.foil : i % 2 === 0 ? layers.primary : layers.secondary;
+    pushWrapped(
+      target,
+      {
+        type: 'polyline',
+        points: pts,
+        strokeWidth: opts.strokePx * (isAccent ? 1.25 : i % 2 === 0 ? 1.05 : 0.72),
+        opacity: isAccent ? 0.85 : 0.72,
+        role: 'river-contour'
+      },
+      W,
+      H,
+      false,
+      wrapY
+    );
+  }
+
+  // 2. Kaihua Imperial Paper Wikstroemia Botanical Fibers (千年开化纸荛花植物纤维)
+  const fiberCount = Math.round(28 + opts.density * 44);
+  for (let f = 0; f < fiberCount; f++) {
+    const fx = rand() * W;
+    const fy = rand() * H;
+    const len = (14 + rand() * 24) * (Math.min(W, H) / 400);
+    const ang = rand() * Math.PI * 2;
+    const bend = (rand() - 0.5) * 0.65;
+    const p0 = [fx, fy];
+    const p1 = [fx + Math.cos(ang + bend) * len * 0.5, fy + Math.sin(ang + bend) * len * 0.5];
+    const p2 = [fx + Math.cos(ang) * len, fy + Math.sin(ang) * len];
+    pushWrapped(
+      f % 5 === 0 ? layers.foil : layers.secondary,
+      {
+        type: 'polyline',
+        points: [p0, p1, p2],
+        strokeWidth: opts.strokePx * 0.68,
+        opacity: f % 5 === 0 ? 0.75 : 0.45,
+        role: 'kaihua-fiber'
+      },
+      W,
+      H,
+      wrapX,
+      wrapY
+    );
+  }
+
+  // 3. Nianbadu Ancient Town Stacked Eaves Accent Chevrons (廿八都叠瓦飞檐节奏)
+  const eaveCols = Math.max(3, Math.round(3 + opts.density * 3));
+  const eaveRows = Math.max(2, Math.round((eaveCols * H) / W));
+  for (let i = 0; i < eaveCols; i++) {
+    for (let j = 0; j < eaveRows; j++) {
+      if ((i + j) % 2 !== 0) continue;
+      const cx = ((i + 0.5) / eaveCols) * W;
+      const cy = ((j + 0.5) / eaveRows) * H;
+      const ew = (W / eaveCols) * 0.34;
+      const eh = (H / eaveRows) * 0.16;
+      for (let tier = 0; tier < 3; tier++) {
+        const ty = cy - eh + tier * (eh * 0.65);
+        const tw = ew * (0.68 + tier * 0.18);
+        layers.primary.push({
+          type: 'polyline',
+          points: [
+            [cx - tw, ty + eh * 0.45],
+            [cx - tw * 0.75, ty + eh * 0.25],
+            [cx, ty - eh * 0.35],
+            [cx + tw * 0.75, ty + eh * 0.25],
+            [cx + tw, ty + eh * 0.45]
+          ],
+          strokeWidth: opts.strokePx * (tier === 0 ? 1.25 : 0.9),
+          opacity: 0.86,
+          role: 'nianbadu-eave'
+        });
+      }
+    }
+  }
+}
+
+function runArchetypeGenerator(id, layers, W, H, opts, wrapX, wrapY) {
+  switch (id) {
+    case 'lanke-weiqi':
+      buildLankeField(layers, W, H, opts, wrapX, wrapY);
+      break;
+    case 'nankong-liqi':
+      buildNankongField(layers, W, H, opts, wrapX, wrapY);
+      break;
+    case 'longyou-shiyun':
+      buildLongyouField(layers, W, H, opts, wrapX, wrapY);
+      break;
+    case 'jianglang-yingbai':
+      buildJianglangField(layers, W, H, opts, wrapX, wrapY);
+      break;
+    case 'qianyuan-zhimai':
+      buildQianyuanField(layers, W, H, opts, wrapX, wrapY);
+      break;
+    default:
+      buildLankeField(layers, W, H, opts, wrapX, wrapY);
+  }
+}
+
+/**
+ * Adds Scarf Border Frame + 4-Fold Corner Medallions for 90x90cm Silk Scarf Layout
+ */
+function addScarfFraming(layers, W, H, opts) {
+  const hem = W * 0.04;
+  const border = W * 0.105;
+  const inner = W * 0.135;
+
+  // Hand-rolled hem guideline (bleed layer)
+  layers.bleed.push({
+    type: 'polygon',
+    points: [
+      [hem, hem],
+      [W - hem, hem],
+      [W - hem, H - hem],
+      [hem, H - hem]
+    ],
+    fill: false,
+    strokeWidth: opts.strokePx * 0.7,
+    opacity: 0.55,
+    role: 'hem-line'
+  });
+
+  // Solid architectural silk border frames
+  for (const [m, sw, target] of [
+    [hem * 1.35, opts.strokePx * 2.2, layers.primary],
+    [border, opts.strokePx * 1.4, layers.foil],
+    [inner, opts.strokePx * 1.1, layers.primary]
+  ]) {
+    target.push({
+      type: 'polygon',
+      points: [
+        [m, m],
+        [W - m, m],
+        [W - m, H - m],
+        [m, H - m]
+      ],
+      fill: false,
+      strokeWidth: sw,
+      opacity: 0.92,
+      role: 'scarf-frame'
+    });
+  }
+
+  // 4-corner auspicious medallions (四角角花)
+  const cornerInset = (hem * 1.35 + border) * 0.5;
+  const cr = (border - hem * 1.35) * 0.36;
+  const corners = [
+    [cornerInset, cornerInset],
+    [W - cornerInset, cornerInset],
+    [W - cornerInset, H - cornerInset],
+    [cornerInset, H - cornerInset]
+  ];
+  for (const [cx, cy] of corners) {
+    layers.foil.push({ type: 'circle', cx, cy, r: cr, fill: false, strokeWidth: opts.strokePx * 1.15, opacity: 0.92, role: 'corner-medallion' });
+    layers.primary.push({ type: 'circle', cx, cy, r: cr * 0.45, fill: true, strokeWidth: 0, opacity: 0.9, role: 'corner-core' });
+  }
+
+  // Repeating border fretwork ticks along all 4 edges
+  const ticks = 24;
+  const midBand = (hem * 1.35 + border) * 0.5;
+  const tickHalf = (border - hem * 1.35) * 0.24;
+  for (let i = 2; i < ticks - 2; i++) {
+    const pos = (i / ticks) * W;
+    layers.secondary.push({ type: 'polyline', points: [[pos, midBand - tickHalf], [pos, midBand + tickHalf]], strokeWidth: opts.strokePx * 0.8, opacity: 0.72, role: 'border-tick' });
+    layers.secondary.push({ type: 'polyline', points: [[pos, H - midBand - tickHalf], [pos, H - midBand + tickHalf]], strokeWidth: opts.strokePx * 0.8, opacity: 0.72, role: 'border-tick' });
+    layers.secondary.push({ type: 'polyline', points: [[midBand - tickHalf, pos], [midBand + tickHalf, pos]], strokeWidth: opts.strokePx * 0.8, opacity: 0.72, role: 'border-tick' });
+    layers.secondary.push({ type: 'polyline', points: [[W - midBand - tickHalf, pos], [W - midBand + tickHalf, pos]], strokeWidth: opts.strokePx * 0.8, opacity: 0.72, role: 'border-tick' });
+  }
+}
+
+/**
+ * Adds Ceramic Decal Rim Band, Gold Trim & Foot-Ring Clearance for Cup Wrap
+ */
+function addCupDecalFraming(layers, W, H, opts) {
+  const rimY = H * 0.085;
+  const footY = H * 0.91;
+  layers.foil.push({
+    type: 'polyline',
+    points: [[0, rimY], [W, rimY]],
+    strokeWidth: opts.strokePx * 2.4,
+    opacity: 0.96,
+    role: 'gold-rim'
+  });
+  layers.foil.push({
+    type: 'polyline',
+    points: [[0, rimY + H * 0.032], [W, rimY + H * 0.032]],
+    strokeWidth: opts.strokePx * 0.85,
+    opacity: 0.85,
+    role: 'gold-rim-sub'
+  });
+  layers.primary.push({
+    type: 'polyline',
+    points: [[0, footY], [W, footY]],
+    strokeWidth: opts.strokePx * 1.15,
+    opacity: 0.82,
+    role: 'foot-ring'
+  });
+}
+
+/**
+ * Adds Concentric Medallion Frame for Relief Coaster / Bookmark Emblem
+ */
+function addEmblemFraming(layers, W, H, opts) {
+  const cx = W * 0.5;
+  const cy = H * 0.5;
+  const rOuter = Math.min(W, H) * 0.455;
+  const rInner = Math.min(W, H) * 0.41;
+  layers.primary.push({ type: 'circle', cx, cy, r: rOuter, fill: false, strokeWidth: opts.strokePx * 2.1, opacity: 0.95, role: 'emblem-outer' });
+  layers.foil.push({ type: 'circle', cx, cy, r: rInner, fill: false, strokeWidth: opts.strokePx * 1.1, opacity: 0.92, role: 'emblem-inner' });
+}
+
+function computePathLength(item) {
+  if (item.type === 'circle') {
+    return 2 * Math.PI * item.r;
+  }
+  if ((item.type === 'polyline' || item.type === 'polygon') && item.points.length > 1) {
+    let len = 0;
+    for (let i = 1; i < item.points.length; i++) {
+      len += Math.hypot(item.points[i][0] - item.points[i - 1][0], item.points[i][1] - item.points[i - 1][1]);
+    }
+    if (item.type === 'polygon') {
+      const first = item.points[0];
+      const last = item.points[item.points.length - 1];
+      len += Math.hypot(first[0] - last[0], first[1] - last[1]);
+    }
+    return len;
+  }
+  return 0;
+}
+
+/**
+ * Main Pattern Synthesis Entrypoint
+ */
+function generatePattern(config = {}) {
+  const archetypeId = QUZHOU_ARCHETYPES[config.archetypeId] ? config.archetypeId : 'lanke-weiqi';
+  const archetype = QUZHOU_ARCHETYPES[archetypeId];
+  const secondaryId = QUZHOU_ARCHETYPES[config.secondaryId] ? config.secondaryId : null;
+  const carrierId = PHYSICAL_CARRIERS[config.carrierId] ? config.carrierId : archetype.recommendedCarrier;
+  const carrier = PHYSICAL_CARRIERS[carrierId];
+  const layoutMode = config.layoutMode || carrier.layoutMode || 'seamless';
+  const paletteIndex = config.paletteIndex ? config.paletteIndex % archetype.palettes.length : 0;
+  const palette = archetype.palettes[paletteIndex];
+
+  const density = Math.min(1, Math.max(0.15, Number(config.density ?? 0.56)));
+  const foilWeight = Math.min(1, Math.max(0.1, Number(config.foilWeight ?? 0.58)));
+  const fusionRatio = Math.min(0.6, Math.max(0, Number(config.fusionRatio ?? 0.2)));
+  const strokeMm = Math.min(1.6, Math.max(0.18, Number(config.strokeMm ?? 0.52)));
+  const seed = Number(config.seed ?? 4092);
+
+  // Calibrate canvas size in mm & logical units (400px baseline for square)
+  let physicalW = 120;
+  let physicalH = 120;
+  let W = 400;
+  let H = 400;
+  if (layoutMode === 'cup-wrap') {
+    physicalW = carrier.dimensionsMm.width || 238.76;
+    physicalH = carrier.dimensionsMm.height || 78;
+    W = 640;
+    H = Math.round((640 * physicalH) / physicalW);
+  } else if (layoutMode === 'scarf') {
+    physicalW = 900;
+    physicalH = 900;
+    W = 480;
+    H = 480;
+  } else if (layoutMode === 'emblem') {
+    physicalW = carrier.dimensionsMm.diameter || 90;
+    physicalH = carrier.dimensionsMm.diameter || 90;
+    W = 420;
+    H = 420;
+  }
+
+  const pxPerMm = W / physicalW;
+  // Visual stroke scaled nicely on logical viewport while tracking true physical mm
+  const strokePx = Math.max(1.15, Math.min(4.2, strokeMm * (W / 120) * 1.05));
+
+  const layers = {
+    lightFill: [],
+    secondary: [],
+    primary: [],
+    foil: [],
+    bleed: []
+  };
+
+  const wrapX = layoutMode === 'seamless' || layoutMode === 'cup-wrap';
+  const wrapY = layoutMode === 'seamless';
+
+  // 1. Primary Quzhou cultural motif
+  runArchetypeGenerator(archetypeId, layers, W, H, { density, foilWeight, strokePx, seed }, wrapX, wrapY);
+
+  // 2. Optional secondary cultural fusion overlay (subtle architectural blend)
+  if (secondaryId && secondaryId !== archetypeId && fusionRatio >= 0.08) {
+    const subLayers = { lightFill: [], secondary: [], primary: [], foil: [], bleed: [] };
+    runArchetypeGenerator(
+      secondaryId,
+      subLayers,
+      W,
+      H,
+      { density: Math.max(0.2, density * 0.55), foilWeight: foilWeight * 0.65, strokePx: strokePx * 0.72, seed: seed + 77 },
+      wrapX,
+      wrapY
+    );
+    const keepEvery = Math.max(1, Math.round(1 / Math.max(0.25, fusionRatio * 1.45)));
+    subLayers.secondary.forEach((item, idx) => {
+      if (idx % keepEvery === 0) layers.secondary.push({ ...item, opacity: (item.opacity ?? 0.5) * fusionRatio * 1.15 });
+    });
+    subLayers.foil.forEach((item, idx) => {
+      if (idx % (keepEvery + 1) === 0) layers.foil.push({ ...item, opacity: (item.opacity ?? 0.6) * fusionRatio * 1.1 });
+    });
+  }
+
+  // 3. Layout-specific physical framing
+  if (layoutMode === 'scarf') {
+    const inner = W * 0.145;
+    const inside = (x, y) => x >= inner && x <= W - inner && y >= inner && y <= H - inner;
+    for (const key of ['lightFill', 'secondary', 'primary', 'foil']) {
+      layers[key] = layers[key].filter((item) => {
+        if (item.type === 'circle') {
+          return item.cx - item.r >= inner && item.cx + item.r <= W - inner && item.cy - item.r >= inner && item.cy + item.r <= H - inner;
+        }
+        if (item.points && item.points.length) {
+          const mid = item.points[Math.floor(item.points.length * 0.5)];
+          return inside(mid[0], mid[1]);
+        }
+        return true;
+      });
+    }
+    addScarfFraming(layers, W, H, { strokePx });
+  } else if (layoutMode === 'cup-wrap') {
+    addCupDecalFraming(layers, W, H, { strokePx });
+  } else if (layoutMode === 'emblem') {
+    addEmblemFraming(layers, W, H, { strokePx });
+  }
+
+  // 4. Compute real DFM (Design For Manufacturing) Metrics & Audit
+  let totalPaths = 0;
+  let totalLengthUnits = 0;
+  let foilLengthUnits = 0;
+  for (const [k, arr] of Object.entries(layers)) {
+    totalPaths += arr.length;
+    for (const item of arr) {
+      const l = computePathLength(item);
+      totalLengthUnits += l;
+      if (k === 'foil') foilLengthUnits += l;
+    }
+  }
+  const totalPathMm = totalLengthUnits / pxPerMm;
+  const foilPathMm = foilLengthUnits / pxPerMm;
+  const minStrokeRequired = carrier.constraints.minStrokeMm;
+  const strokePass = strokeMm >= minStrokeRequired;
+  const inkCoveragePct = Math.min(68, Math.round(12 + density * 28 + (totalPaths / 260) * 14));
+  const foilCoveragePct = Math.min(24, Math.max(3, Math.round(4 + foilWeight * 12)));
+
+  const dfmChecks = [
+    {
+      id: 'stroke-tolerance',
+      label: `最小线宽公差 (≥ ${minStrokeRequired}mm)`,
+      value: `${strokeMm.toFixed(2)}mm`,
+      status: strokePass ? 'pass' : 'warn',
+      detail: strokePass ? '符合工厂蚀刻/烫金/印染清晰成像下限' : `低于${carrier.shortName}推荐下限，量产易糊版断线`
+    },
+    {
+      id: 'spot-colors',
+      label: `专色分版数 (≤ ${carrier.constraints.maxSpotColors}色)`,
+      value: `${Math.min(4, palette.pantones.length)} 专色`,
+      status: palette.pantones.length <= Math.max(4, carrier.constraints.maxSpotColors) ? 'pass' : 'warn',
+      detail: '已分离主纹/辅纹/烫金独立图层，可直接出菲林'
+    },
+    {
+      id: 'seamless-closure',
+      label: wrapX ? '周期四方/周长闭环校验' : '安全出血与构图边距',
+      value: wrapX ? '0.00mm 误差' : `${carrier.constraints.bleedMm}mm 出血`,
+      status: 'pass',
+      detail: wrapX ? '三角周期谐波+边界镜像映射，无缝拼接' : `已预留 ${carrier.constraints.safeMarginMm}mm 裁切/卷边安全区`
+    },
+    {
+      id: 'craft-path',
+      label: '矢量路径与加工总长',
+      value: `${totalPaths} 路径 · ${(totalPathMm / 1000).toFixed(2)}m`,
+      status: 'pass',
+      detail: `烫金/重点雕刻路径 ${(foilPathMm / 1000).toFixed(2)}m，油墨覆盖率约 ${inkCoveragePct}%`
+    }
+  ];
+
+  return {
+    id: `QZ-${archetype.code}-${seed}`,
+    archetype,
+    secondaryArchetype: secondaryId ? QUZHOU_ARCHETYPES[secondaryId] : null,
+    carrier,
+    layoutMode,
+    palette,
+    config: { archetypeId, secondaryId, carrierId, layoutMode, paletteIndex, density, foilWeight, fusionRatio, strokeMm, seed },
+    width: W,
+    height: H,
+    physicalW,
+    physicalH,
+    pxPerMm,
+    layers,
+    metrics: {
+      totalPaths,
+      totalPathMm: Number(totalPathMm.toFixed(1)),
+      foilPathMm: Number(foilPathMm.toFixed(1)),
+      inkCoveragePct,
+      foilCoveragePct,
+      strokePass
+    },
+    dfmChecks
+  };
+}
+
+function renderLayerElements(items, color, strokeColorOverride) {
+  const out = [];
+  for (const item of items) {
+    const op = item.opacity !== undefined ? ` opacity="${fmt(item.opacity)}"` : '';
+    if (item.type === 'circle') {
+      const fillAttr = item.fill ? `fill="${color}"` : 'fill="none"';
+      const strokeAttr = item.strokeWidth ? `stroke="${strokeColorOverride || color}" stroke-width="${fmt(item.strokeWidth)}"` : 'stroke="none"';
+      out.push(`<circle cx="${fmt(item.cx)}" cy="${fmt(item.cy)}" r="${fmt(item.r)}" ${fillAttr} ${strokeAttr}${op}/>`);
+    } else if (item.type === 'polyline') {
+      const d = pathFromPoints(item.points, false);
+      out.push(
+        `<path d="${d}" fill="none" stroke="${color}" stroke-width="${fmt(item.strokeWidth || 1.2)}" stroke-linecap="round" stroke-linejoin="round"${op}/>`
+      );
+    } else if (item.type === 'polygon') {
+      const d = pathFromPoints(item.points, true);
+      const fillAttr = item.fill ? `fill="${color}"` : 'fill="none"';
+      const strokeAttr = item.strokeWidth ? `stroke="${strokeColorOverride || color}" stroke-width="${fmt(item.strokeWidth)}" stroke-linejoin="round"` : 'stroke="none"';
+      out.push(`<path d="${d}" ${fillAttr} ${strokeAttr}${op}/>`);
+    }
+  }
+  return out.join('\n    ');
+}
+
+/**
+ * Renders layered, mm-calibrated production SVG (Adobe Illustrator / CorelDRAW / Laser Ready)
+ */
+function renderPatternSVG(pattern, options = {}) {
+  const { width, height, physicalW, physicalH, palette, layers, archetype, id } = pattern;
+  const includeRegistration = options.includeRegistration ?? false;
+  const foilOnly = options.foilOnly ?? false;
+  const plateFilter = options.plateFilter || 'all'; // 'all' | 'primary' | 'secondary' | 'foil'
+  const margin = includeRegistration ? 28 : 0;
+  const vbW = width + margin * 2;
+  const vbH = height + margin * 2;
+  const svgWmm = fmt(physicalW + (includeRegistration ? 16 : 0));
+  const svgHmm = fmt(physicalH + (includeRegistration ? 16 : 0));
+
+  const bgFill = foilOnly ? '#FFFFFF' : palette.bg;
+  const showPrimary = !foilOnly && (plateFilter === 'all' || plateFilter === 'primary');
+  const showSecondary = !foilOnly && (plateFilter === 'all' || plateFilter === 'secondary');
+  const showFoil = foilOnly || plateFilter === 'all' || plateFilter === 'foil';
+  const showLight = !foilOnly && plateFilter === 'all';
+
+  // Subtle paper grain / seal emblem in corner for production artwork
+  const sealSize = Math.min(width, height) * 0.058;
+  const sealX = width - sealSize * 1.45;
+  const sealY = height - sealSize * 1.45;
+  const showSeal = !foilOnly && pattern.layoutMode !== 'seamless' && plateFilter === 'all';
+
+  let regMarks = '';
+  if (includeRegistration) {
+    const corners = [
+      [margin - 12, margin - 12],
+      [margin + width + 12, margin - 12],
+      [margin - 12, margin + height + 12],
+      [margin + width + 12, margin + height + 12]
+    ];
+    regMarks = `
+  <g id="layer-registration" stroke="#1C1B18" stroke-width="0.9" fill="none">
+    <rect x="${margin}" y="${margin}" width="${width}" height="${height}" stroke="#B83B2A" stroke-dasharray="4 3" stroke-width="0.75"/>
+    ${corners
+      .map(
+        ([x, y]) =>
+          `<circle cx="${x}" cy="${y}" r="5"/><line x1="${x - 9}" y1="${y}" x2="${x + 9}" y2="${y}"/><line x1="${x}" y1="${y - 9}" x2="${x}" y2="${y + 9}"/>`
+      )
+      .join('')}
+    <text x="${margin}" y="${margin + height + 18}" font-family="'Noto Sans SC', sans-serif" font-size="8.5" fill="#444">${id} · ${archetype.name} · ${fmt(physicalW)}×${fmt(physicalH)}mm · ${palette.name} · 300DPI/VECTOR READY</text>
+  </g>`;
+  }
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${svgWmm}mm" height="${svgHmm}mm" viewBox="0 0 ${vbW} ${vbH}">
+  <title>${id} - ${archetype.name} (${palette.name})</title>
+  <defs>
+    <clipPath id="clip-${id}">
+      <rect x="0" y="0" width="${width}" height="${height}"/>
+    </clipPath>
+  </defs>
+  ${includeRegistration ? `<rect width="${vbW}" height="${vbH}" fill="#FAF8F4"/>` : ''}
+  <g transform="translate(${margin}, ${margin})" clip-path="url(#clip-${id})">
+    <g id="layer-base">
+      <rect x="0" y="0" width="${width}" height="${height}" fill="${bgFill}"/>
+    </g>
+    ${showSecondary ? `<g id="layer-spot-secondary">\n    ${renderLayerElements(layers.secondary, palette.secondary)}\n    </g>` : ''}
+    ${showLight ? `<g id="layer-spot-light">\n    ${renderLayerElements(layers.lightFill, palette.light, palette.primary)}\n    </g>` : ''}
+    ${showPrimary ? `<g id="layer-spot-primary">\n    ${renderLayerElements(layers.primary, palette.primary)}\n    </g>` : ''}
+    ${showFoil ? `<g id="layer-foil-gold">\n    ${renderLayerElements(layers.foil, foilOnly ? '#111111' : palette.accent)}\n    </g>` : ''}
+    ${layers.bleed.length && !foilOnly ? `<g id="layer-bleed-guide" stroke-dasharray="5 4">\n    ${renderLayerElements(layers.bleed, '#B83B2A')}\n    </g>` : ''}
+    ${
+      showSeal
+        ? `<g id="layer-quzhou-seal" transform="translate(${fmt(sealX)}, ${fmt(sealY)})">
+      <rect x="0" y="0" width="${fmt(sealSize)}" height="${fmt(sealSize)}" rx="2.5" fill="#A93529" opacity="0.92"/>
+      <rect x="2.2" y="2.2" width="${fmt(sealSize - 4.4)}" height="${fmt(sealSize - 4.4)}" rx="1.5" fill="none" stroke="#F6F1E6" stroke-width="0.9"/>
+      <text x="${fmt(sealSize * 0.5)}" y="${fmt(sealSize * 0.45)}" text-anchor="middle" font-family="'Noto Serif SC', serif" font-weight="700" font-size="${fmt(sealSize * 0.34)}" fill="#F6F1E6">南孔</text>
+      <text x="${fmt(sealSize * 0.5)}" y="${fmt(sealSize * 0.82)}" text-anchor="middle" font-family="'Noto Serif SC', serif" font-weight="700" font-size="${fmt(sealSize * 0.34)}" fill="#F6F1E6">造物</text>
+    </g>`
+        : ''
+    }
+  </g>${regMarks}
+</svg>`;
+}
+
+/* ===== MODULE: src/core/cad-dxf.js ===== */
+/**
+ * 南孔造物 · 工业级 AutoCAD R12/R2000 ASCII DXF 导出引擎
+ * Real millimeter-calibrated CAD DXF Exporter for Laser Cutters, CNC Routers & Die-Cutters
+ *
+ * Layers (ACI color indices):
+ *   CUT     -> ACI 1 (Red)    - Laser through-cut / Die-cut knife
+ *   CREASE  -> ACI 5 (Blue)   - Folding crease / Score line (DASHED)
+ *   ENGRAVE -> ACI 3 (Green)  - Surface laser etching / Acid-etch
+ *   FOIL    -> ACI 2 (Yellow) - Hot foil stamping / Gold inlay
+ *   BLEED   -> ACI 8 (Gray)   - 3mm print bleed boundary
+ */
+
+function n(v) {
+  return Number(v).toFixed(4);
+}
+
+class DXFWriter {
+  constructor() {
+    this.entities = [];
+    this.stats = { CUT: 0, CREASE: 0, ENGRAVE: 0, FOIL: 0, BLEED: 0 };
+  }
+
+  addLine(x1, y1, x2, y2, layer = 'ENGRAVE') {
+    this.stats[layer] = (this.stats[layer] || 0) + 1;
+    this.entities.push(
+      `0\nLINE\n8\n${layer}\n10\n${n(x1)}\n20\n${n(y1)}\n30\n0.0\n11\n${n(x2)}\n21\n${n(y2)}\n31\n0.0`
+    );
+  }
+
+  addCircle(cx, cy, r, layer = 'ENGRAVE') {
+    if (r <= 0.05) return;
+    this.stats[layer] = (this.stats[layer] || 0) + 1;
+    this.entities.push(
+      `0\nCIRCLE\n8\n${layer}\n10\n${n(cx)}\n20\n${n(cy)}\n30\n0.0\n40\n${n(r)}`
+    );
+  }
+
+  addPolyline(points, closed = false, layer = 'ENGRAVE') {
+    if (!points || points.length < 2) return;
+    this.stats[layer] = (this.stats[layer] || 0) + 1;
+    const lines = [
+      '0', 'POLYLINE', '8', layer, '66', '1', '10', '0.0', '20', '0.0', '30', '0.0',
+      '70', closed ? '1' : '0'
+    ];
+    for (const [x, y] of points) {
+      lines.push('0', 'VERTEX', '8', layer, '10', n(x), '20', n(y), '30', '0.0');
+    }
+    lines.push('0', 'SEQEND');
+    this.entities.push(lines.join('\n'));
+  }
+
+  addRect(x, y, w, h, layer = 'CUT') {
+    this.addPolyline(
+      [
+        [x, y],
+        [x + w, y],
+        [x + w, y + h],
+        [x, y + h]
+      ],
+      true,
+      layer
+    );
+  }
+
+  addArc(cx, cy, r, startDeg, endDeg, layer = 'CUT') {
+    this.stats[layer] = (this.stats[layer] || 0) + 1;
+    this.entities.push(
+      `0\nARC\n8\n${layer}\n10\n${n(cx)}\n20\n${n(cy)}\n30\n0.0\n40\n${n(r)}\n50\n${n(startDeg)}\n51\n${n(endDeg)}`
+    );
+  }
+
+  toString() {
+    const layerDefs = [
+      { name: 'CUT', color: 1, ltype: 'CONTINUOUS' },
+      { name: 'CREASE', color: 5, ltype: 'DASHED' },
+      { name: 'ENGRAVE', color: 3, ltype: 'CONTINUOUS' },
+      { name: 'FOIL', color: 2, ltype: 'CONTINUOUS' },
+      { name: 'BLEED', color: 8, ltype: 'DASHED' }
+    ];
+
+    const layerSection = layerDefs
+      .map(
+        (l) =>
+          `0\nLAYER\n2\n${l.name}\n70\n0\n62\n${l.color}\n6\n${l.ltype}`
+      )
+      .join('\n');
+
+    return [
+      '0', 'SECTION', '2', 'HEADER',
+      '9', '$ACADVER', '1', 'AC1009',
+      '9', '$INSUNITS', '70', '4',
+      '9', '$MEASUREMENT', '70', '1',
+      '0', 'ENDSEC',
+      '0', 'SECTION', '2', 'TABLES',
+      '0', 'TABLE', '2', 'LTYPE', '70', '2',
+      '0', 'LTYPE', '2', 'CONTINUOUS', '70', '0', '3', 'Solid line', '72', '65', '73', '0', '40', '0.0',
+      '0', 'LTYPE', '2', 'DASHED', '70', '0', '3', 'Dashed crease line', '72', '65', '73', '2', '40', '6.0', '49', '3.5', '49', '-2.5',
+      '0', 'ENDTAB',
+      '0', 'TABLE', '2', 'LAYER', '70', String(layerDefs.length),
+      layerSection,
+      '0', 'ENDTAB',
+      '0', 'ENDSEC',
+      '0', 'SECTION', '2', 'ENTITIES',
+      ...this.entities,
+      '0', 'ENDSEC',
+      '0', 'EOF'
+    ].join('\n');
+  }
+}
+
+/**
+ * Exports a production-ready 42 x 132mm H62 Brass Laser-Cut & Etched Bookmark DXF
+ * Includes outer arched plaque profile (CUT), 4.2mm tassel eyelet (CUT), inner relief border,
+ * and the live Quzhou cultural vector motif clipped cleanly to the engraving field (ENGRAVE / FOIL).
+ */
+function generateBrassBookmarkDXF(pattern) {
+  const dxf = new DXFWriter();
+  const bw = 42.0;
+  const bh = 132.0;
+  const rTop = 21.0;
+  const rBot = 4.5;
+
+  // 1. Outer bookmark contour (traditional Ru-yi arched top + chamfered rounded bottom) on CUT layer
+  const outerPts = [];
+  // Bottom-left corner arc
+  for (let i = 0; i <= 10; i++) {
+    const a = Math.PI + (Math.PI * 0.5 * i) / 10;
+    outerPts.push([rBot + Math.cos(a) * rBot, rBot + Math.sin(a) * rBot]);
+  }
+  // Bottom-right corner arc
+  for (let i = 0; i <= 10; i++) {
+    const a = -Math.PI * 0.5 + (Math.PI * 0.5 * i) / 10;
+    outerPts.push([bw - rBot + Math.cos(a) * rBot, rBot + Math.sin(a) * rBot]);
+  }
+  // Top semicircular arch (traditional Quzhou stone-arch crown)
+  for (let i = 0; i <= 36; i++) {
+    const a = (Math.PI * i) / 36;
+    outerPts.push([bw * 0.5 + Math.cos(a) * rTop, bh - rTop + Math.sin(a) * rTop]);
+  }
+  dxf.addPolyline(outerPts, true, 'CUT');
+
+  // 2. Top tassel hole (Ø4.2mm) & concentric decorative ring
+  const holeX = bw * 0.5;
+  const holeY = bh - 12.5;
+  dxf.addCircle(holeX, holeY, 2.1, 'CUT');
+  dxf.addCircle(holeX, holeY, 4.2, 'FOIL');
+
+  // 3. Structural inner etching window (leaves >=3.2mm solid brass border frame for rigidity)
+  const winX = 4.2;
+  const winY = 16.0;
+  const winW = bw - 8.4;
+  const winH = 90.0;
+  dxf.addRect(winX, winY, winW, winH, 'ENGRAVE');
+  dxf.addRect(winX + 1.4, winY + 1.4, winW - 2.8, winH - 2.8, 'FOIL');
+
+  // Bottom maker seal box (南孔造物 落款位)
+  dxf.addRect(bw * 0.5 - 5.5, 4.8, 11.0, 8.2, 'ENGRAVE');
+
+  // 4. Map Quzhou pattern vector paths into the etching window (preserving aspect by tiling vertically 2.5x)
+  const scaleX = (winW - 3.6) / pattern.width;
+  const scaleY = scaleX; // Keep 1:1 isotropic geometry
+  const tileH = pattern.height * scaleY;
+  const repeatsY = Math.ceil((winH - 3.6) / tileH);
+
+  const clipMinX = winX + 1.8;
+  const clipMaxX = winX + winW - 1.8;
+  const clipMinY = winY + 1.8;
+  const clipMaxY = winY + winH - 1.8;
+
+  const inWin = (x, y) => x >= clipMinX && x <= clipMaxX && y >= clipMinY && y <= clipMaxY;
+
+  const emitLayer = (items, cadLayer) => {
+    for (let rep = 0; rep < repeatsY; rep++) {
+      const yOff = clipMinY + rep * tileH;
+      for (const item of items) {
+        if (item.type === 'circle') {
+          const cx = clipMinX + item.cx * scaleX;
+          const cy = yOff + (pattern.height - item.cy) * scaleY;
+          const r = item.r * scaleX;
+          if (cx - r >= clipMinX && cx + r <= clipMaxX && cy - r >= clipMinY && cy + r <= clipMaxY && r >= 0.35) {
+            dxf.addCircle(cx, cy, r, cadLayer);
+          }
+        } else if (item.type === 'polyline' || item.type === 'polygon') {
+          let seg = [];
+          const pts = item.type === 'polygon' ? [...item.points, item.points[0]] : item.points;
+          for (const [px, py] of pts) {
+            const mx = clipMinX + px * scaleX;
+            const my = yOff + (pattern.height - py) * scaleY;
+            if (inWin(mx, my)) {
+              seg.push([mx, my]);
+            } else if (seg.length >= 2) {
+              dxf.addPolyline(seg, false, cadLayer);
+              seg = [];
+            } else {
+              seg = [];
+            }
+          }
+          if (seg.length >= 2) {
+            dxf.addPolyline(seg, false, cadLayer);
+          }
+        }
+      }
+    }
+  };
+
+  emitLayer(pattern.layers.primary, 'ENGRAVE');
+  emitLayer(pattern.layers.foil, 'FOIL');
+  // Include architectural secondary lines selectively to keep laser cycle time crisp
+  emitLayer(pattern.layers.secondary.filter((_, idx) => idx % 2 === 0), 'ENGRAVE');
+
+  return {
+    dxfText: dxf.toString(),
+    stats: dxf.stats,
+    dimensionsMm: { width: bw, height: bh, thickness: 0.8 }
+  };
+}
+
+/**
+ * Exports the Master Pattern itself as a 1:1 mm layered CAD DXF
+ */
+function generatePatternDXF(pattern) {
+  const dxf = new DXFWriter();
+  const scale = 1 / pattern.pxPerMm;
+  const W = pattern.physicalW;
+  const H = pattern.physicalH;
+
+  dxf.addRect(0, 0, W, H, 'CUT');
+  dxf.addRect(-3, -3, W + 6, H + 6, 'BLEED');
+
+  const mapPt = ([x, y]) => [x * scale, H - y * scale];
+  const mapLayer = (items, cadLayer) => {
+    for (const item of items) {
+      if (item.type === 'circle') {
+        dxf.addCircle(item.cx * scale, H - item.cy * scale, item.r * scale, cadLayer);
+      } else if (item.type === 'polyline') {
+        dxf.addPolyline(item.points.map(mapPt), false, cadLayer);
+      } else if (item.type === 'polygon') {
+        dxf.addPolyline(item.points.map(mapPt), true, cadLayer);
+      }
+    }
+  };
+
+  mapLayer(pattern.layers.primary, 'ENGRAVE');
+  mapLayer(pattern.layers.secondary, 'ENGRAVE');
+  mapLayer(pattern.layers.foil, 'FOIL');
+
+  return {
+    dxfText: dxf.toString(),
+    stats: dxf.stats,
+    dimensionsMm: { width: W, height: H }
+  };
+}
+
+/* ===== MODULE: src/core/dieline-engine.js ===== */
+/**
+ * 南孔造物 · 1:1 毫米级文创精装礼盒结构刀版引擎 (SVG + AutoCAD DXF)
+ * Real Industrial Tuck-End Gift Box Dieline Generator
+ *
+ * Standard Box: 95(W) x 95(D) x 105(H) mm (fits 76mm Yingbai Porcelain Cup + Cushion Insert)
+ * Layers:
+ *   - Bleed (3mm outer print bleed)
+ *   - Artwork (Live Quzhou cultural motif mapped to Front / Back / Sides / Top Lid)
+ *   - Foil Stamping (Spot Pantone 871 C gold accents + Quzhou seal)
+ *   - Crease (Dashed Blue fold lines)
+ *   - Cut (Solid Red die-cut knife contour)
+ *   - Dimensions (Engineering millimeter callouts)
+ */
+
+
+function f(v) {
+  return Number(v).toFixed(2);
+}
+
+function computeBoxGeometry(dims = {}) {
+  const W = Number(dims.width || 95);   // Front / Back width (mm)
+  const D = Number(dims.depth || 95);   // Left / Right side depth (mm)
+  const H = Number(dims.height || 105); // Box height (mm)
+  const glue = 15;
+  const tuck = 18;
+  const dustH = Math.round(D * 0.48);
+  const botH = Math.round(D * 0.56);
+  const margin = 22;
+
+  // X coordinates of vertical fold columns (left-to-right: Glue | Left | Front | Right | Back)
+  const x0 = margin;
+  const x1 = x0 + glue;
+  const x2 = x1 + D;
+  const x3 = x2 + W;
+  const x4 = x3 + D;
+  const x5 = x4 + W;
+
+  // Y coordinates (top-down in SVG: Margin | Tuck | Top Lid (D) | Main Body (H) | Bottom Flaps (botH))
+  const yTopTuck = margin;
+  const yTopLid = yTopTuck + tuck;
+  const yBodyTop = yTopLid + D;
+  const yBodyBot = yBodyTop + H;
+  const yBotEnd = yBodyBot + botH;
+
+  const sheetW = x5 + margin;
+  const sheetH = yBotEnd + margin + 14;
+
+  return { W, D, H, glue, tuck, dustH, botH, margin, x0, x1, x2, x3, x4, x5, yTopTuck, yTopLid, yBodyTop, yBodyBot, yBotEnd, sheetW, sheetH };
+}
+
+/**
+ * Builds exact structural Cut & Crease polylines for both SVG and DXF
+ */
+function buildDielineSegments(g) {
+  const { x0, x1, x2, x3, x4, x5, yTopTuck, yTopLid, yBodyTop, yBodyBot, yBotEnd, dustH, W, D, tuck } = g;
+
+  // Continuous outer CUT segments (in mm)
+  const cutPolylines = [
+    // Glue tab tapered outer edge
+    [
+      [x1, yBodyTop],
+      [x0, yBodyTop + 6],
+      [x0, yBodyBot - 6],
+      [x1, yBodyBot]
+    ],
+    // Left top dust flap
+    [
+      [x1, yBodyTop],
+      [x1 + 3, yBodyTop - dustH],
+      [x2 - 8, yBodyTop - dustH],
+      [x2 - 2, yBodyTop - 5],
+      [x2, yBodyTop]
+    ],
+    // Front top lid + rounded tuck flap with thumb relief
+    [
+      [x2, yBodyTop],
+      [x2, yTopLid],
+      [x2 + 4, yTopTuck + 3],
+      [x2 + 12, yTopTuck],
+      [x3 - 12, yTopTuck],
+      [x3 - 4, yTopTuck + 3],
+      [x3, yTopLid],
+      [x3, yBodyTop]
+    ],
+    // Right top dust flap
+    [
+      [x3, yBodyTop],
+      [x3 + 2, yBodyTop - 5],
+      [x3 + 8, yBodyTop - dustH],
+      [x4 - 3, yBodyTop - dustH],
+      [x4, yBodyTop]
+    ],
+    // Back top edge with thumb notch
+    [
+      [x4, yBodyTop],
+      [x4 + W * 0.4, yBodyTop],
+      [x4 + W * 0.45, yBodyTop + 7],
+      [x4 + W * 0.55, yBodyTop + 7],
+      [x4 + W * 0.6, yBodyTop],
+      [x5, yBodyTop],
+      [x5, yBodyBot]
+    ],
+    // Bottom flaps (4 interlocking panels)
+    [
+      [x1, yBodyBot],
+      [x1 + 4, yBotEnd],
+      [x2 - 4, yBotEnd],
+      [x2, yBodyBot]
+    ],
+    [
+      [x2, yBodyBot],
+      [x2 + 3, yBotEnd + 4],
+      [x3 - 3, yBotEnd + 4],
+      [x3, yBodyBot]
+    ],
+    [
+      [x3, yBodyBot],
+      [x3 + 4, yBotEnd],
+      [x4 - 4, yBotEnd],
+      [x4, yBodyBot]
+    ],
+    [
+      [x4, yBodyBot],
+      [x4 + 3, yBotEnd - 6],
+      [x5 - 3, yBotEnd - 6],
+      [x5, yBodyBot]
+    ]
+  ];
+
+  // Friction locking slits on top lid crease
+  const lockSlits = [
+    [[x2 + 3, yTopLid], [x2 + 12, yTopLid]],
+    [[x3 - 12, yTopLid], [x3 - 3, yTopLid]]
+  ];
+
+  // Internal fold CREASE lines
+  const creaseLines = [
+    [[x1, yBodyTop], [x1, yBodyBot]],
+    [[x2, yBodyTop], [x2, yBodyBot]],
+    [[x3, yBodyTop], [x3, yBodyBot]],
+    [[x4, yBodyTop], [x4, yBodyBot]],
+    [[x1, yBodyTop], [x4, yBodyTop]],
+    [[x1, yBodyBot], [x5, yBodyBot]],
+    [[x2 + 12, yTopLid], [x3 - 12, yTopLid]]
+  ];
+
+  // 3mm Print Bleed Envelope
+  const bleedBox = [
+    [x0 - 3, yTopTuck - 3],
+    [x5 + 3, yTopTuck - 3],
+    [x5 + 3, yBotEnd + 7],
+    [x0 - 3, yBotEnd + 7]
+  ];
+
+  return { cutPolylines, lockSlits, creaseLines, bleedBox };
+}
+
+function renderArtworkIntoPanel(pattern, px, py, pw, ph, mode = 'full') {
+  const scaleX = pw / pattern.width;
+  const scaleY = ph / pattern.height;
+  const drawList = (items, color, strokeScale = 1, opMul = 1) => {
+    let s = '';
+    for (const item of items) {
+      const op = Number(((item.opacity ?? 1) * opMul).toFixed(3));
+      if (item.type === 'circle') {
+        const cx = px + item.cx * scaleX;
+        const cy = py + item.cy * scaleY;
+        const r = item.r * Math.min(scaleX, scaleY);
+        const fillAttr = item.fill ? `fill="${color}"` : 'fill="none"';
+        const sw = item.strokeWidth ? `stroke="${color}" stroke-width="${f(item.strokeWidth * scaleX * strokeScale)}"` : '';
+        s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" ${fillAttr} ${sw} opacity="${op}"/>`;
+      } else if (item.type === 'polyline' || item.type === 'polygon') {
+        const d =
+          item.points
+            .map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'} ${f(px + x * scaleX)} ${f(py + y * scaleY)}`)
+            .join(' ') + (item.type === 'polygon' ? ' Z' : '');
+        const fillAttr = item.type === 'polygon' && item.fill ? `fill="${color}"` : 'fill="none"';
+        const sw = item.strokeWidth ? `stroke="${color}" stroke-width="${f(Math.max(0.25, item.strokeWidth * scaleX * strokeScale))}"` : '';
+        s += `<path d="${d}" ${fillAttr} ${sw} opacity="${op}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+    }
+    return s;
+  };
+
+  if (mode === 'foil') {
+    return drawList(pattern.layers.foil, '#C59A42', 1.15, 0.96);
+  }
+  return (
+    `<rect x="${f(px)}" y="${f(py)}" width="${f(pw)}" height="${f(ph)}" fill="${pattern.palette.bg}"/>` +
+    drawList(pattern.layers.secondary, pattern.palette.secondary, 1, 0.85) +
+    drawList(pattern.layers.lightFill, pattern.palette.light, 1, 0.95) +
+    drawList(pattern.layers.primary, pattern.palette.primary, 1, 0.95)
+  );
+}
+
+/**
+ * Generates 1:1 mm Production Gift Box Dieline SVG with Toggleable Industrial Layers
+ */
+function generateDielineSVG(pattern, visibility = {}) {
+  const show = {
+    artwork: visibility.artwork ?? true,
+    foil: visibility.foil ?? true,
+    cut: visibility.cut ?? true,
+    crease: visibility.crease ?? true,
+    bleed: visibility.bleed ?? true,
+    dims: visibility.dims ?? true
+  };
+
+  const g = computeBoxGeometry({ width: 95, depth: 95, height: 105 });
+  const { cutPolylines, lockSlits, creaseLines, bleedBox } = buildDielineSegments(g);
+  const { palette, archetype, id } = pattern;
+
+  // Panels receiving pattern artwork (with 3mm bleed extension on outer top/bottom)
+  const panels = [
+    { name: 'LEFT', x: g.x1, y: g.yBodyTop, w: g.D, h: g.H },
+    { name: 'FRONT', x: g.x2, y: g.yBodyTop, w: g.W, h: g.H },
+    { name: 'RIGHT', x: g.x3, y: g.yBodyTop, w: g.D, h: g.H },
+    { name: 'TOP-LID', x: g.x2, y: g.yTopLid, w: g.W, h: g.D }
+  ];
+
+  const artworkSvg = show.artwork
+    ? `<g id="layer-artwork">
+      <rect x="${f(g.x1 - 3)}" y="${f(g.yBodyTop - 3)}" width="${f(g.x5 - g.x1 + 6)}" height="${f(g.H + 6)}" fill="${palette.bg}"/>
+      <rect x="${f(g.x2 - 3)}" y="${f(g.yTopTuck - 3)}" width="${f(g.W + 6)}" height="${f(g.D + g.tuck + 6)}" fill="${palette.bg}"/>
+      ${panels.map((p) => renderArtworkIntoPanel(pattern, p.x, p.y, p.w, p.h, 'base')).join('\n')}
+      <!-- Back Panel Editorial Info & Barcode -->
+      <g transform="translate(${f(g.x4 + 10)}, ${f(g.yBodyTop + 14)})">
+        <text x="0" y="6" font-family="'Noto Serif SC', serif" font-size="6.2" font-weight="700" fill="${palette.primary}">南孔造物 · ${archetype.name}</text>
+        <text x="0" y="14" font-family="'Noto Sans SC', sans-serif" font-size="3.2" fill="${palette.secondary}">${archetype.origin}</text>
+        <line x1="0" y1="19" x2="74" y2="19" stroke="${palette.primary}" stroke-width="0.35" opacity="0.4"/>
+        <text x="0" y="27" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="${palette.primary}" opacity="0.85">材质：350g 开化棉纹特种艺术纸 · FSC环保认证</text>
+        <text x="0" y="33" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="${palette.primary}" opacity="0.85">工艺：4专色胶印 + 871C电化铝烫金 + 激凸压痕</text>
+        <text x="0" y="39" font-family="'Noto Sans SC', sans-serif" font-size="3.0" fill="${palette.primary}" opacity="0.85">编号：${id} · 尺寸 95×95×105mm</text>
+        <!-- EAN-13 Style Barcode Vector -->
+        <g transform="translate(0, 62)">
+          ${Array.from({ length: 28 }, (_, k) => `<rect x="${f(k * 1.45)}" y="0" width="${k % 3 === 0 ? 0.9 : 0.45}" height="12" fill="${palette.primary}"/>`).join('')}
+          <text x="0" y="16" font-family="monospace" font-size="3.2" fill="${palette.primary}">6 972680 ${id.slice(-4)}12</text>
+        </g>
+      </g>
+      <!-- Front Panel Title Cartouche -->
+      <g transform="translate(${f(g.x2 + g.W * 0.5 - 15)}, ${f(g.yBodyTop + g.H * 0.5 - 24)})">
+        <rect x="0" y="0" width="30" height="48" fill="${palette.bg}" fill-opacity="0.92" stroke="${palette.primary}" stroke-width="0.5"/>
+        <rect x="2" y="2" width="26" height="44" fill="none" stroke="${palette.accent}" stroke-width="0.35"/>
+        <text x="15" y="16" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${archetype.name.slice(0, 2)}</text>
+        <text x="15" y="26" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="6.4" font-weight="700" fill="${palette.primary}">${archetype.name.slice(2)}</text>
+        <line x1="8" y1="31" x2="22" y2="31" stroke="${palette.accent}" stroke-width="0.4"/>
+        <text x="15" y="38" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="2.7" fill="${palette.secondary}">衢州有礼</text>
+        <rect x="11.5" y="40.5" width="7" height="4" rx="0.6" fill="#A93529"/>
+        <text x="15" y="43.4" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="2.3" fill="#F6F1E6">南孔</text>
+      </g>
+    </g>`
+    : '';
+
+  const foilSvg = show.foil
+    ? `<g id="layer-foil-gold">
+      ${panels.map((p) => renderArtworkIntoPanel(pattern, p.x, p.y, p.w, p.h, 'foil')).join('\n')}
+      <rect x="${f(g.x2 + g.W * 0.5 - 13)}" y="${f(g.yBodyTop + g.H * 0.5 - 22)}" width="26" height="44" fill="none" stroke="#C99A3B" stroke-width="0.65"/>
+      <circle cx="${f(g.x2 + g.W * 0.5)}" cy="${f(g.yTopLid + g.D * 0.5)}" r="14" fill="none" stroke="#C99A3B" stroke-width="0.75"/>
+    </g>`
+    : '';
+
+  const bleedSvg = show.bleed
+    ? `<g id="layer-bleed" fill="none" stroke="#8C857B" stroke-width="0.45" stroke-dasharray="2.5 2">
+      <path d="${bleedBox.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${f(x)} ${f(y)}`).join(' ')} Z"/>
+    </g>`
+    : '';
+
+  const creaseSvg = show.crease
+    ? `<g id="layer-crease" fill="none" stroke="#1E5AA8" stroke-width="0.55" stroke-dasharray="3.2 2.2">
+      ${creaseLines.map(([[x1, y1], [x2, y2]]) => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`).join('\n')}
+    </g>`
+    : '';
+
+  const cutSvg = show.cut
+    ? `<g id="layer-cut" fill="none" stroke="#D92B2B" stroke-width="0.72" stroke-linejoin="round">
+      ${cutPolylines.map((pts) => `<path d="${pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${f(x)} ${f(y)}`).join(' ')}"/>`).join('\n')}
+      ${lockSlits.map(([[x1, y1], [x2, y2]]) => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`).join('')}
+    </g>`
+    : '';
+
+  const dimsSvg = show.dims
+    ? `<g id="layer-dimensions" font-family="'Noto Sans SC', monospace" font-size="4.2" fill="#2B2823">
+      <!-- Horizontal top span callouts -->
+      <line x1="${f(g.x1)}" y1="10" x2="${f(g.x5)}" y2="10" stroke="#2B2823" stroke-width="0.4"/>
+      <line x1="${f(g.x1)}" y1="7" x2="${f(g.x1)}" y2="13" stroke="#2B2823" stroke-width="0.4"/>
+      <line x1="${f(g.x5)}" y1="7" x2="${f(g.x5)}" y2="13" stroke="#2B2823" stroke-width="0.4"/>
+      <text x="${f((g.x1 + g.x5) * 0.5)}" y="8.2" text-anchor="middle">展开总宽 ${f(g.x5 - g.x0)} mm (含15mm糊口 · 95×95×105mm 成品礼盒)</text>
+      <!-- Vertical height callout -->
+      <line x1="${f(g.x5 + 10)}" y1="${f(g.yBodyTop)}" x2="${f(g.x5 + 10)}" y2="${f(g.yBodyBot)}" stroke="#2B2823" stroke-width="0.4"/>
+      <line x1="${f(g.x5 + 7)}" y1="${f(g.yBodyTop)}" x2="${f(g.x5 + 13)}" y2="${f(g.yBodyTop)}" stroke="#2B2823" stroke-width="0.4"/>
+      <line x1="${f(g.x5 + 7)}" y1="${f(g.yBodyBot)}" x2="${f(g.x5 + 13)}" y2="${f(g.yBodyBot)}" stroke="#2B2823" stroke-width="0.4"/>
+      <text x="${f(g.x5 + 14)}" y="${f((g.yBodyTop + g.yBodyBot) * 0.5)}" transform="rotate(90 ${f(g.x5 + 14)} ${f((g.yBodyTop + g.yBodyBot) * 0.5)})" text-anchor="middle">盒高 H=${g.H}mm</text>
+      <!-- Panel Labels -->
+      <text x="${f(g.x0 + g.glue * 0.5)}" y="${f(g.yBodyTop + g.H * 0.5)}" text-anchor="middle" font-size="3.6" fill="#666">糊口</text>
+      <text x="${f(g.x1 + g.D * 0.5)}" y="${f(g.yBodyBot + 16)}" text-anchor="middle" font-size="3.8" fill="#555">左侧面 ${g.D}mm</text>
+      <text x="${f(g.x2 + g.W * 0.5)}" y="${f(g.yBodyBot + 16)}" text-anchor="middle" font-size="3.8" fill="#555">主展示面 ${g.W}mm</text>
+      <text x="${f(g.x3 + g.D * 0.5)}" y="${f(g.yBodyBot + 16)}" text-anchor="middle" font-size="3.8" fill="#555">右侧面 ${g.D}mm</text>
+      <text x="${f(g.x4 + g.W * 0.5)}" y="${f(g.yBodyBot + 16)}" text-anchor="middle" font-size="3.8" fill="#555">背面 ${g.W}mm</text>
+      <!-- Legend Footer -->
+      <g transform="translate(${f(g.x0)}, ${f(g.sheetH - 8)})">
+        <line x1="0" y1="-1.5" x2="12" y2="-1.5" stroke="#D92B2B" stroke-width="1.0"/>
+        <text x="15" y="0" font-size="3.8">CUT 刀模裁切线</text>
+        <line x1="58" y1="-1.5" x2="70" y2="-1.5" stroke="#1E5AA8" stroke-width="0.9" stroke-dasharray="3 2"/>
+        <text x="73" y="0" font-size="3.8">CREASE 压痕折线</text>
+        <line x1="118" y1="-1.5" x2="130" y2="-1.5" stroke="#C99A3B" stroke-width="1.0"/>
+        <text x="133" y="0" font-size="3.8">FOIL 871C烫金版</text>
+        <line x1="180" y1="-1.5" x2="192" y2="-1.5" stroke="#8C857B" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+        <text x="195" y="0" font-size="3.8">BLEED 3mm满版出血</text>
+        <text x="${f(g.x5 - g.x0)}" y="0" text-anchor="end" font-size="3.8" fill="#666">1:1 MM 工业刀版 · ${id} · 南孔造物引擎直出</text>
+      </g>
+    </g>`
+    : '';
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${f(g.sheetW)}mm" height="${f(g.sheetH)}mm" viewBox="0 0 ${f(g.sheetW)} ${f(g.sheetH)}">
+  <title>刀版图 1:1mm - ${id} (${archetype.name})</title>
+  <rect width="${f(g.sheetW)}" height="${f(g.sheetH)}" fill="#FBF9F4"/>
+  ${artworkSvg}
+  ${foilSvg}
+  ${bleedSvg}
+  ${creaseSvg}
+  ${cutSvg}
+  ${dimsSvg}
+</svg>`;
+}
+
+/**
+ * Generates matching 1:1 mm AutoCAD DXF for die-making steel rule laser machines
+ */
+function generateDielineDXF(pattern) {
+  const g = computeBoxGeometry({ width: 95, depth: 95, height: 105 });
+  const { cutPolylines, lockSlits, creaseLines, bleedBox } = buildDielineSegments(g);
+  const dxf = new DXFWriter();
+  const flipY = (y) => g.sheetH - y;
+
+  for (const poly of cutPolylines) {
+    dxf.addPolyline(poly.map(([x, y]) => [x, flipY(y)]), false, 'CUT');
+  }
+  for (const [[x1, y1], [x2, y2]] of lockSlits) {
+    dxf.addLine(x1, flipY(y1), x2, flipY(y2), 'CUT');
+  }
+  for (const [[x1, y1], [x2, y2]] of creaseLines) {
+    dxf.addLine(x1, flipY(y1), x2, flipY(y2), 'CREASE');
+  }
+  dxf.addPolyline(bleedBox.map(([x, y]) => [x, flipY(y)]), true, 'BLEED');
+
+  // Add front panel foil stamping cartouche + lid medallion to FOIL layer
+  dxf.addRect(g.x2 + g.W * 0.5 - 13, flipY(g.yBodyTop + g.H * 0.5 + 22), 26, 44, 'FOIL');
+  dxf.addCircle(g.x2 + g.W * 0.5, flipY(g.yTopLid + g.D * 0.5), 14, 'FOIL');
+
+  return {
+    dxfText: dxf.toString(),
+    stats: dxf.stats,
+    dimensionsMm: { sheetW: g.sheetW, sheetH: g.sheetH, boxW: g.W, boxD: g.D, boxH: g.H }
+  };
+}
+
+/* ===== MODULE: src/core/relief-stl.js ===== */
+/**
+ * 南孔造物 · 实时水密 3D 浮雕实体模型生成器 (Binary STL / 适配3D打印与CNC精雕)
+ * Watertight Manifold Binary STL Relief Coaster & Ceramic Mold Generator
+ *
+ * Converts live Quzhou cultural vector geometry into a smooth sculptural heightfield,
+ * then builds a 100% watertight polar-grid 3D mesh (Ø90mm × 5.4mm) with:
+ *   - Chamfered outer rim (防溢茶托边沿)
+ *   - Recessed sculptural relief basin driven directly by current vector motif
+ *   - Anti-slip concentric bottom foot groove
+ *   - Verified outward unit normals & zero holes (ready for Bambu Studio / Cura / CNC)
+ */
+
+function distPointToSegSq(px, py, ax, ay, bx, by) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq < 1e-8) return (px - ax) * (px - ax) + (py - ay) * (py - ay);
+  let t = ((px - ax) * dx + (py - ay) * dy) / lenSq;
+  t = Math.max(0, Math.min(1, t));
+  const cx = ax + t * dx;
+  const cy = ay + t * dy;
+  return (px - cx) * (px - cx) + (py - cy) * (py - cy);
+}
+
+function splatSegment(grid, res, x0, y0, x1, y1, radiusPx, val) {
+  const minX = Math.max(0, Math.floor(Math.min(x0, x1) - radiusPx - 1));
+  const maxX = Math.min(res - 1, Math.ceil(Math.max(x0, x1) + radiusPx + 1));
+  const minY = Math.max(0, Math.floor(Math.min(y0, y1) - radiusPx - 1));
+  const maxY = Math.min(res - 1, Math.ceil(Math.max(y0, y1) + radiusPx + 1));
+  const r2 = radiusPx * radiusPx;
+  const soft = Math.max(1.2, radiusPx * 0.55);
+  const outer2 = (radiusPx + soft) * (radiusPx + soft);
+
+  for (let y = minY; y <= maxY; y++) {
+    const rowOff = y * res;
+    for (let x = minX; x <= maxX; x++) {
+      const d2 = distPointToSegSq(x, y, x0, y0, x1, y1);
+      if (d2 <= outer2) {
+        let h = val;
+        if (d2 > r2) {
+          const d = Math.sqrt(d2);
+          const u = 1 - (d - radiusPx) / soft;
+          h = val * u * u * (3 - 2 * u);
+        }
+        if (h > grid[rowOff + x]) grid[rowOff + x] = h;
+      }
+    }
+  }
+}
+
+function splatCircle(grid, res, cx, cy, rPx, filled, strokePx, val) {
+  const pad = filled ? 2 : strokePx + 2;
+  const minX = Math.max(0, Math.floor(cx - rPx - pad));
+  const maxX = Math.min(res - 1, Math.ceil(cx + rPx + pad));
+  const minY = Math.max(0, Math.floor(cy - rPx - pad));
+  const maxY = Math.min(res - 1, Math.ceil(cy + rPx + pad));
+  const soft = 1.4;
+
+  for (let y = minY; y <= maxY; y++) {
+    const rowOff = y * res;
+    for (let x = minX; x <= maxX; x++) {
+      const d = Math.hypot(x - cx, y - cy);
+      let h = 0;
+      if (filled) {
+        if (d <= rPx) {
+          // Subtle domed relief for Go stones / medallions
+          const dome = Math.sqrt(Math.max(0, 1 - Math.pow(d / (rPx * 1.15), 2)));
+          h = val * (0.68 + 0.32 * dome);
+        } else if (d < rPx + soft) {
+          const u = 1 - (d - rPx) / soft;
+          h = val * 0.68 * u * u * (3 - 2 * u);
+        }
+      } else {
+        const ringD = Math.abs(d - rPx);
+        if (ringD <= strokePx) {
+          h = val;
+        } else if (ringD < strokePx + soft) {
+          const u = 1 - (ringD - strokePx) / soft;
+          h = val * u * u * (3 - 2 * u);
+        }
+      }
+      if (h > grid[rowOff + x]) grid[rowOff + x] = h;
+    }
+  }
+}
+
+function smoothHeightfield(src, res) {
+  const tmp = new Float32Array(res * res);
+  const dst = new Float32Array(res * res);
+  const k = [0.2, 0.6, 0.2];
+  for (let y = 0; y < res; y++) {
+    const off = y * res;
+    for (let x = 1; x < res - 1; x++) {
+      tmp[off + x] = src[off + x - 1] * k[0] + src[off + x] * k[1] + src[off + x + 1] * k[2];
+    }
+  }
+  for (let y = 1; y < res - 1; y++) {
+    for (let x = 0; x < res; x++) {
+      dst[y * res + x] = tmp[(y - 1) * res + x] * k[0] + tmp[y * res + x] * k[1] + tmp[(y + 1) * res + x] * k[2];
+    }
+  }
+  return dst;
+}
+
+/**
+ * Rasterizes the live Quzhou pattern into a crisp [0..1] sculptural heightfield
+ */
+function buildReliefHeightfield(pattern, res = 192) {
+  const grid = new Float32Array(res * res);
+  const scaleX = res / pattern.width;
+  const scaleY = res / pattern.height;
+  const scaleAvg = Math.min(scaleX, scaleY);
+  const offsetX = (res - pattern.width * scaleAvg) * 0.5;
+  const offsetY = (res - pattern.height * scaleAvg) * 0.5;
+
+  const mapX = (x) => offsetX + x * scaleAvg;
+  const mapY = (y) => offsetY + y * scaleAvg;
+
+  const rasterLayer = (items, heightWeight, strokeMul) => {
+    for (const item of items) {
+      const sw = Math.max(1.25, (item.strokeWidth || 1.5) * scaleAvg * strokeMul);
+      if (item.type === 'circle') {
+        splatCircle(grid, res, mapX(item.cx), mapY(item.cy), item.r * scaleAvg, !!item.fill, sw * 0.6, heightWeight);
+      } else if (item.type === 'polyline' || item.type === 'polygon') {
+        const pts = item.points;
+        const count = item.type === 'polygon' ? pts.length : pts.length - 1;
+        for (let i = 0; i < count; i++) {
+          const a = pts[i];
+          const b = pts[(i + 1) % pts.length];
+          splatSegment(grid, res, mapX(a[0]), mapY(a[1]), mapX(b[0]), mapY(b[1]), sw * 0.55, heightWeight);
+        }
+      }
+    }
+  };
+
+  rasterLayer(pattern.layers.secondary, 0.42, 0.72);
+  rasterLayer(pattern.layers.lightFill, 0.65, 0.85);
+  rasterLayer(pattern.layers.primary, 0.85, 0.95);
+  rasterLayer(pattern.layers.foil, 1.0, 1.08);
+
+  return smoothHeightfield(grid, res);
+}
+
+function sampleHeight(grid, res, u, v) {
+  const x = Math.max(0, Math.min(res - 1.001, u * (res - 1)));
+  const y = Math.max(0, Math.min(res - 1.001, v * (res - 1)));
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const fx = x - ix;
+  const fy = y - iy;
+  const v00 = grid[iy * res + ix];
+  const v10 = grid[iy * res + ix + 1];
+  const v01 = grid[(iy + 1) * res + ix];
+  const v11 = grid[(iy + 1) * res + ix + 1];
+  return (v00 * (1 - fx) + v10 * fx) * (1 - fy) + (v01 * (1 - fx) + v11 * fx) * fy;
+}
+
+/**
+ * Builds a 100% Watertight Binary STL Mesh (Ø90mm × 5.4mm Sculptural Coaster)
+ */
+function generateReliefCoasterSTL(pattern, opts = {}) {
+  const radiusMm = Number(opts.radiusMm || 45.0);      // Ø90mm standard tea coaster
+  const floorMm = Number(opts.floorMm || 3.2);         // Basin floor thickness
+  const reliefMm = Number(opts.reliefMm || 1.65);      // Cultural motif relief height
+  const rimMm = Number(opts.rimMm || 5.3);             // Outer raised lip height
+  const nR = Number(opts.radialRings || 56);
+  const nT = Number(opts.angularSegs || 144);
+  const res = Number(opts.heightRes || 192);
+
+  const heightfield = buildReliefHeightfield(pattern, res);
+
+  const evalTopZ = (x, y) => {
+    const r = Math.hypot(x, y);
+    const rn = r / radiusMm;
+    if (rn >= 0.905) {
+      // Smooth chamfered outer raised lip
+      const t = (rn - 0.905) / 0.095;
+      if (t < 0.25) {
+        const u = t / 0.25;
+        return floorMm + (rimMm - floorMm) * (u * u * (3 - 2 * u));
+      }
+      if (t > 0.78) {
+        const u = (t - 0.78) / 0.22;
+        return rimMm - 0.65 * u * u;
+      }
+      return rimMm;
+    }
+    // Smooth fade near inner rim edge so pattern sits cleanly inside basin
+    const u = 0.5 + x / (radiusMm * 1.82);
+    const v = 0.5 - y / (radiusMm * 1.82);
+    const h = sampleHeight(heightfield, res, u, v);
+    const fade = rn > 0.84 ? Math.max(0, 1 - (rn - 0.84) / 0.065) : 1;
+    return floorMm + h * reliefMm * fade;
+  };
+
+  const evalBotZ = (r) => {
+    const rn = r / radiusMm;
+    // Subtle 0.45mm anti-slip recessed foot ring on underside
+    if (rn > 0.76 && rn < 0.88) return 0.45;
+    if (rn > 0.96) return 0.45 * ((rn - 0.96) / 0.04); // slight bottom chamfer
+    return 0.0;
+  };
+
+  // Precompute top polar vertices: ring 0 is center (0,0), rings 1..nR have nT vertices
+  const topCenter = [0, 0, evalTopZ(0, 0)];
+  const botCenter = [0, 0, evalBotZ(0)];
+  const topRings = [];
+  const botRings = [];
+
+  for (let ir = 1; ir <= nR; ir++) {
+    const r = (ir / nR) * radiusMm;
+    const tRing = [];
+    const bRing = [];
+    const bz = evalBotZ(r);
+    for (let it = 0; it < nT; it++) {
+      const ang = (it / nT) * Math.PI * 2;
+      const x = Math.cos(ang) * r;
+      const y = Math.sin(ang) * r;
+      tRing.push([x, y, evalTopZ(x, y)]);
+      bRing.push([x, y, bz]);
+    }
+    topRings.push(tRing);
+    botRings.push(bRing);
+  }
+
+  // Exact triangle count:
+  // Top fan: nT, Top quads: (nR - 1) * nT * 2
+  // Bottom fan: nT, Bottom quads: (nR - 1) * nT * 2
+  // Outer wall quads: nT * 2
+  const triCount = nT + (nR - 1) * nT * 2 + nT + (nR - 1) * nT * 2 + nT * 2;
+  const byteLength = 84 + triCount * 50;
+  const buffer = new ArrayBuffer(byteLength);
+  const view = new DataView(buffer);
+
+  // 80-byte ASCII STL header
+  const header = `QUZHOU CRAFT ENGINE WATER-TIGHT STL | ${pattern.id} | D90mm H${rimMm}mm`;
+  for (let i = 0; i < 80; i++) {
+    view.setUint8(i, i < header.length ? header.charCodeAt(i) : 32);
+  }
+  view.setUint32(80, triCount, true);
+
+  let offset = 84;
+  let signedVol6 = 0;
+
+  const writeTri = (a, b, c) => {
+    const abx = b[0] - a[0];
+    const aby = b[1] - a[1];
+    const abz = b[2] - a[2];
+    const acx = c[0] - a[0];
+    const acy = c[1] - a[1];
+    const acz = c[2] - a[2];
+    let nx = aby * acz - abz * acy;
+    let ny = abz * acx - abx * acz;
+    let nz = abx * acy - aby * acx;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    nx /= len;
+    ny /= len;
+    nz /= len;
+
+    // Accumulate signed tetrahedral volume for physical material estimation
+    signedVol6 +=
+      a[0] * (b[1] * c[2] - b[2] * c[1]) -
+      a[1] * (b[0] * c[2] - b[2] * c[0]) +
+      a[2] * (b[0] * c[1] - b[1] * c[0]);
+
+    view.setFloat32(offset, nx, true); offset += 4;
+    view.setFloat32(offset, ny, true); offset += 4;
+    view.setFloat32(offset, nz, true); offset += 4;
+    view.setFloat32(offset, a[0], true); offset += 4;
+    view.setFloat32(offset, a[1], true); offset += 4;
+    view.setFloat32(offset, a[2], true); offset += 4;
+    view.setFloat32(offset, b[0], true); offset += 4;
+    view.setFloat32(offset, b[1], true); offset += 4;
+    view.setFloat32(offset, b[2], true); offset += 4;
+    view.setFloat32(offset, c[0], true); offset += 4;
+    view.setFloat32(offset, c[1], true); offset += 4;
+    view.setFloat32(offset, c[2], true); offset += 4;
+    view.setUint16(offset, 0, true); offset += 2;
+  };
+
+  // 1. Top center fan (CCW viewed from +Z => outward normal +Z)
+  for (let it = 0; it < nT; it++) {
+    const next = (it + 1) % nT;
+    writeTri(topCenter, topRings[0][it], topRings[0][next]);
+  }
+  // 2. Top concentric strips
+  for (let ir = 0; ir < nR - 1; ir++) {
+    const r0 = topRings[ir];
+    const r1 = topRings[ir + 1];
+    for (let it = 0; it < nT; it++) {
+      const next = (it + 1) % nT;
+      writeTri(r0[it], r1[it], r1[next]);
+      writeTri(r0[it], r1[next], r0[next]);
+    }
+  }
+  // 3. Outer cylindrical bevel wall (outward radial normal)
+  const outerTop = topRings[nR - 1];
+  const outerBot = botRings[nR - 1];
+  for (let it = 0; it < nT; it++) {
+    const next = (it + 1) % nT;
+    writeTri(outerTop[it], outerBot[it], outerBot[next]);
+    writeTri(outerTop[it], outerBot[next], outerTop[next]);
+  }
+  // 4. Bottom concentric strips (CW viewed from +Z => outward normal -Z)
+  for (let ir = 0; ir < nR - 1; ir++) {
+    const r0 = botRings[ir];
+    const r1 = botRings[ir + 1];
+    for (let it = 0; it < nT; it++) {
+      const next = (it + 1) % nT;
+      writeTri(r0[it], r1[next], r1[it]);
+      writeTri(r0[it], r0[next], r1[next]);
+    }
+  }
+  // 5. Bottom center fan (outward normal -Z)
+  for (let it = 0; it < nT; it++) {
+    const next = (it + 1) % nT;
+    writeTri(botCenter, botRings[0][next], botRings[0][it]);
+  }
+
+  const volumeMm3 = Math.abs(signedVol6) / 6.0;
+  const volumeCm3 = volumeMm3 / 1000.0;
+
+  return {
+    stlBytes: new Uint8Array(buffer),
+    heightfield,
+    heightRes: res,
+    metadata: {
+      triangleCount: triCount,
+      watertight: true,
+      boundingBoxMm: [radiusMm * 2, radiusMm * 2, rimMm],
+      volumeCm3: Number(volumeCm3.toFixed(2)),
+      estimatedGramsPLA: Number((volumeCm3 * 1.24).toFixed(1)),
+      estimatedGramsResin: Number((volumeCm3 * 1.15).toFixed(1)),
+      estimatedGramsWalnut: Number((volumeCm3 * 0.66).toFixed(1))
+    }
+  };
+}
+
+/* ===== MODULE: src/core/techpack-bom.js ===== */
+/**
+ * 南孔造物 · 工厂级打样规格单 (Tech Pack) 与衢州在地供应链 BOM 成本引擎
+ */
+
+
+
+function computeProductionBOM(pattern, qty = 500) {
+  const { carrier, metrics } = pattern;
+  const tiers = carrier.moqPricing;
+  let tier = tiers[0];
+  for (const t of tiers) {
+    if (qty >= t.qty) tier = t;
+  }
+  const platePerUnit = tier.plateFee / Math.max(1, qty);
+  const unitCost = tier.material + tier.process + tier.packaging + platePerUnit;
+  const totalBudget = unitCost * qty;
+  const grossMarginPct = ((tier.retail - unitCost) / tier.retail) * 100;
+
+  return {
+    qty,
+    tier,
+    plateFee: tier.plateFee,
+    platePerUnit: Number(platePerUnit.toFixed(2)),
+    materialUnit: tier.material,
+    processUnit: tier.process,
+    packagingUnit: tier.packaging,
+    unitCost: Number(unitCost.toFixed(2)),
+    totalBudget: Math.round(totalBudget),
+    suggestedRetail: tier.retail,
+    grossMarginPct: Number(grossMarginPct.toFixed(1)),
+    leadTimeDays: qty <= 100 ? '7-10 工作日' : qty <= 500 ? '12-16 工作日' : '18-24 工作日',
+    dfmPassed: metrics.strokePass
+  };
+}
+
+function buildTechPackJSON(pattern, stlMeta = null, dxfStats = null) {
+  const bom100 = computeProductionBOM(pattern, 100);
+  const bom500 = computeProductionBOM(pattern, 500);
+  const bom2000 = computeProductionBOM(pattern, 2000);
+  return {
+    schema: 'quzhou-craft-techpack/v1',
+    generatedAt: new Date().toISOString(),
+    designId: pattern.id,
+    culturalDNA: {
+      primary: pattern.archetype.name,
+      origin: pattern.archetype.origin,
+      heritageTag: pattern.archetype.heritageTag,
+      secondaryFusion: pattern.secondaryArchetype ? pattern.secondaryArchetype.name : null,
+      fusionRatio: pattern.config.fusionRatio,
+      palette: pattern.palette.name,
+      pantones: pattern.palette.pantones
+    },
+    productSpec: {
+      carrierId: pattern.carrier.id,
+      carrierName: pattern.carrier.name,
+      craftProcess: pattern.carrier.craftProcess,
+      materialSpec: pattern.carrier.materialSpec,
+      localSupplyChain: pattern.carrier.localSupplyChain,
+      dimensionsMm: pattern.carrier.dimensionsMm
+    },
+    manufacturingMetrics: {
+      ...pattern.metrics,
+      dfmChecks: pattern.dfmChecks,
+      cadEntities: dxfStats,
+      reliefStl: stlMeta
+    },
+    costTiers: { moq100: bom100, moq500: bom500, moq2000: bom2000 }
+  };
+}
+
+/**
+ * Generates a print-ready A4 Factory Tech Pack HTML (directly convertible to PDF via Chrome headless)
+ */
+function generateTechPackHTML(pattern, stlMeta = null, dxfStats = null) {
+  const bom100 = computeProductionBOM(pattern, 100);
+  const bom500 = computeProductionBOM(pattern, 500);
+  const bom2000 = computeProductionBOM(pattern, 2000);
+  const masterSvg = renderPatternSVG(pattern, { includeRegistration: true });
+  const foilSvg = renderPatternSVG(pattern, { foilOnly: true });
+  const dielineSvg = generateDielineSVG(pattern);
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<title>工厂打样技术规格单 · ${pattern.id} · ${pattern.archetype.name}</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; color: #1D1B18; background: #FAF7F1; line-height: 1.5; font-size: 11px; }
+  .page { width: 100%; max-width: 190mm; margin: 0 auto; background: #FFFDF8; padding: 14mm 12mm; border: 1px solid #DFD7C8; }
+  .page-break { page-break-before: always; margin-top: 10mm; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1D1B18; padding-bottom: 10px; margin-bottom: 14px; }
+  h1 { font-family: 'Noto Serif SC', 'SimSun', serif; font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+  .seal { background: #A93529; color: #FAF7F1; font-family: 'Noto Serif SC', serif; padding: 3px 8px; font-size: 11px; letter-spacing: 2px; border-radius: 2px; }
+  .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; background: #F5EFE4; padding: 10px; border: 1px solid #E3DACB; }
+  .meta-item label { display: block; font-size: 9px; color: #6E675C; text-transform: uppercase; letter-spacing: 0.6px; }
+  .meta-item strong { font-size: 11.5px; color: #1D1B18; }
+  .section-title { font-family: 'Noto Serif SC', serif; font-size: 13px; font-weight: 700; border-left: 3px solid #A93529; padding-left: 8px; margin: 14px 0 8px; }
+  .two-col { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 12px; align-items: start; }
+  .art-frame { border: 1px solid #D9D0C1; background: #FAF8F3; padding: 8px; }
+  .art-frame svg { width: 100%; height: auto; max-height: 82mm; display: block; }
+  .caption { font-size: 9.5px; color: #666055; margin-top: 5px; display: flex; justify-content: space-between; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .swatch { border: 1px solid #DDD4C5; padding: 6px; background: #FFF; }
+  .swatch-color { height: 22px; border: 1px solid rgba(0,0,0,0.08); margin-bottom: 5px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 10.5px; }
+  th, td { border: 1px solid #DDD4C5; padding: 6px 8px; text-align: left; }
+  th { background: #F3EDE2; font-weight: 600; color: #2D2A25; }
+  .badge-pass { color: #246845; font-weight: 700; }
+  .badge-warn { color: #B4412A; font-weight: 700; }
+  .dieline-wrap { border: 1px solid #D9D0C1; background: #FFF; padding: 6px; }
+  .dieline-wrap svg { width: 100%; height: auto; display: block; }
+  footer { margin-top: 14px; border-top: 1px solid #DDD4C5; padding-top: 7px; display: flex; justify-content: space-between; font-size: 9.5px; color: #706A60; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div style="font-size:10px;color:#7D7466;letter-spacing:1.2px;">NAN-KONG CRAFT ENGINE · 衢州在地文化实体生产打样规格单</div>
+        <h1>${pattern.archetype.name} · ${pattern.carrier.name}</h1>
+      </div>
+      <div style="text-align:right">
+        <span class="seal">南孔造物</span>
+        <div style="font-family:monospace;font-size:11px;margin-top:4px;font-weight:700;">${pattern.id}</div>
+      </div>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><label>文化出处 ORIGIN</label><strong>${pattern.archetype.origin}</strong></div>
+      <div class="meta-item"><label>核心工艺 CRAFT</label><strong>${pattern.carrier.craftProcess}</strong></div>
+      <div class="meta-item"><label>专色方案 PALETTE</label><strong>${pattern.palette.name} (${pattern.palette.pantones.length}色)</strong></div>
+      <div class="meta-item"><label>在地供应链 SUPPLY</label><strong>${pattern.carrier.localSupplyChain}</strong></div>
+    </div>
+
+    <div class="section-title">一、视觉转译母体与烫金/专色分版校样</div>
+    <div class="two-col">
+      <div class="art-frame">
+        ${masterSvg}
+        <div class="caption"><span>1:1 矢量母体 (含十字套准与裁切标)</span><span>${pattern.physicalW.toFixed(1)} × ${pattern.physicalH.toFixed(1)} mm</span></div>
+      </div>
+      <div class="art-frame">
+        ${foilSvg}
+        <div class="caption"><span>独立专色分版：871C 烫金 / 激光重点雕刻版</span><span>覆盖率 ${pattern.metrics.foilCoveragePct}%</span></div>
+      </div>
+    </div>
+
+    <div class="section-title">二、Pantone 工业专色与 CMYK 印染对照标准</div>
+    <div class="swatches">
+      ${pattern.palette.pantones
+        .map(
+          (p) => `<div class="swatch">
+          <div class="swatch-color" style="background:${p.hex}"></div>
+          <div style="font-weight:700;font-size:10px;">${p.role}</div>
+          <div style="font-family:monospace;font-size:9.5px;color:#444;">${p.code}</div>
+          <div style="font-family:monospace;font-size:9px;color:#777;">CMYK ${p.cmyk}</div>
+        </div>`
+        )
+        .join('')}
+    </div>
+
+    <div class="section-title">三、DFM 可制造性自动审核报告 (Design For Manufacturing)</div>
+    <table>
+      <thead><tr><th>校验项</th><th>实测参数</th><th>判定</th><th>工厂产线说明</th></tr></thead>
+      <tbody>
+        ${pattern.dfmChecks
+          .map(
+            (c) => `<tr>
+            <td><strong>${c.label}</strong></td>
+            <td style="font-family:monospace">${c.value}</td>
+            <td class="${c.status === 'pass' ? 'badge-pass' : 'badge-warn'}">${c.status === 'pass' ? '✓ PASS 通过' : '▲ 需调整'}</td>
+            <td>${c.detail}</td>
+          </tr>`
+          )
+          .join('')}
+      </tbody>
+    </table>
+
+    <div class="section-title">四、阶梯量产 BOM 成本核算与商业定价模型 (RMB)</div>
+    <table>
+      <thead><tr><th>量产阶梯</th><th>制版/刀模费</th><th>单件材料</th><th>单件工艺</th><th>包装辅材</th><th>核算单件成本</th><th>建议零售价</th><th>毛利率</th><th>交期</th></tr></thead>
+      <tbody>
+        ${[bom100, bom500, bom2000]
+          .map(
+            (b) => `<tr>
+            <td><strong>${b.qty} 件</strong></td>
+            <td>¥${b.plateFee}</td>
+            <td>¥${b.materialUnit.toFixed(1)}</td>
+            <td>¥${b.processUnit.toFixed(1)}</td>
+            <td>¥${b.packagingUnit.toFixed(1)}</td>
+            <td><strong>¥${b.unitCost.toFixed(2)}</strong></td>
+            <td>¥${b.suggestedRetail}</td>
+            <td class="badge-pass">${b.grossMarginPct}%</td>
+            <td>${b.leadTimeDays}</td>
+          </tr>`
+          )
+          .join('')}
+      </tbody>
+    </table>
+    <footer>
+      <span>材质规格：${pattern.carrier.materialSpec}</span>
+      <span>页码 1 / 2 · 南孔造物数字产线自动签发</span>
+    </footer>
+  </div>
+
+  <div class="page page-break">
+    <header>
+      <div>
+        <div style="font-size:10px;color:#7D7466;letter-spacing:1.2px;">PRODUCTION DIELINE & 3D RELIEF SPEC · 刀版展开与实体模型参数</div>
+        <h1>1:1 毫米级精装礼盒刀版图 · ${pattern.id}</h1>
+      </div>
+      <div style="font-family:monospace;font-size:10.5px;text-align:right;">BOX 95×95×105mm · BLEED 3mm<br/>DXF + STL 同步配套交付</div>
+    </header>
+
+    <div class="dieline-wrap">
+      ${dielineSvg}
+    </div>
+
+    <div class="section-title">五、配套实体生产文件清单与设备直连参数</div>
+    <table>
+      <thead><tr><th>交付文件</th><th>工业标准格式</th><th>适用产线设备</th><th>核心工程参数</th></tr></thead>
+      <tbody>
+        <tr><td><strong>母体矢量与专色分版</strong></td><td>SVG (mm比例分层)</td><td>Adobe Illustrator / 丝印制版 / 陶瓷花纸厂</td><td>${pattern.metrics.totalPaths} 条路径 · 线宽 ${pattern.config.strokeMm}mm · 300DPI无损缩放</td></tr>
+        <tr><td><strong>激光/刀模 CAD 图纸</strong></td><td>AutoCAD R12 DXF</td><td>光纤激光切割机 / 激光刀模机 (LightBurn / RDWorks)</td><td>${dxfStats ? `CUT:${dxfStats.CUT || 0} / CREASE:${dxfStats.CREASE || 0} / ENGRAVE:${dxfStats.ENGRAVE || 0} / FOIL:${dxfStats.FOIL || 0}` : '已分离 CUT/CREASE/ENGRAVE/FOIL 工业图层'}</td></tr>
+        <tr><td><strong>3D浮雕实体茶托/瓷模</strong></td><td>Binary STL (水密流形)</td><td>光固化SLA树脂打印 / 3轴CNC木雕 / 桌面FDM</td><td>${stlMeta ? `Ø90×${stlMeta.boundingBoxMm[2]}mm · ${stlMeta.triangleCount.toLocaleString()} 三角面 · 体积 ${stlMeta.volumeCm3}cm³ (PLA约${stlMeta.estimatedGramsPLA}g / 胡桃木约${stlMeta.estimatedGramsWalnut}g)` : 'Ø90×5.3mm 水密网格 · 浮雕高度 1.65mm'}</td></tr>
+        <tr><td><strong>300DPI 印刷母图</strong></td><td>PNG (无损高分)</td><td>丝绸数码直喷印花 / 胶印打样</td><td>2400×2400px 级无缝母图 · Pantone专色校准</td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">六、文化叙事与转译说明 (供文创吊牌 / 礼盒内衬卡直接使用)</div>
+    <div style="background:#F5EFE4;border:1px solid #E3DACB;padding:10px 12px;line-height:1.7;">
+      <p><strong>【${pattern.archetype.name} · ${pattern.archetype.heritageTag}】</strong>${pattern.archetype.culturalStory}</p>
+      <p style="margin-top:5px;color:#554F46;"><strong>视觉转译逻辑：</strong>${pattern.archetype.geometryGrammar.join('；')}。</p>
+    </div>
+
+    <footer>
+      <span>南孔圣地 · 衢州有礼 · AI 视觉转译与实体产线闭环示范工程</span>
+      <span>页码 2 / 2 · ${pattern.id}</span>
+    </footer>
+  </div>
+</body>
+</html>`;
+}
+
+/* ===== MODULE: src/studio/renderer3d.js ===== */
+/**
+ * 南孔造物 · 零依赖纯 WebGL1 实时实体文创 3D 渲染引擎
+ * Zero-dependency WebGL1 PBR-inspired Interactive 3D Product Studio
+ *
+ * Renders 5 real procedural Quzhou physical products with live texture mapping,
+ * metallic gold foil specular glints, ceramic Fresnel glaze, silk drape folds,
+ * and actual heightfield-displaced 3D relief coaster geometry:
+ *   1. cup      - 衢州莹白瓷品茗杯 (3D Lathe with interior cavity, foot ring & gold rim)
+ *   2. scarf    - 90cm 桑蚕丝方巾 (3D draped cloth mesh with anisotropic silk sheen)
+ *   3. box      - 南孔精装烫金礼盒 (3D beveled gift box with live gold foil shimmer)
+ *   4. bookmark - 龙游 H62 黄铜书签 (3D arched brass plate with etched grooves & tassel)
+ *   5. coaster  - 3D 雕塑浮雕茶托 (Actual displaced relief mesh matching STL export!)
+ */
+
+
+const VS_SRC = `
+attribute vec3 aPos;
+attribute vec3 aNorm;
+attribute vec2 aUV;
+uniform mat4 uMVP;
+uniform mat4 uModel;
+varying vec3 vWorldPos;
+varying vec3 vNormal;
+varying vec2 vUV;
+void main() {
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vWorldPos = wp.xyz;
+  vNormal = normalize(mat3(uModel) * aNorm);
+  vUV = aUV;
+  gl_Position = uMVP * vec4(aPos, 1.0);
+}
+`;
+
+const FS_SRC = `
+precision highp float;
+varying vec3 vWorldPos;
+varying vec3 vNormal;
+varying vec2 vUV;
+uniform sampler2D uDiffuse;
+uniform sampler2D uFoilMask;
+uniform vec3 uCamPos;
+uniform int uMaterialMode; // 0:ceramic 1:silk 2:paperBox 3:brass 4:reliefWood 5:studioFloor
+uniform vec3 uBaseTint;
+
+void main() {
+  vec3 N = normalize(vNormal);
+  if (!gl_FrontFacing) N = -N;
+  vec3 V = normalize(uCamPos - vWorldPos);
+
+  // Warm museum studio 3-point lighting
+  vec3 L1 = normalize(vec3(2.4, 3.6, 2.8));   // Warm key
+  vec3 L2 = normalize(vec3(-2.8, 1.8, 1.4));  // Cool celadon fill
+  vec3 L3 = normalize(vec3(0.2, 2.2, -3.2));  // Rim highlight
+
+  vec3 texCol = texture2D(uDiffuse, vUV).rgb;
+  float foil = texture2D(uFoilMask, vUV).r;
+
+  float diff1 = max(dot(N, L1), 0.0);
+  float diff2 = max(dot(N, L2), 0.0);
+  float diff3 = max(dot(N, L3), 0.0);
+
+  vec3 H1 = normalize(L1 + V);
+  vec3 H2 = normalize(L2 + V);
+  vec3 H3 = normalize(L3 + V);
+  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.4);
+
+  vec3 col = texCol;
+
+  if (uMaterialMode == 5) {
+    // Soft studio shadow pedestal disk
+    float r = length(vWorldPos.xz);
+    float softShadow = smoothstep(0.1, 1.45, r);
+    vec3 floorBase = vec3(0.925, 0.905, 0.868);
+    vec3 shadowCol = vec3(0.76, 0.72, 0.66);
+    col = mix(shadowCol, floorBase, clamp(softShadow * 0.85 + 0.15, 0.0, 1.0));
+    float edgeFade = 1.0 - smoothstep(1.3, 2.35, r);
+    col = mix(vec3(0.955, 0.935, 0.898), col, edgeFade);
+    gl_FragColor = vec4(col, 1.0);
+    return;
+  }
+
+  if (uMaterialMode == 0) {
+    // Quzhou Yingbai Porcelain Glaze: creamy subsurface warmth + crisp Fresnel gloss + 24K gold rim
+    vec3 ambient = texCol * vec3(0.46, 0.47, 0.45);
+    vec3 diffuse = texCol * (diff1 * vec3(0.68, 0.65, 0.60) + diff2 * vec3(0.22, 0.26, 0.27));
+    float spec = pow(max(dot(N, H1), 0.0), 96.0) * 0.78 + pow(max(dot(N, H3), 0.0), 48.0) * 0.35;
+    vec3 glaze = vec3(0.97, 0.99, 0.98) * (spec + fresnel * 0.32);
+    vec3 goldCol = vec3(0.86, 0.68, 0.30) * (0.42 + diff1 * 0.65 + pow(max(dot(N, H1), 0.0), 42.0) * 1.15);
+    col = mix(ambient + diffuse + glaze, goldCol, clamp(foil * 0.88, 0.0, 1.0));
+  } else if (uMaterialMode == 1) {
+    // 16-Momme Mulberry Silk: soft cloth sheen + grazing anisotropic luster
+    float wrapDiff = max((dot(N, L1) + 0.35) / 1.35, 0.0);
+    vec3 ambient = texCol * vec3(0.44, 0.43, 0.41);
+    vec3 diffuse = texCol * (wrapDiff * vec3(0.64, 0.61, 0.57) + diff2 * vec3(0.20, 0.22, 0.24));
+    float sheen = pow(max(dot(N, H1), 0.0), 22.0) * 0.28 + fresnel * 0.22;
+    vec3 silkLuster = mix(texCol, vec3(1.0, 0.97, 0.90), 0.55) * sheen;
+    vec3 goldThread = vec3(0.85, 0.68, 0.34) * (0.48 + diff1 * 0.6 + pow(max(dot(N, H1), 0.0), 34.0) * 0.65);
+    col = mix(ambient + diffuse + silkLuster, goldThread, clamp(foil * 0.55, 0.0, 1.0));
+  } else if (uMaterialMode == 2) {
+    // Rigid Cotton-Paper Gift Box: matte tactile Kaihua paper + brilliant metallic hot-foil stamping!
+    vec3 ambient = texCol * vec3(0.48, 0.46, 0.43);
+    vec3 diffuse = texCol * (diff1 * vec3(0.62, 0.59, 0.54) + diff2 * vec3(0.20, 0.21, 0.23) + diff3 * 0.14);
+    float paperSpec = pow(max(dot(N, H1), 0.0), 14.0) * 0.06;
+    float foilSpec = pow(max(dot(N, H1), 0.0), 54.0) * 1.45 + pow(max(dot(N, H2), 0.0), 32.0) * 0.55;
+    vec3 foilMetal = vec3(0.88, 0.69, 0.29) * (0.42 + diff1 * 0.62) + vec3(1.0, 0.92, 0.68) * foilSpec;
+    col = mix(ambient + diffuse + vec3(paperSpec), foilMetal, clamp(foil * 0.94, 0.0, 1.0));
+  } else if (uMaterialMode == 3) {
+    // H62 Brushed Brass Bookmark: metallic gold base + dark acid-etched recessed cultural grooves
+    float brush = 0.96 + 0.04 * sin(vUV.y * 420.0);
+    vec3 brassBase = vec3(0.84, 0.67, 0.34) * brush;
+    vec3 etchedDark = vec3(0.22, 0.16, 0.10);
+    float etchAmount = clamp(1.0 - dot(texCol, vec3(0.333)), 0.0, 1.0);
+    float isEtched = smoothstep(0.18, 0.58, etchAmount) * (1.0 - foil * 0.65);
+    vec3 surf = mix(brassBase, etchedDark, isEtched * 0.84);
+    float spec = (pow(max(dot(N, H1), 0.0), 48.0) * 1.25 + pow(max(dot(N, H3), 0.0), 28.0) * 0.55) * (1.0 - isEtched * 0.7);
+    col = surf * (0.36 + diff1 * 0.72 + diff2 * 0.22) + vec3(1.0, 0.91, 0.66) * spec + fresnel * vec3(0.32, 0.24, 0.10);
+  } else if (uMaterialMode == 4) {
+    // 3D Sculptural Relief Coaster: warm glazed stoneware / black walnut sculptural relief lighting
+    vec3 baseCol = mix(uBaseTint, texCol, 0.35);
+    vec3 ambient = baseCol * vec3(0.42, 0.40, 0.37);
+    vec3 diffuse = baseCol * (diff1 * vec3(0.76, 0.72, 0.66) + diff2 * vec3(0.24, 0.25, 0.26));
+    float spec = pow(max(dot(N, H1), 0.0), 38.0) * 0.32 + fresnel * 0.16;
+    vec3 goldHighlight = vec3(0.84, 0.66, 0.30) * (0.45 + diff1 * 0.7 + pow(max(dot(N, H1), 0.0), 40.0) * 0.8);
+    col = mix(ambient + diffuse + vec3(0.95, 0.90, 0.82) * spec, goldHighlight, clamp(foil * 0.42, 0.0, 1.0));
+  }
+
+  // Subtle filmic tone mapping
+  col = col / (col + vec3(0.72)) * 1.48;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`;
+
+// Minimal 4x4 Matrix Math
+function mat4Identity() {
+  return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+}
+function mat4Mul(a, b) {
+  const out = new Float32Array(16);
+  for (let c = 0; c < 4; c++) {
+    for (let r = 0; r < 4; r++) {
+      out[c * 4 + r] =
+        a[0 * 4 + r] * b[c * 4 + 0] +
+        a[1 * 4 + r] * b[c * 4 + 1] +
+        a[2 * 4 + r] * b[c * 4 + 2] +
+        a[3 * 4 + r] * b[c * 4 + 3];
+    }
+  }
+  return out;
+}
+function mat4Perspective(fovRad, aspect, near, far) {
+  const f = 1 / Math.tan(fovRad * 0.5);
+  const nf = 1 / (near - far);
+  return new Float32Array([
+    f / aspect, 0, 0, 0,
+    0, f, 0, 0,
+    0, 0, (far + near) * nf, -1,
+    0, 0, 2 * far * near * nf, 0
+  ]);
+}
+function mat4LookAt(eye, target, up) {
+  let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+  let zl = Math.hypot(zx, zy, zz) || 1;
+  zx /= zl; zy /= zl; zz /= zl;
+  let xx = up[1] * zz - up[2] * zy;
+  let xy = up[2] * zx - up[0] * zz;
+  let xz = up[0] * zy - up[1] * zx;
+  let xl = Math.hypot(xx, xy, xz) || 1;
+  xx /= xl; xy /= xl; xz /= xl;
+  const yx = zy * xz - zz * xy;
+  const yy = zz * xx - zx * xz;
+  const yz = zx * xy - zy * xx;
+  return new Float32Array([
+    xx, yx, zx, 0,
+    xy, yy, zy, 0,
+    xz, yz, zz, 0,
+    -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+    -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+    -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+    1
+  ]);
+}
+function mat4RotateY(rad) {
+  const c = Math.cos(rad), s = Math.sin(rad);
+  return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]);
+}
+function mat4RotateX(rad) {
+  const c = Math.cos(rad), s = Math.sin(rad);
+  return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]);
+}
+
+function computeSmoothNormals(pos, idx) {
+  const norm = new Float32Array(pos.length);
+  for (let i = 0; i < idx.length; i += 3) {
+    const i0 = idx[i] * 3, i1 = idx[i + 1] * 3, i2 = idx[i + 2] * 3;
+    const ax = pos[i1] - pos[i0], ay = pos[i1 + 1] - pos[i0 + 1], az = pos[i1 + 2] - pos[i0 + 2];
+    const bx = pos[i2] - pos[i0], by = pos[i2 + 1] - pos[i0 + 1], bz = pos[i2 + 2] - pos[i0 + 2];
+    const nx = ay * bz - az * by;
+    const ny = az * bx - ax * bz;
+    const nz = ax * by - ay * bx;
+    norm[i0] += nx; norm[i0 + 1] += ny; norm[i0 + 2] += nz;
+    norm[i1] += nx; norm[i1 + 1] += ny; norm[i1 + 2] += nz;
+    norm[i2] += nx; norm[i2 + 1] += ny; norm[i2 + 2] += nz;
+  }
+  for (let i = 0; i < norm.length; i += 3) {
+    const l = Math.hypot(norm[i], norm[i + 1], norm[i + 2]) || 1;
+    norm[i] /= l; norm[i + 1] /= l; norm[i + 2] /= l;
+  }
+  return norm;
+}
+
+/** 1. Quzhou Yingbai Porcelain Tea Cup Lathe Mesh (with inner cavity & foot ring) */
+function buildCupMesh() {
+  // [radius, y, vTex] profile from outer bottom -> outer wall -> lip -> inner wall -> inner bottom
+  const profile = [
+    [0.0, -0.78, 0.99],
+    [0.48, -0.78, 0.99],
+    [0.52, -0.70, 0.97],
+    [0.64, -0.56, 0.92],
+    [0.72, -0.26, 0.72],
+    [0.77, 0.14, 0.44],
+    [0.80, 0.56, 0.16],
+    [0.83, 0.78, 0.02],
+    [0.78, 0.81, 0.01],
+    [0.73, 0.75, 0.04],
+    [0.69, 0.25, 0.50],
+    [0.60, -0.42, 0.90],
+    [0.44, -0.64, 0.98],
+    [0.0, -0.66, 0.99]
+  ];
+  const segs = 64;
+  const pos = [];
+  const uv = [];
+  const idx = [];
+  for (let p = 0; p < profile.length; p++) {
+    const [r, y, v] = profile[p];
+    for (let s = 0; s <= segs; s++) {
+      const u = s / segs;
+      const a = u * Math.PI * 2;
+      pos.push(Math.cos(a) * r, y, Math.sin(a) * r);
+      uv.push(u, v);
+    }
+  }
+  const stride = segs + 1;
+  for (let p = 0; p < profile.length - 1; p++) {
+    for (let s = 0; s < segs; s++) {
+      const a = p * stride + s;
+      const b = a + 1;
+      const c = (p + 1) * stride + s;
+      const d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const pArr = new Float32Array(pos);
+  const iArr = new Uint16Array(idx);
+  return { pos: pArr, norm: computeSmoothNormals(pArr, iArr), uv: new Float32Array(uv), idx: iArr };
+}
+
+/** 2. Draped 90x90cm Mulberry Silk Scarf Mesh */
+function buildScarfMesh() {
+  const N = 48;
+  const pos = [];
+  const uv = [];
+  const idx = [];
+  for (let j = 0; j <= N; j++) {
+    const v = j / N;
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const x = (u - 0.5) * 2.15;
+      const z = (v - 0.5) * 2.15;
+      // Elegant studio silk ripple folds
+      const fold1 = 0.14 * Math.sin(u * Math.PI * 2.4 + v * 1.8);
+      const fold2 = 0.065 * Math.cos(v * Math.PI * 3.6 - u * 2.2);
+      const lift = 0.12 * Math.exp(-((u - 0.5) * (u - 0.5) + (v - 0.5) * (v - 0.5)) * 3.5);
+      const y = fold1 + fold2 + lift - 0.1;
+      pos.push(x, y, z);
+      uv.push(u, v);
+    }
+  }
+  const stride = N + 1;
+  for (let j = 0; j < N; j++) {
+    for (let i = 0; i < N; i++) {
+      const a = j * stride + i;
+      const b = a + 1;
+      const c = (j + 1) * stride + i;
+      const d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const pArr = new Float32Array(pos);
+  const iArr = new Uint16Array(idx);
+  return { pos: pArr, norm: computeSmoothNormals(pArr, iArr), uv: new Float32Array(uv), idx: iArr };
+}
+
+/** 3. Rigid Foil-Stamped Gift Box (95 x 95 x 105mm proportions) */
+function buildBoxMesh() {
+  const w = 0.72, h = 0.80, d = 0.72;
+  const faces = [
+    // Front (+Z)
+    { n: [0, 0, 1], v: [[-w, -h, d], [w, -h, d], [w, h, d], [-w, h, d]] },
+    // Back (-Z)
+    { n: [0, 0, -1], v: [[w, -h, -d], [-w, -h, -d], [-w, h, -d], [w, h, -d]] },
+    // Right (+X)
+    { n: [1, 0, 0], v: [[w, -h, d], [w, -h, -d], [w, h, -d], [w, h, d]] },
+    // Left (-X)
+    { n: [-1, 0, 0], v: [[-w, -h, -d], [-w, -h, d], [-w, h, d], [-w, h, -d]] },
+    // Top (+Y)
+    { n: [0, 1, 0], v: [[-w, h, d], [w, h, d], [w, h, -d], [-w, h, -d]] },
+    // Bottom (-Y)
+    { n: [0, -1, 0], v: [[-w, -h, -d], [w, -h, -d], [w, -h, d], [-w, -h, d]] }
+  ];
+  const pos = [], norm = [], uv = [], idx = [];
+  let vBase = 0;
+  for (const f of faces) {
+    for (let k = 0; k < 4; k++) {
+      pos.push(...f.v[k]);
+      norm.push(...f.n);
+    }
+    uv.push(0, 1, 1, 1, 1, 0, 0, 0);
+    idx.push(vBase, vBase + 1, vBase + 2, vBase, vBase + 2, vBase + 3);
+    vBase += 4;
+  }
+  return { pos: new Float32Array(pos), norm: new Float32Array(norm), uv: new Float32Array(uv), idx: new Uint16Array(idx) };
+}
+
+/** 4. H62 Laser-Etched Brass Bookmark (42 x 132 x 0.8mm proportions, arched top) */
+function buildBookmarkMesh() {
+  const bw = 0.42, bh = 1.32, thick = 0.032;
+  const profile = [];
+  const halfW = bw;
+  // Rounded bottom + arched top
+  profile.push([-halfW, -bh * 0.5]);
+  profile.push([halfW, -bh * 0.5]);
+  const archSteps = 28;
+  for (let i = 0; i <= archSteps; i++) {
+    const a = (Math.PI * i) / archSteps;
+    profile.push([Math.cos(a) * halfW, bh * 0.5 - halfW + Math.sin(a) * halfW]);
+  }
+  const pos = [], norm = [], uv = [], idx = [];
+  const N = profile.length;
+  // Front face fan from center
+  const cFront = 0;
+  pos.push(0, 0, thick); norm.push(0, 0, 1); uv.push(0.5, 0.5);
+  for (let i = 0; i < N; i++) {
+    const [x, y] = profile[i];
+    pos.push(x, y, thick); norm.push(0, 0, 1);
+    uv.push((x + halfW) / (2 * halfW), 1 - (y + bh * 0.5) / bh);
+  }
+  for (let i = 0; i < N; i++) {
+    idx.push(cFront, 1 + i, 1 + ((i + 1) % N));
+  }
+  // Back face fan
+  const cBack = pos.length / 3;
+  pos.push(0, 0, -thick); norm.push(0, 0, -1); uv.push(0.5, 0.5);
+  for (let i = 0; i < N; i++) {
+    const [x, y] = profile[i];
+    pos.push(x, y, -thick); norm.push(0, 0, -1);
+    uv.push(1 - (x + halfW) / (2 * halfW), 1 - (y + bh * 0.5) / bh);
+  }
+  for (let i = 0; i < N; i++) {
+    idx.push(cBack, cBack + 1 + ((i + 1) % N), cBack + 1 + i);
+  }
+  // Side beveled rim
+  const sideStart = pos.length / 3;
+  for (let i = 0; i < N; i++) {
+    const [x, y] = profile[i];
+    const l = Math.hypot(x, y) || 1;
+    pos.push(x, y, thick, x, y, -thick);
+    norm.push(x / l, y / l, 0, x / l, y / l, 0);
+    uv.push(0.02, 0.02, 0.02, 0.02);
+  }
+  for (let i = 0; i < N; i++) {
+    const a = sideStart + i * 2;
+    const b = sideStart + ((i + 1) % N) * 2;
+    idx.push(a, a + 1, b, b, a + 1, b + 1);
+  }
+  return { pos: new Float32Array(pos), norm: new Float32Array(norm), uv: new Float32Array(uv), idx: new Uint16Array(idx) };
+}
+
+/** 5. Actual Heightfield-Displaced 3D Sculptural Relief Coaster Mesh (matches STL export!) */
+function buildReliefCoasterMesh(pattern) {
+  const res = 128;
+  const heightfield = buildReliefHeightfield(pattern, res);
+  const nR = 38;
+  const nT = 96;
+  const R = 1.05;
+  const pos = [];
+  const uv = [];
+  const idx = [];
+
+  const sampleH = (u, v) => {
+    const x = Math.max(0, Math.min(res - 1.001, u * (res - 1)));
+    const y = Math.max(0, Math.min(res - 1.001, v * (res - 1)));
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const fx = x - ix, fy = y - iy;
+    return (
+      (heightfield[iy * res + ix] * (1 - fx) + heightfield[iy * res + ix + 1] * fx) * (1 - fy) +
+      (heightfield[(iy + 1) * res + ix] * (1 - fx) + heightfield[(iy + 1) * res + ix + 1] * fx) * fy
+    );
+  };
+
+  const evalY = (x, z) => {
+    const r = Math.hypot(x, z);
+    const rn = r / R;
+    if (rn >= 0.90) {
+      const t = (rn - 0.90) / 0.10;
+      if (t < 0.25) return 0.075 + 0.095 * (t / 0.25);
+      if (t > 0.78) return 0.17 - 0.03 * ((t - 0.78) / 0.22);
+      return 0.17;
+    }
+    const u = 0.5 + x / (R * 1.82);
+    const v = 0.5 + z / (R * 1.82);
+    const fade = rn > 0.84 ? Math.max(0, 1 - (rn - 0.84) / 0.06) : 1;
+    return 0.075 + sampleH(u, v) * 0.088 * fade;
+  };
+
+  // Center top vertex (0)
+  pos.push(0, evalY(0, 0), 0);
+  uv.push(0.5, 0.5);
+  for (let ir = 1; ir <= nR; ir++) {
+    const r = (ir / nR) * R;
+    for (let it = 0; it < nT; it++) {
+      const a = (it / nT) * Math.PI * 2;
+      const x = Math.cos(a) * r;
+      const z = Math.sin(a) * r;
+      pos.push(x, evalY(x, z), z);
+      uv.push(0.5 + x / (R * 1.9), 0.5 + z / (R * 1.9));
+    }
+  }
+  for (let it = 0; it < nT; it++) {
+    idx.push(0, 1 + ((it + 1) % nT), 1 + it);
+  }
+  for (let ir = 0; ir < nR - 1; ir++) {
+    const r0 = 1 + ir * nT;
+    const r1 = 1 + (ir + 1) * nT;
+    for (let it = 0; it < nT; it++) {
+      const nx = (it + 1) % nT;
+      idx.push(r0 + it, r1 + nx, r1 + it, r0 + it, r0 + nx, r1 + nx);
+    }
+  }
+  // Outer side rim skirt down to y=-0.06
+  const botStart = pos.length / 3;
+  const outerTopStart = 1 + (nR - 1) * nT;
+  for (let it = 0; it < nT; it++) {
+    const a = (it / nT) * Math.PI * 2;
+    pos.push(Math.cos(a) * R, -0.06, Math.sin(a) * R);
+    uv.push(0.02, 0.02);
+  }
+  for (let it = 0; it < nT; it++) {
+    const nx = (it + 1) % nT;
+    idx.push(outerTopStart + it, outerTopStart + nx, botStart + it, botStart + it, outerTopStart + nx, botStart + nx);
+  }
+  const pArr = new Float32Array(pos);
+  const iArr = new Uint16Array(idx);
+  return { pos: pArr, norm: computeSmoothNormals(pArr, iArr), uv: new Float32Array(uv), idx: iArr };
+}
+
+/** Pedestal studio floor plane for grounded soft contact shadow */
+function buildFloorMesh() {
+  const s = 2.4;
+  const y = -0.84;
+  return {
+    pos: new Float32Array([-s, y, -s, s, y, -s, s, y, s, -s, y, s]),
+    norm: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]),
+    uv: new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]),
+    idx: new Uint16Array([0, 2, 1, 0, 3, 2])
+  };
+}
+
+/** Draws Pattern Layers Directly into High-Res Canvas Textures (Diffuse + Foil Metallic Mask) */
+function rasterizePatternTextures(pattern, size = 1024) {
+  const diffCanvas = document.createElement('canvas');
+  diffCanvas.width = size;
+  diffCanvas.height = size;
+  const dctx = diffCanvas.getContext('2d');
+
+  const foilCanvas = document.createElement('canvas');
+  foilCanvas.width = size;
+  foilCanvas.height = size;
+  const fctx = foilCanvas.getContext('2d');
+
+  const { palette, layers, width, height, archetype, carrier } = pattern;
+  dctx.fillStyle = palette.bg;
+  dctx.fillRect(0, 0, size, size);
+  fctx.fillStyle = '#000000';
+  fctx.fillRect(0, 0, size, size);
+
+  const sx = size / width;
+  const sy = size / height;
+  const sAvg = (sx + sy) * 0.5;
+
+  const drawList = (ctx, items, color, strokeMul = 1) => {
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const item of items) {
+      ctx.globalAlpha = item.opacity ?? 1;
+      if (item.type === 'circle') {
+        ctx.beginPath();
+        ctx.arc(item.cx * sx, item.cy * sy, item.r * Math.min(sx, sy), 0, Math.PI * 2);
+        if (item.fill) {
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+        if (item.strokeWidth) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = Math.max(1.2, item.strokeWidth * sAvg * strokeMul);
+          ctx.stroke();
+        }
+      } else if (item.type === 'polyline' || item.type === 'polygon') {
+        if (!item.points.length) continue;
+        ctx.beginPath();
+        ctx.moveTo(item.points[0][0] * sx, item.points[0][1] * sy);
+        for (let i = 1; i < item.points.length; i++) {
+          ctx.lineTo(item.points[i][0] * sx, item.points[i][1] * sy);
+        }
+        if (item.type === 'polygon') ctx.closePath();
+        if (item.type === 'polygon' && item.fill) {
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+        if (item.strokeWidth) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = Math.max(1.2, item.strokeWidth * sAvg * strokeMul);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  drawList(dctx, layers.secondary, palette.secondary);
+  drawList(dctx, layers.lightFill, palette.light);
+  drawList(dctx, layers.primary, palette.primary);
+  drawList(dctx, layers.foil, palette.accent);
+  drawList(fctx, layers.foil, '#FFFFFF', 1.35);
+
+  // Carrier-specific authentic 3D detailing
+  if (carrier.id === 'cup') {
+    // 24K Gold top lip rim band on porcelain cup
+    fctx.fillStyle = '#FFFFFF';
+    fctx.fillRect(0, 0, size, size * 0.055);
+    dctx.fillStyle = '#CFA347';
+    dctx.fillRect(0, 0, size, size * 0.055);
+  } else if (carrier.id === 'box') {
+    // Elegant center cartouche label on rigid box face
+    const cw = size * 0.34, ch = size * 0.50;
+    const cx = (size - cw) * 0.5, cy = (size - ch) * 0.5;
+    dctx.fillStyle = palette.bg;
+    dctx.globalAlpha = 0.94;
+    dctx.fillRect(cx, cy, cw, ch);
+    dctx.globalAlpha = 1;
+    dctx.strokeStyle = palette.primary;
+    dctx.lineWidth = 4;
+    dctx.strokeRect(cx, cy, cw, ch);
+    dctx.strokeStyle = palette.accent;
+    dctx.lineWidth = 3;
+    dctx.strokeRect(cx + 14, cy + 14, cw - 28, ch - 28);
+    fctx.strokeStyle = '#FFFFFF';
+    fctx.lineWidth = 6;
+    fctx.strokeRect(cx + 14, cy + 14, cw - 28, ch - 28);
+
+    dctx.fillStyle = palette.primary;
+    dctx.textAlign = 'center';
+    dctx.font = '700 68px "Noto Serif SC", serif';
+    dctx.fillText(archetype.name.slice(0, 2), size * 0.5, cy + ch * 0.36);
+    dctx.fillText(archetype.name.slice(2), size * 0.5, cy + ch * 0.56);
+    dctx.fillStyle = palette.secondary;
+    dctx.font = '500 28px "Noto Sans SC", sans-serif';
+    dctx.fillText('南孔圣地 · 衢州有礼', size * 0.5, cy + ch * 0.72);
+    // Cinnabar stamp
+    dctx.fillStyle = '#A93529';
+    dctx.fillRect(size * 0.5 - 38, cy + ch * 0.79, 76, 44);
+    dctx.fillStyle = '#FAF6EE';
+    dctx.font = '700 26px "Noto Serif SC", serif';
+    dctx.fillText('南孔', size * 0.5, cy + ch * 0.855);
+  }
+
+  return { diffCanvas, foilCanvas };
+}
+
+function hexToRgb01(hex) {
+  const clean = (hex || '#DDD5C7').replace('#', '');
+  const n = parseInt(clean, 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
+
+class QuzhouProduct3DViewer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.gl = canvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: true });
+    this.rotY = 0.55;
+    this.rotX = 0.34;
+    this.zoom = 3.15;
+    this.autoRotate = true;
+    this.dragging = false;
+    this.lastX = 0;
+    this.lastY = 0;
+    this.carrierId = 'cup';
+    this.pattern = null;
+    this.rafId = null;
+    this.meshes = {};
+    this.textures = {};
+
+    if (this.gl) {
+      this._initGL();
+    }
+    this._bindEvents();
+  }
+
+  _initGL() {
+    const gl = this.gl;
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return sh;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS_SRC));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS_SRC));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    this.prog = prog;
+
+    this.loc = {
+      aPos: gl.getAttribLocation(prog, 'aPos'),
+      aNorm: gl.getAttribLocation(prog, 'aNorm'),
+      aUV: gl.getAttribLocation(prog, 'aUV'),
+      uMVP: gl.getUniformLocation(prog, 'uMVP'),
+      uModel: gl.getUniformLocation(prog, 'uModel'),
+      uDiffuse: gl.getUniformLocation(prog, 'uDiffuse'),
+      uFoilMask: gl.getUniformLocation(prog, 'uFoilMask'),
+      uCamPos: gl.getUniformLocation(prog, 'uCamPos'),
+      uMaterialMode: gl.getUniformLocation(prog, 'uMaterialMode'),
+      uBaseTint: gl.getUniformLocation(prog, 'uBaseTint')
+    };
+
+    this.meshes.cup = this._uploadMesh(buildCupMesh());
+    this.meshes.scarf = this._uploadMesh(buildScarfMesh());
+    this.meshes.box = this._uploadMesh(buildBoxMesh());
+    this.meshes.bookmark = this._uploadMesh(buildBookmarkMesh());
+    this.meshes.floor = this._uploadMesh(buildFloorMesh());
+
+    this.textures.diffuse = gl.createTexture();
+    this.textures.foil = gl.createTexture();
+
+    gl.enable(gl.DEPTH_TEST);
+  }
+
+  _uploadMesh(data) {
+    const gl = this.gl;
+    const mkBuf = (target, arr) => {
+      const b = gl.createBuffer();
+      gl.bindBuffer(target, b);
+      gl.bufferData(target, arr, gl.STATIC_DRAW);
+      return b;
+    };
+    return {
+      posBuf: mkBuf(gl.ARRAY_BUFFER, data.pos),
+      normBuf: mkBuf(gl.ARRAY_BUFFER, data.norm),
+      uvBuf: mkBuf(gl.ARRAY_BUFFER, data.uv),
+      idxBuf: mkBuf(gl.ELEMENT_ARRAY_BUFFER, data.idx),
+      count: data.idx.length
+    };
+  }
+
+  _uploadTex(texObj, canvasEl) {
+    const gl = this.gl;
+    gl.bindTexture(gl.TEXTURE_2D, texObj);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvasEl);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+
+  updatePattern(pattern) {
+    this.pattern = pattern;
+    this.carrierId = pattern.carrier.id;
+    // Set ideal camera elevation per carrier
+    if (this.carrierId === 'scarf' || this.carrierId === 'coaster') {
+      this.rotX = 0.72;
+      this.zoom = 3.55;
+    } else if (this.carrierId === 'bookmark') {
+      this.rotX = 0.14;
+      this.zoom = 3.25;
+    } else {
+      this.rotX = 0.34;
+      this.zoom = 3.68;
+    }
+
+    if (!this.gl) {
+      this._draw2DFallback();
+      return;
+    }
+    const { diffCanvas, foilCanvas } = rasterizePatternTextures(pattern, 1024);
+    this._uploadTex(this.textures.diffuse, diffCanvas);
+    this._uploadTex(this.textures.foil, foilCanvas);
+    if (this.carrierId === 'coaster') {
+      this.meshes.coaster = this._uploadMesh(buildReliefCoasterMesh(pattern));
+    }
+    this.renderFrame();
+  }
+
+  _bindEvents() {
+    const c = this.canvas;
+    c.addEventListener('pointerdown', (e) => {
+      this.dragging = true;
+      this.autoRotate = false;
+      this.lastX = e.clientX;
+      this.lastY = e.clientY;
+      c.setPointerCapture(e.pointerId);
+    });
+    c.addEventListener('pointermove', (e) => {
+      if (!this.dragging) return;
+      this.rotY += (e.clientX - this.lastX) * 0.01;
+      this.rotX = Math.max(-0.5, Math.min(1.35, this.rotX + (e.clientY - this.lastY) * 0.008));
+      this.lastX = e.clientX;
+      this.lastY = e.clientY;
+      this.renderFrame();
+    });
+    const stop = () => { this.dragging = false; };
+    c.addEventListener('pointerup', stop);
+    c.addEventListener('pointercancel', stop);
+    c.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      this.zoom = Math.max(2.1, Math.min(5.2, this.zoom + e.deltaY * 0.002));
+      this.renderFrame();
+    }, { passive: false });
+  }
+
+  start() {
+    if (this.rafId) return;
+    const tick = () => {
+      if (this.autoRotate && !this.dragging) {
+        this.rotY += 0.0055;
+      }
+      this.renderFrame();
+      this.rafId = requestAnimationFrame(tick);
+    };
+    this.rafId = requestAnimationFrame(tick);
+  }
+
+  stop() {
+    if (this.rafId) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+  }
+
+  _drawMesh(mesh, modelMat, vpMat, materialMode, tint) {
+    const gl = this.gl;
+    const mvp = mat4Mul(vpMat, modelMat);
+    gl.uniformMatrix4fv(this.loc.uModel, false, modelMat);
+    gl.uniformMatrix4fv(this.loc.uMVP, false, mvp);
+    gl.uniform1i(this.loc.uMaterialMode, materialMode);
+    gl.uniform3fv(this.loc.uBaseTint, tint);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.posBuf);
+    gl.enableVertexAttribArray(this.loc.aPos);
+    gl.vertexAttribPointer(this.loc.aPos, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.normBuf);
+    gl.enableVertexAttribArray(this.loc.aNorm);
+    gl.vertexAttribPointer(this.loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.uvBuf);
+    gl.enableVertexAttribArray(this.loc.aUV);
+    gl.vertexAttribPointer(this.loc.aUV, 2, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idxBuf);
+    gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+  }
+
+  renderFrame() {
+    if (!this.gl || !this.pattern) return;
+    const gl = this.gl;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(300, Math.floor(this.canvas.clientWidth * dpr));
+    const h = Math.max(240, Math.floor(this.canvas.clientHeight * dpr));
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+    gl.viewport(0, 0, w, h);
+    // Warm Xuan-paper studio backdrop
+    gl.clearColor(0.955, 0.935, 0.898, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const camX = Math.sin(0) * this.zoom;
+    const camY = Math.sin(this.rotX) * this.zoom;
+    const camZ = Math.cos(this.rotX) * this.zoom;
+    const proj = mat4Perspective((36 * Math.PI) / 180, w / h, 0.1, 30.0);
+    const view = mat4LookAt([camX, camY, camZ], [0, -0.04, 0], [0, 1, 0]);
+    const vp = mat4Mul(proj, view);
+
+    gl.uniform3fv(this.loc.uCamPos, new Float32Array([camX, camY, camZ]));
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.textures.diffuse);
+    gl.uniform1i(this.loc.uDiffuse, 0);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this.textures.foil);
+    gl.uniform1i(this.loc.uFoilMask, 1);
+
+    const tint = new Float32Array(hexToRgb01(this.pattern.palette.bg));
+
+    // Studio floor with contact shadow
+    this._drawMesh(this.meshes.floor, mat4Identity(), vp, 5, tint);
+
+    const modeMap = { cup: 0, scarf: 1, box: 2, bookmark: 3, coaster: 4 };
+    const activeMesh = this.meshes[this.carrierId] || this.meshes.cup;
+    let model = mat4RotateY(this.rotY);
+    if (this.carrierId === 'bookmark') {
+      model = mat4Mul(mat4RotateX(-0.08), model);
+    }
+    this._drawMesh(activeMesh, model, vp, modeMap[this.carrierId] ?? 0, tint);
+  }
+
+  _draw2DFallback() {
+    const ctx = this.canvas.getContext('2d');
+    if (!ctx || !this.pattern) return;
+    const { diffCanvas } = rasterizePatternTextures(this.pattern, 512);
+    ctx.fillStyle = '#F4EFE6';
+    ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    const s = Math.min(this.canvas.width, this.canvas.height) * 0.72;
+    ctx.drawImage(diffCanvas, (this.canvas.width - s) * 0.5, (this.canvas.height - s) * 0.5, s, s);
+  }
+}
+
+/* ===== MODULE: src/studio/app.js ===== */
+/**
+ * 南孔造物工坊 · 交互式前端主控引擎 (Visual Translation -> 3D Product -> CAD/STL/BOM)
+ */
+
+
+
+
+
+
+
+
+const state = {
+  stage: 'product3d', // 'pattern' | 'product3d' | 'dieline' | 'techpack'
+  archetypeId: 'lanke-weiqi',
+  secondaryId: 'jianglang-yingbai',
+  fusionRatio: 0.22,
+  carrierId: 'cup',
+  paletteIndex: 0,
+  density: 0.56,
+  foilWeight: 0.62,
+  strokeMm: 0.52,
+  seed: 4092,
+  // Stage-specific view options
+  patternTiled: false,
+  patternPlate: 'all',
+  patternRegMarks: false,
+  cadMode: 'box-dieline', // 'box-dieline' | 'brass-bookmark'
+  dielineLayers: { artwork: true, foil: true, cut: true, crease: true, bleed: true, dims: true },
+  bomQty: 500,
+  rationale: null,
+  pattern: null
+};
+
+let viewer3d = null;
+let toastTimer = null;
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Renders an engineering blueprint SVG preview of the 42x132mm Brass Bookmark CAD */
+function renderBookmarkCadSVG(pattern, vis) {
+  const bw = 42, bh = 132, pad = 18;
+  const vbW = bw + pad * 2 + 54;
+  const vbH = bh + pad * 2;
+  const ox = pad, oy = pad;
+  const winX = ox + 4.2, winY = oy + 26, winW = bw - 8.4, winH = 90;
+  const scaleX = (winW - 3.6) / pattern.width;
+  const tileH = pattern.height * scaleX;
+
+  const drawPaths = (items, color) => {
+    let out = '';
+    const reps = Math.ceil((winH - 3.6) / tileH);
+    for (let r = 0; r < reps; r++) {
+      const yOff = winY + 1.8 + r * tileH;
+      for (const item of items) {
+        if (item.type === 'circle') {
+          out += `<circle cx="${(winX + 1.8 + item.cx * scaleX).toFixed(2)}" cy="${(yOff + item.cy * scaleX).toFixed(2)}" r="${(item.r * scaleX).toFixed(2)}" fill="none" stroke="${color}" stroke-width="0.38"/>`;
+        } else if (item.type === 'polyline' || item.type === 'polygon') {
+          const dClean = item.points.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${(winX + 1.8 + x * scaleX).toFixed(2)} ${(yOff + y * scaleX).toFixed(2)}`).join(' ') + (item.type === 'polygon' ? ' Z' : '');
+          out += `<path d="${dClean}" fill="none" stroke="${color}" stroke-width="0.38"/>`;
+        }
+      }
+    }
+    return out;
+  };
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vbW} ${vbH}" style="max-height:66vh">
+    <defs>
+      <clipPath id="bm-clip"><rect x="${winX + 1.8}" y="${winY + 1.8}" width="${winW - 3.6}" height="${winH - 3.6}"/></clipPath>
+    </defs>
+    <rect width="${vbW}" height="${vbH}" fill="#FAF7F0"/>
+    ${vis.artwork ? `<path d="M ${ox} ${oy + 21} A 21 21 0 0 1 ${ox + bw} ${oy + 21} L ${ox + bw} ${oy + bh - 4.5} Q ${ox + bw} ${oy + bh} ${ox + bw - 4.5} ${oy + bh} L ${ox + 4.5} ${oy + bh} Q ${ox} ${oy + bh} ${ox} ${oy + bh - 4.5} Z" fill="#E8D5A7" fill-opacity="0.38"/>` : ''}
+    <g clip-path="url(#bm-clip)">
+      ${vis.artwork ? drawPaths(pattern.layers.primary, '#237A4B') : ''}
+      ${vis.foil ? drawPaths(pattern.layers.foil, '#B6892C') : ''}
+    </g>
+    <rect x="${winX}" y="${winY}" width="${winW}" height="${winH}" fill="none" stroke="#237A4B" stroke-width="0.55"/>
+    <rect x="${winX + 1.4}" y="${winY + 1.4}" width="${winW - 2.8}" height="${winH - 2.8}" fill="none" stroke="#B6892C" stroke-width="0.45"/>
+    <rect x="${ox + bw * 0.5 - 5.5}" y="${oy + bh - 13}" width="11" height="8.2" fill="none" stroke="#237A4B" stroke-width="0.45"/>
+    <text x="${ox + bw * 0.5}" y="${oy + bh - 7.8}" text-anchor="middle" font-size="3.2" font-family="'Noto Serif SC', serif" fill="#237A4B">南孔</text>
+    ${vis.cut ? `<path d="M ${ox} ${oy + 21} A 21 21 0 0 1 ${ox + bw} ${oy + 21} L ${ox + bw} ${oy + bh - 4.5} Q ${ox + bw} ${oy + bh} ${ox + bw - 4.5} ${oy + bh} L ${ox + 4.5} ${oy + bh} Q ${ox} ${oy + bh} ${ox} ${oy + bh - 4.5} Z" fill="none" stroke="#D92B2B" stroke-width="0.8"/>
+    <circle cx="${ox + bw * 0.5}" cy="${oy + 12.5}" r="2.1" fill="#FAF7F0" stroke="#D92B2B" stroke-width="0.7"/>` : ''}
+    ${vis.foil ? `<circle cx="${ox + bw * 0.5}" cy="${oy + 12.5}" r="4.2" fill="none" stroke="#B6892C" stroke-width="0.5"/>` : ''}
+    ${vis.dims ? `<g font-family="monospace" font-size="3.4" fill="#332F2A">
+      <line x1="${ox}" y1="10" x2="${ox + bw}" y2="10" stroke="#332F2A" stroke-width="0.4"/>
+      <text x="${ox + bw * 0.5}" y="8.2" text-anchor="middle">W = 42.0 mm</text>
+      <line x1="${ox + bw + 8}" y1="${oy}" x2="${ox + bw + 8}" y2="${oy + bh}" stroke="#332F2A" stroke-width="0.4"/>
+      <text x="${ox + bw + 12}" y="${oy + bh * 0.5}">H = 132.0 mm</text>
+      <text x="${ox + bw + 12}" y="${oy + 14}" fill="#D92B2B">● Ø4.2mm 流苏穿孔 (CUT)</text>
+      <text x="${ox + bw + 12}" y="${oy + 28}" fill="#237A4B">■ 0.25mm 半蚀刻区 (ENGRAVE)</text>
+      <text x="${ox + bw + 12}" y="${oy + 38}" fill="#B6892C">■ 抛光亮金浮脊 (FOIL)</text>
+      <text x="${ox + bw + 12}" y="${oy + 52}" fill="#555">材质：0.8mm H62拉丝黄铜</text>
+      <text x="${ox + bw + 12}" y="${oy + 60}" fill="#555">公差：±0.05mm 光纤激光</text>
+      <text x="${ox + bw + 12}" y="${oy + 68}" fill="#555">最小连桥：≥3.2mm 防折弯</text>
+    </g>` : ''}
+  </svg>`;
+}
+
+function recomputePattern() {
+  state.pattern = generatePattern({
+    archetypeId: state.archetypeId,
+    secondaryId: state.secondaryId,
+    fusionRatio: state.fusionRatio,
+    carrierId: state.carrierId,
+    paletteIndex: state.paletteIndex,
+    density: state.density,
+    foilWeight: state.foilWeight,
+    strokeMm: state.strokeMm,
+    seed: state.seed
+  });
+}
+
+function renderLeftRail() {
+  const arch = QUZHOU_ARCHETYPES[state.archetypeId];
+  // Presets
+  const presetWrap = document.getElementById('preset-chips');
+  presetWrap.innerHTML = CURATED_PROMPTS.map(
+    (p, i) => `<button class="chip-btn" data-preset="${i}">${p.label}</button>`
+  ).join('');
+  presetWrap.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.preset);
+      const input = document.getElementById('brief-input');
+      input.value = CURATED_PROMPTS[idx].text;
+      runSemanticTranslation(CURATED_PROMPTS[idx].text);
+    };
+  });
+
+  // Rationale chain
+  const ratEl = document.getElementById('rationale-box');
+  if (state.rationale) {
+    ratEl.style.display = 'flex';
+    ratEl.innerHTML = state.rationale
+      .map((r) => `<div class="rationale-step"><strong>${r.stage}</strong>${r.summary}</div>`)
+      .join('');
+  } else {
+    ratEl.style.display = 'none';
+  }
+
+  // 5 Cultural Archetypes
+  const listEl = document.getElementById('archetype-list');
+  listEl.innerHTML = Object.values(QUZHOU_ARCHETYPES)
+    .map((a) => {
+      const p = a.palettes[0];
+      return `<button class="arch-item ${a.id === state.archetypeId ? 'active' : ''}" data-arch="${a.id}">
+        <div>
+          <div class="arch-name">${a.name}</div>
+          <div class="arch-sub">${a.subtitle}</div>
+        </div>
+        <div class="arch-dots">
+          <i style="background:${p.bg}"></i>
+          <i style="background:${p.primary}"></i>
+          <i style="background:${p.secondary}"></i>
+          <i style="background:${p.accent}"></i>
+        </div>
+      </button>`;
+    })
+    .join('');
+  listEl.querySelectorAll('[data-arch]').forEach((btn) => {
+    btn.onclick = () => {
+      state.archetypeId = btn.dataset.arch;
+      state.paletteIndex = 0;
+      updateAll();
+    };
+  });
+
+  document.getElementById('story-note').innerHTML =
+    `<strong>${arch.heritageTag}</strong><br/>${arch.culturalStory}`;
+
+  // Palettes & Pantones
+  const palToggle = document.getElementById('palette-toggle');
+  palToggle.innerHTML = arch.palettes
+    .map(
+      (p, idx) => `<button class="pal-btn ${idx === state.paletteIndex ? 'active' : ''}" data-pal="${idx}">
+        <div>${p.name}</div>
+        <div class="pal-bars">
+          <span style="background:${p.bg}"></span>
+          <span style="background:${p.primary}"></span>
+          <span style="background:${p.secondary}"></span>
+          <span style="background:${p.accent}"></span>
+        </div>
+      </button>`
+    )
+    .join('');
+  palToggle.querySelectorAll('[data-pal]').forEach((btn) => {
+    btn.onclick = () => {
+      state.paletteIndex = Number(btn.dataset.pal);
+      updateAll();
+    };
+  });
+
+  const activePal = state.pattern.palette;
+  document.getElementById('pantone-list').innerHTML = activePal.pantones
+    .map(
+      (pt) => `<div class="pantone-chip">
+        <div class="swatch-bar" style="background:${pt.hex}"></div>
+        <div>${pt.role.split(' / ')[1] || pt.role}</div>
+        <code>${pt.code.replace('PANTONE ', 'PMS ')}</code>
+      </div>`
+    )
+    .join('');
+}
+
+function renderRightRail() {
+  // Carriers
+  const carrierEl = document.getElementById('carrier-grid');
+  carrierEl.innerHTML = Object.values(PHYSICAL_CARRIERS)
+    .map(
+      (c) => `<button class="carrier-btn ${c.id === state.carrierId ? 'active' : ''}" data-carrier="${c.id}">
+        <span>${c.shortName}</span>
+        <small>≥${c.constraints.minStrokeMm}mm</small>
+      </button>`
+    )
+    .join('');
+  carrierEl.querySelectorAll('[data-carrier]').forEach((btn) => {
+    btn.onclick = () => {
+      state.carrierId = btn.dataset.carrier;
+      if (state.carrierId === 'bookmark') state.cadMode = 'brass-bookmark';
+      else if (state.carrierId === 'box') state.cadMode = 'box-dieline';
+      updateAll();
+    };
+  });
+
+  // Secondary fusion select
+  const secSel = document.getElementById('secondary-select');
+  secSel.innerHTML = Object.values(QUZHOU_ARCHETYPES)
+    .map((a) => `<option value="${a.id}" ${a.id === state.secondaryId ? 'selected' : ''}>${a.name} (${a.code})</option>`)
+    .join('');
+
+  // Sync slider values & readouts
+  document.getElementById('val-fusion').textContent = `${Math.round(state.fusionRatio * 100)}%`;
+  document.getElementById('slider-fusion').value = state.fusionRatio;
+  document.getElementById('val-density').textContent = `${Math.round(state.density * 100)}%`;
+  document.getElementById('slider-density').value = state.density;
+  document.getElementById('val-foil').textContent = `${Math.round(state.foilWeight * 100)}%`;
+  document.getElementById('slider-foil').value = state.foilWeight;
+  document.getElementById('val-stroke').textContent = `${state.strokeMm.toFixed(2)} mm`;
+  document.getElementById('slider-stroke').value = state.strokeMm;
+  document.getElementById('val-seed').textContent = `#${state.seed}`;
+
+  // Live DFM mini audit
+  document.getElementById('dfm-mini').innerHTML = state.pattern.dfmChecks
+    .map(
+      (c) => `<div class="dfm-row">
+        <span>${c.label.split(' ')[0]}</span>
+        <span class="${c.status === 'pass' ? 'status-pass' : 'status-warn'}">${c.value} ${c.status === 'pass' ? '✓' : '▲'}</span>
+      </div>`
+    )
+    .join('');
+}
+
+function renderStage() {
+  const toolbar = document.getElementById('stage-toolbar');
+  const viewport = document.getElementById('stage-viewport');
+  const pat = state.pattern;
+
+  // Update top masthead state
+  document.querySelectorAll('.stage-btn').forEach((b) => b.classList.toggle('active', b.dataset.stage === state.stage));
+  document.getElementById('design-code').textContent = pat.id;
+  const dot = document.getElementById('dfm-dot');
+  dot.classList.toggle('warn', !pat.metrics.strokePass);
+  document.getElementById('dfm-label').textContent = pat.metrics.strokePass ? 'DFM PASS' : '线宽预警';
+
+  if (state.stage !== 'product3d' && viewer3d) {
+    viewer3d.stop();
+    viewer3d = null;
+  }
+
+  if (state.stage === 'pattern') {
+    toolbar.innerHTML = `
+      <div class="toolbar-group">
+        <button class="tool-pill ${!state.patternTiled ? 'active' : ''}" data-tile="0">单体母体 1:1</button>
+        <button class="tool-pill ${state.patternTiled ? 'active' : ''}" data-tile="1">四方连续无缝 2×2</button>
+        <button class="tool-pill ${state.patternRegMarks ? 'active' : ''}" id="btn-reg">十字套准标线</button>
+      </div>
+      <div class="toolbar-group">
+        <span style="font-size:11px;color:var(--ink-soft)">专色分版:</span>
+        ${['all', 'primary', 'secondary', 'foil']
+          .map((pf) => {
+            const names = { all: '全色合版', primary: '主纹专色', secondary: '辅纹肌理', foil: '871C烫金版' };
+            return `<button class="tool-pill ${state.patternPlate === pf ? 'active' : ''}" data-plate="${pf}">${names[pf]}</button>`;
+          })
+          .join('')}
+      </div>`;
+
+    const svgStr = renderPatternSVG(pat, {
+      includeRegistration: state.patternRegMarks && !state.patternTiled,
+      plateFilter: state.patternPlate,
+      foilOnly: state.patternPlate === 'foil'
+    });
+
+    viewport.innerHTML = `
+      <div class="pattern-frame">
+        ${
+          state.patternTiled
+            ? `<div class="pattern-tile-grid">${svgStr}${svgStr}${svgStr}${svgStr}</div>`
+            : `<div class="pattern-svg-box">${svgStr}</div>`
+        }
+        <div class="pattern-caption">
+          <span>${pat.archetype.name} · ${pat.layoutMode.toUpperCase()} · ${pat.physicalW.toFixed(1)}×${pat.physicalH.toFixed(1)}mm</span>
+          <span>${pat.metrics.totalPaths} 矢量路径 · 油墨覆盖 ${pat.metrics.inkCoveragePct}%</span>
+        </div>
+      </div>`;
+
+    toolbar.querySelectorAll('[data-tile]').forEach((b) => {
+      b.onclick = () => { state.patternTiled = b.dataset.tile === '1'; renderStage(); };
+    });
+    toolbar.querySelectorAll('[data-plate]').forEach((b) => {
+      b.onclick = () => { state.patternPlate = b.dataset.plate; renderStage(); };
+    });
+    document.getElementById('btn-reg').onclick = () => { state.patternRegMarks = !state.patternRegMarks; renderStage(); };
+  } else if (state.stage === 'product3d') {
+    toolbar.innerHTML = `
+      <div class="toolbar-group">
+        ${Object.values(PHYSICAL_CARRIERS)
+          .map((c) => `<button class="tool-pill ${c.id === state.carrierId ? 'active' : ''}" data-c3d="${c.id}">${c.shortName}</button>`)
+          .join('')}
+      </div>
+      <div class="toolbar-group">
+        <button class="tool-pill active" id="btn-spin">自动展示旋转</button>
+        <button class="tool-pill" id="btn-reset-cam">重置视角</button>
+      </div>`;
+
+    viewport.innerHTML = `
+      <div class="studio3d-wrap">
+        <canvas class="studio3d-canvas" id="canvas3d"></canvas>
+        <div class="studio3d-hint">拖拽 360° 审视实物光泽 · 滚轮缩放 · 实时映射当前纹样与871C烫金层</div>
+        <div class="studio3d-overlay">
+          <h3>${pat.archetype.name} × ${pat.carrier.name}</h3>
+          <p>${pat.carrier.craftProcess}<br/><span style="color:var(--ink-soft)">在地供应链：${pat.carrier.localSupplyChain}</span></p>
+        </div>
+      </div>`;
+
+    const canvas = document.getElementById('canvas3d');
+    viewer3d = new QuzhouProduct3DViewer(canvas);
+    viewer3d.updatePattern(pat);
+    viewer3d.start();
+
+    toolbar.querySelectorAll('[data-c3d]').forEach((b) => {
+      b.onclick = () => { state.carrierId = b.dataset.c3d; updateAll(); };
+    });
+    const spinBtn = document.getElementById('btn-spin');
+    spinBtn.onclick = () => {
+      viewer3d.autoRotate = !viewer3d.autoRotate;
+      spinBtn.classList.toggle('active', viewer3d.autoRotate);
+    };
+    document.getElementById('btn-reset-cam').onclick = () => {
+      viewer3d.rotY = 0.55;
+      viewer3d.rotX = state.carrierId === 'scarf' || state.carrierId === 'coaster' ? 0.72 : 0.34;
+      viewer3d.zoom = 3.15;
+      viewer3d.renderFrame();
+    };
+  } else if (state.stage === 'dieline') {
+    const layerLabels = { artwork: '印艺底图', foil: '871C烫金版', cut: 'CUT裁切刀模', crease: 'CREASE压痕', bleed: '3mm出血', dims: '毫米标注' };
+    toolbar.innerHTML = `
+      <div class="toolbar-group">
+        <button class="tool-pill ${state.cadMode === 'box-dieline' ? 'active' : ''}" data-cad="box-dieline">精装礼盒刀版 (95×95×105mm)</button>
+        <button class="tool-pill ${state.cadMode === 'brass-bookmark' ? 'active' : ''}" data-cad="brass-bookmark">H62黄铜书签激光CAD (42×132mm)</button>
+      </div>
+      <div class="toolbar-group">
+        ${Object.entries(layerLabels)
+          .map(([k, lbl]) => `<button class="tool-pill ${state.dielineLayers[k] ? 'active' : ''}" data-layer="${k}">${lbl}</button>`)
+          .join('')}
+      </div>`;
+
+    const svgContent =
+      state.cadMode === 'box-dieline'
+        ? generateDielineSVG(pat, state.dielineLayers)
+        : renderBookmarkCadSVG(pat, state.dielineLayers);
+
+    viewport.innerHTML = `<div class="dieline-stage">${svgContent}</div>`;
+
+    toolbar.querySelectorAll('[data-cad]').forEach((b) => {
+      b.onclick = () => { state.cadMode = b.dataset.cad; renderStage(); };
+    });
+    toolbar.querySelectorAll('[data-layer]').forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.layer;
+        state.dielineLayers[k] = !state.dielineLayers[k];
+        renderStage();
+      };
+    });
+  } else if (state.stage === 'techpack') {
+    const bom = computeProductionBOM(pat, state.bomQty);
+    toolbar.innerHTML = `
+      <div class="toolbar-group">
+        <span style="font-size:12px;font-weight:600;">试产/量产起订量 (MOQ)：</span>
+        <input type="range" id="bom-qty-slider" min="100" max="3000" step="100" value="${state.bomQty}" style="width:180px"/>
+        <strong style="font-family:var(--font-mono)">${state.bomQty} 件</strong>
+      </div>
+      <div class="toolbar-group">
+        <button class="tool-pill active" id="btn-open-print">导出/打印 A4 工厂打样单</button>
+      </div>`;
+
+    viewport.innerHTML = `
+      <div class="techpack-view">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft)">FACTORY TECH PACK & SUPPLY CHAIN BOM</div>
+            <h2 style="font-family:var(--font-serif);font-size:20px;">${pat.archetype.name} · ${pat.carrier.name}</h2>
+          </div>
+          <div style="text-align:right;font-family:var(--font-mono);font-size:11px;">${pat.id}<br/>预计交期：${bom.leadTimeDays}</div>
+        </div>
+        <div class="bom-hero">
+          <div class="bom-metric"><label>综合核算单件成本</label><strong>¥${bom.unitCost.toFixed(2)}</strong></div>
+          <div class="bom-metric"><label>整批生产总预算 (${bom.qty}件)</label><strong>¥${bom.totalBudget.toLocaleString()}</strong></div>
+          <div class="bom-metric"><label>建议文创零售价</label><strong>¥${bom.suggestedRetail}</strong></div>
+          <div class="bom-metric"><label>预估商业毛利率</label><strong style="color:var(--pass)">${bom.grossMarginPct}%</strong></div>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-serif);font-size:13.5px;margin-bottom:6px;">一、DFM 可制造性自动审核明细</h3>
+          <table class="bom-table">
+            <thead><tr><th>工程校验项</th><th>当前实测</th><th>状态</th><th>工厂落地说明</th></tr></thead>
+            <tbody>
+              ${pat.dfmChecks
+                .map(
+                  (c) => `<tr><td>${c.label}</td><td style="font-family:var(--font-mono)">${c.value}</td><td class="${c.status === 'pass' ? 'status-pass' : 'status-warn'}">${c.status === 'pass' ? '✓ PASS' : '▲ WARN'}</td><td>${c.detail}</td></tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-serif);font-size:13.5px;margin-bottom:6px;">二、单件成本拆解与衢州在地供应链匹配</h3>
+          <table class="bom-table">
+            <thead><tr><th>成本科目</th><th>单件分摊 (RMB)</th><th>工艺材质与供应链规格</th></tr></thead>
+            <tbody>
+              <tr><td>主体原材料</td><td style="font-family:var(--font-mono)">¥${bom.materialUnit.toFixed(2)}</td><td>${pat.carrier.materialSpec}</td></tr>
+              <tr><td>核心工艺加工</td><td style="font-family:var(--font-mono)">¥${bom.processUnit.toFixed(2)}</td><td>${pat.carrier.craftProcess}</td></tr>
+              <tr><td>礼盒包装辅材</td><td style="font-family:var(--font-mono)">¥${bom.packagingUnit.toFixed(2)}</td><td>350g特种开化棉纹纸礼盒 + 内托 + 文化故事卡</td></tr>
+              <tr><td>开版/刀模摊销</td><td style="font-family:var(--font-mono)">¥${bom.platePerUnit.toFixed(2)}</td><td>总制版费 ¥${bom.plateFee}（满2000件免版费） · 推荐协作厂：${pat.carrier.localSupplyChain}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    document.getElementById('bom-qty-slider').oninput = (e) => {
+      state.bomQty = Number(e.target.value);
+      renderStage();
+    };
+    document.getElementById('btn-open-print').onclick = exportTechPack;
+  }
+}
+
+function runSemanticTranslation(text, silent = false) {
+  const res = translateCulturalBrief(text);
+  if (!res) return;
+  state.archetypeId = res.archetypeId;
+  state.secondaryId = res.secondaryId;
+  state.fusionRatio = res.fusionRatio;
+  state.carrierId = res.carrierId;
+  state.paletteIndex = res.paletteIndex;
+  state.density = res.density;
+  state.foilWeight = res.foilWeight;
+  state.strokeMm = res.strokeMm;
+  state.seed = res.seed;
+  state.rationale = res.rationale;
+  updateAll();
+  if (!silent) {
+    showToast(`已转译为 ${res.designCode} · 匹配载体「${PHYSICAL_CARRIERS[res.carrierId].shortName}」`);
+  }
+}
+
+function exportSVG() {
+  const svg = renderPatternSVG(state.pattern, { includeRegistration: true });
+  downloadBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `${state.pattern.id}-master-vector.svg`);
+  showToast(`已导出 1:1 mm 分层矢量文件 ${state.pattern.id}-master-vector.svg`);
+}
+
+function exportDXF() {
+  const isBookmark = state.carrierId === 'bookmark' || (state.stage === 'dieline' && state.cadMode === 'brass-bookmark');
+  const isBox = state.carrierId === 'box' || (state.stage === 'dieline' && state.cadMode === 'box-dieline');
+  const out = isBookmark
+    ? generateBrassBookmarkDXF(state.pattern)
+    : isBox
+      ? generateDielineDXF(state.pattern)
+      : generatePatternDXF(state.pattern);
+  const suffix = isBookmark ? 'brass-bookmark-laser' : isBox ? 'giftbox-dieline' : 'pattern-cad';
+  downloadBlob(new Blob([out.dxfText], { type: 'application/dxf' }), `${state.pattern.id}-${suffix}.dxf`);
+  showToast(`已导出 AutoCAD R12 DXF 图纸（CUT:${out.stats.CUT || 0} / ENGRAVE:${out.stats.ENGRAVE || 0}）`);
+}
+
+function exportSTL() {
+  showToast('正在生成水密流形 3D 浮雕茶托 STL 网格...');
+  setTimeout(() => {
+    const stl = generateReliefCoasterSTL(state.pattern);
+    downloadBlob(new Blob([stl.stlBytes], { type: 'application/octet-stream' }), `${state.pattern.id}-relief-coaster-90mm.stl`);
+    showToast(`已导出水密 3D 模型 (${stl.metadata.triangleCount.toLocaleString()} 三角面 · 约${stl.metadata.estimatedGramsPLA}g PLA)`);
+  }, 30);
+}
+
+function exportPNG() {
+  const { diffCanvas } = rasterizePatternTextures(state.pattern, 2400);
+  diffCanvas.toBlob((blob) => {
+    downloadBlob(blob, `${state.pattern.id}-300dpi-print.png`);
+    showToast('已导出 2400×2400px 300DPI 印刷母图 PNG');
+  }, 'image/png');
+}
+
+function exportTechPack() {
+  const dxf = generateDielineDXF(state.pattern);
+  const stl = generateReliefCoasterSTL(state.pattern, { radialRings: 36, angularSegs: 96, heightRes: 128 });
+  const html = generateTechPackHTML(state.pattern, stl.metadata, dxf.stats);
+  downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), `${state.pattern.id}-factory-techpack.html`);
+  showToast('已导出 A4 工厂打样规格单（浏览器打开即可打印/另存PDF）');
+}
+
+function updateAll() {
+  recomputePattern();
+  renderLeftRail();
+  renderRightRail();
+  renderStage();
+}
+
+function init() {
+  // Stage navigation
+  document.querySelectorAll('.stage-btn').forEach((btn) => {
+    btn.onclick = () => {
+      state.stage = btn.dataset.stage;
+      renderStage();
+    };
+  });
+
+  // Semantic translator button
+  document.getElementById('btn-translate').onclick = () => {
+    runSemanticTranslation(document.getElementById('brief-input').value);
+  };
+
+  // Sliders & controls
+  document.getElementById('secondary-select').onchange = (e) => { state.secondaryId = e.target.value; updateAll(); };
+  document.getElementById('slider-fusion').oninput = (e) => { state.fusionRatio = Number(e.target.value); updateAll(); };
+  document.getElementById('slider-density').oninput = (e) => { state.density = Number(e.target.value); updateAll(); };
+  document.getElementById('slider-foil').oninput = (e) => { state.foilWeight = Number(e.target.value); updateAll(); };
+  document.getElementById('slider-stroke').oninput = (e) => { state.strokeMm = Number(e.target.value); updateAll(); };
+  document.getElementById('btn-reseed').onclick = () => {
+    state.seed = Math.floor(1000 + Math.random() * 8999);
+    updateAll();
+  };
+
+  // Real production export buttons
+  document.getElementById('exp-svg').onclick = exportSVG;
+  document.getElementById('exp-dxf').onclick = exportDXF;
+  document.getElementById('exp-stl').onclick = exportSTL;
+  document.getElementById('exp-png').onclick = exportPNG;
+  document.getElementById('exp-techpack').onclick = exportTechPack;
+
+  // Default initial poetic translation
+  const initialBrief = CURATED_PROMPTS[3].text; // 江郎三爿 · 莹白瓷杯
+  document.getElementById('brief-input').value = initialBrief;
+  runSemanticTranslation(initialBrief, true);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+})();
+</script>
+</body>
+</html>

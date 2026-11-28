@@ -1,0 +1,186 @@
+{
+  "schema": "quzhou-craft-techpack/v1",
+  "generatedAt": "2026-11-28T03:25:30.718Z",
+  "designId": "QZ-LY-6084",
+  "culturalDNA": {
+    "primary": "龙游石韵",
+    "origin": "浙江衢州 · 龙游县凤凰山红砂岩地宫",
+    "heritageTag": "世界第九大奇迹 · 古代地下工程奇观",
+    "secondaryFusion": "烂柯弈界",
+    "fusionRatio": 0.12,
+    "palette": "砂岩金石",
+    "pantones": [
+      {
+        "role": "底色 / 岩壁霜白",
+        "code": "PANTONE 7528 C",
+        "hex": "#EFE7DA",
+        "cmyk": "6 / 8 / 15 / 0"
+      },
+      {
+        "role": "主纹 / 龙游红砂",
+        "code": "PANTONE 7522 C",
+        "hex": "#8B3E2D",
+        "cmyk": "28 / 76 / 78 / 28"
+      },
+      {
+        "role": "辅纹 / 地宫玄褐",
+        "code": "PANTONE 412 C",
+        "hex": "#2B221D",
+        "cmyk": "64 / 68 / 68 / 74"
+      },
+      {
+        "role": "烫金 / 精工黄铜",
+        "code": "PANTONE 872 C",
+        "hex": "#BE8F46",
+        "cmyk": "22 / 38 / 78 / 8"
+      }
+    ]
+  },
+  "productSpec": {
+    "carrierId": "bookmark",
+    "carrierName": "龙游石韵 · H62黄铜激光书签",
+    "craftProcess": "0.8mm H62精工黄铜 · 激光镂空切割 + 双面0.25mm蚀刻 + PVD抗氧化",
+    "materialSpec": "0.8mm国标H62精工拉丝黄铜 · 光纤激光精密外框切割(±0.05mm) · 半透蚀刻纹样 · 防指纹哑光封釉 + 真丝流苏",
+    "localSupplyChain": "龙游精密五金蚀刻工坊 / 浙江永康激光微加工协作厂",
+    "dimensionsMm": {
+      "width": 42,
+      "height": 132,
+      "thickness": 0.8
+    }
+  },
+  "manufacturingMetrics": {
+    "totalPaths": 342,
+    "totalPathMm": 6439.7,
+    "foilPathMm": 1291,
+    "inkCoveragePct": 47,
+    "foilCoveragePct": 13,
+    "strokePass": true,
+    "dfmChecks": [
+      {
+        "id": "stroke-tolerance",
+        "label": "最小线宽公差 (≥ 0.45mm)",
+        "value": "0.54mm",
+        "status": "pass",
+        "detail": "符合工厂蚀刻/烫金/印染清晰成像下限"
+      },
+      {
+        "id": "spot-colors",
+        "label": "专色分版数 (≤ 2色)",
+        "value": "4 专色",
+        "status": "pass",
+        "detail": "已分离主纹/辅纹/烫金独立图层，可直接出菲林"
+      },
+      {
+        "id": "seamless-closure",
+        "label": "安全出血与构图边距",
+        "value": "0mm 出血",
+        "status": "pass",
+        "detail": "已预留 2.2mm 裁切/卷边安全区"
+      },
+      {
+        "id": "craft-path",
+        "label": "矢量路径与加工总长",
+        "value": "342 路径 · 6.44m",
+        "status": "pass",
+        "detail": "烫金/重点雕刻路径 1.29m，油墨覆盖率约 47%"
+      }
+    ],
+    "cadEntities": {
+      "bookmark": {
+        "CUT": 2,
+        "CREASE": 0,
+        "ENGRAVE": 737,
+        "FOIL": 248,
+        "BLEED": 0
+      },
+      "dieline": {
+        "CUT": 11,
+        "CREASE": 7,
+        "ENGRAVE": 0,
+        "FOIL": 2,
+        "BLEED": 1
+      }
+    },
+    "reliefStl": {
+      "triangleCount": 32256,
+      "watertight": true,
+      "boundingBoxMm": [
+        90,
+        90,
+        5.3
+      ],
+      "volumeCm3": 25.93,
+      "estimatedGramsPLA": 32.1,
+      "estimatedGramsResin": 29.8,
+      "estimatedGramsWalnut": 17.1
+    }
+  },
+  "costTiers": {
+    "moq100": {
+      "qty": 100,
+      "tier": {
+        "qty": 100,
+        "plateFee": 850,
+        "material": 9.2,
+        "process": 8.8,
+        "packaging": 5.5,
+        "retail": 79
+      },
+      "plateFee": 850,
+      "platePerUnit": 8.5,
+      "materialUnit": 9.2,
+      "processUnit": 8.8,
+      "packagingUnit": 5.5,
+      "unitCost": 32,
+      "totalBudget": 3200,
+      "suggestedRetail": 79,
+      "grossMarginPct": 59.5,
+      "leadTimeDays": "7-10 工作日",
+      "dfmPassed": true
+    },
+    "moq500": {
+      "qty": 500,
+      "tier": {
+        "qty": 500,
+        "plateFee": 850,
+        "material": 7.5,
+        "process": 5.2,
+        "packaging": 3.8,
+        "retail": 79
+      },
+      "plateFee": 850,
+      "platePerUnit": 1.7,
+      "materialUnit": 7.5,
+      "processUnit": 5.2,
+      "packagingUnit": 3.8,
+      "unitCost": 18.2,
+      "totalBudget": 9100,
+      "suggestedRetail": 79,
+      "grossMarginPct": 77,
+      "leadTimeDays": "12-16 工作日",
+      "dfmPassed": true
+    },
+    "moq2000": {
+      "qty": 2000,
+      "tier": {
+        "qty": 2000,
+        "plateFee": 0,
+        "material": 6.4,
+        "process": 3.1,
+        "packaging": 2.6,
+        "retail": 79
+      },
+      "plateFee": 0,
+      "platePerUnit": 0,
+      "materialUnit": 6.4,
+      "processUnit": 3.1,
+      "packagingUnit": 2.6,
+      "unitCost": 12.1,
+      "totalBudget": 24200,
+      "suggestedRetail": 79,
+      "grossMarginPct": 84.7,
+      "leadTimeDays": "18-24 工作日",
+      "dfmPassed": true
+    }
+  }
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "folder": "01-lanke-weiqi",
+    "designId": "QZ-LK-4092",
+    "archetype": "烂柯弈界",
+    "carrier": "烂柯 · 90cm 真丝方巾",
+    "palette": "石梁黛墨",
+    "dfmPass": true,
+    "vectorPaths": 183,
+    "stlTriangles": 32256,
+    "stlVolumeCm3": 24.54,
+    "bookmarkCadEntities": {
+      "CUT": 2,
+      "CREASE": 0,
+      "ENGRAVE": 267,
+      "FOIL": 150,
+      "BLEED": 0
+    },
+    "dielineCadEntities": {
+      "CUT": 11,
+      "CREASE": 7,
+      "ENGRAVE": 0,
+      "FOIL": 2,
+      "BLEED": 1
+    }
+  },
+  {
+    "folder": "02-nankong-liqi",
+    "designId": "QZ-NK-5128",
+    "archetype": "南孔礼器",
+    "carrier": "南孔有礼 · 烫金礼盒包装",
+    "palette": "家庙朱丹",
+    "dfmPass": true,
+    "vectorPaths": 429,
+    "stlTriangles": 32256,
+    "stlVolumeCm3": 24.98,
+    "bookmarkCadEntities": {
+      "CUT": 2,
+      "CREASE": 0,
+      "ENGRAVE": 662,
+      "FOIL": 198,
+      "BLEED": 0
+    },
+    "dielineCadEntities": {
+      "CUT": 11,
+      "CREASE": 7,
+      "ENGRAVE": 0,
+      "FOIL": 2,
+      "BLEED": 1
+    }
+  },
+  {
+    "folder": "03-longyou-shiyun",
+    "designId": "QZ-LY-6084",
+    "archetype": "龙游石韵",
+    "carrier": "龙游石韵 · H62黄铜激光书签",
+    "palette": "砂岩金石",
+    "dfmPass": true,
+    "vectorPaths": 342,
+    "stlTriangles": 32256,
+    "stlVolumeCm3": 25.93,
+    "bookmarkCadEntities": {
+      "CUT": 2,
+      "CREASE": 0,
+      "ENGRAVE": 737,
+      "FOIL": 248,
+      "BLEED": 0
+    },
+    "dielineCadEntities": {
+      "CUT": 11,
+      "CREASE": 7,
+      "ENGRAVE": 0,
+      "FOIL": 2,
+      "BLEED": 1
+    }
+  },
+  {
+    "folder": "04-jianglang-yingbai",
+    "designId": "QZ-JL-7315",
+    "archetype": "江郎莹白",
+    "carrier": "衢州莹白瓷 · 品茗杯",
+    "palette": "莹白青釉",
+    "dfmPass": true,
+    "vectorPaths": 155,
+    "stlTriangles": 32256,
+    "stlVolumeCm3": 24.39,
+    "bookmarkCadEntities": {
+      "CUT": 2,
+      "CREASE": 0,
+      "ENGRAVE": 363,
+      "FOIL": 27,
+      "BLEED": 0
+    },
+    "dielineCadEntities": {
+      "CUT": 11,
+      "CREASE": 7,
+      "ENGRAVE": 0,
+      "FOIL": 2,
+      "BLEED": 1
+    }
+  },
+  {
+    "folder": "05-qianyuan-zhimai",
+    "designId": "QZ-QY-8204",
+    "archetype": "钱源纸脉",
+    "carrier": "钱源 · 3D浮雕文创茶托",
+    "palette": "纸脉青源",
+    "dfmPass": true,
+    "vectorPaths": 154,
+    "stlTriangles": 32256,
+    "stlVolumeCm3": 23.99,
+    "bookmarkCadEntities": {
+      "CUT": 2,
+      "CREASE": 0,
+      "ENGRAVE": 268,
+      "FOIL": 79,
+      "BLEED": 0
+    },
+    "dielineCadEntities": {
+      "CUT": 11,
+      "CREASE": 7,
+      "ENGRAVE": 0,
+      "FOIL": 2,
+      "BLEED": 1
+    }
+  }
+]

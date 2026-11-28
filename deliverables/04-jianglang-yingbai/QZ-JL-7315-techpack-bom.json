@@ -1,0 +1,187 @@
+{
+  "schema": "quzhou-craft-techpack/v1",
+  "generatedAt": "2026-11-28T03:25:30.734Z",
+  "designId": "QZ-JL-7315",
+  "culturalDNA": {
+    "primary": "江郎莹白",
+    "origin": "浙江衢州 · 江山江郎山世遗 & 柯城莹白瓷窑口",
+    "heritageTag": "世界自然遗产 · 衢州非遗莹白瓷工艺",
+    "secondaryFusion": "钱源纸脉",
+    "fusionRatio": 0.16,
+    "palette": "莹白青釉",
+    "pantones": [
+      {
+        "role": "底色 / 莹白玉釉",
+        "code": "PANTONE 5527 C",
+        "hex": "#EEF3F0",
+        "cmyk": "7 / 2 / 5 / 0"
+      },
+      {
+        "role": "主纹 / 岚山苍青",
+        "code": "PANTONE 5473 C",
+        "hex": "#2A4A4C",
+        "cmyk": "82 / 46 / 52 / 36"
+      },
+      {
+        "role": "辅纹 / 丹霞赤崖",
+        "code": "PANTONE 7521 C",
+        "hex": "#B44B3A",
+        "cmyk": "18 / 76 / 74 / 12"
+      },
+      {
+        "role": "描金 / 一线天金",
+        "code": "PANTONE 871 C",
+        "hex": "#C49A4A",
+        "cmyk": "20 / 34 / 76 / 6"
+      }
+    ]
+  },
+  "productSpec": {
+    "carrierId": "cup",
+    "carrierName": "衢州莹白瓷 · 品茗杯",
+    "craftProcess": "800°C 高温釉上花纸烤花 + 24K真金描口沿",
+    "materialSpec": "衢州本地高岭莹白瓷泥 · 1320°C还原焰素烧 · 800°C低温烤花贴纸 · 含金量12%德国贺利氏金水描边",
+    "localSupplyChain": "衢州柯城非遗莹白瓷工坊 / 龙泉青瓷协作窑口",
+    "dimensionsMm": {
+      "width": 238.76,
+      "height": 78,
+      "diameter": 76,
+      "wallMm": 2.8
+    }
+  },
+  "manufacturingMetrics": {
+    "totalPaths": 155,
+    "totalPathMm": 6455.1,
+    "foilPathMm": 981.8,
+    "inkCoveragePct": 36,
+    "foilCoveragePct": 12,
+    "strokePass": true,
+    "dfmChecks": [
+      {
+        "id": "stroke-tolerance",
+        "label": "最小线宽公差 (≥ 0.35mm)",
+        "value": "0.52mm",
+        "status": "pass",
+        "detail": "符合工厂蚀刻/烫金/印染清晰成像下限"
+      },
+      {
+        "id": "spot-colors",
+        "label": "专色分版数 (≤ 4色)",
+        "value": "4 专色",
+        "status": "pass",
+        "detail": "已分离主纹/辅纹/烫金独立图层，可直接出菲林"
+      },
+      {
+        "id": "seamless-closure",
+        "label": "周期四方/周长闭环校验",
+        "value": "0.00mm 误差",
+        "status": "pass",
+        "detail": "三角周期谐波+边界镜像映射，无缝拼接"
+      },
+      {
+        "id": "craft-path",
+        "label": "矢量路径与加工总长",
+        "value": "155 路径 · 6.46m",
+        "status": "pass",
+        "detail": "烫金/重点雕刻路径 0.98m，油墨覆盖率约 36%"
+      }
+    ],
+    "cadEntities": {
+      "bookmark": {
+        "CUT": 2,
+        "CREASE": 0,
+        "ENGRAVE": 363,
+        "FOIL": 27,
+        "BLEED": 0
+      },
+      "dieline": {
+        "CUT": 11,
+        "CREASE": 7,
+        "ENGRAVE": 0,
+        "FOIL": 2,
+        "BLEED": 1
+      }
+    },
+    "reliefStl": {
+      "triangleCount": 32256,
+      "watertight": true,
+      "boundingBoxMm": [
+        90,
+        90,
+        5.3
+      ],
+      "volumeCm3": 24.39,
+      "estimatedGramsPLA": 30.2,
+      "estimatedGramsResin": 28.1,
+      "estimatedGramsWalnut": 16.1
+    }
+  },
+  "costTiers": {
+    "moq100": {
+      "qty": 100,
+      "tier": {
+        "qty": 100,
+        "plateFee": 1800,
+        "material": 24,
+        "process": 11,
+        "packaging": 9.5,
+        "retail": 168
+      },
+      "plateFee": 1800,
+      "platePerUnit": 18,
+      "materialUnit": 24,
+      "processUnit": 11,
+      "packagingUnit": 9.5,
+      "unitCost": 62.5,
+      "totalBudget": 6250,
+      "suggestedRetail": 168,
+      "grossMarginPct": 62.8,
+      "leadTimeDays": "7-10 工作日",
+      "dfmPassed": true
+    },
+    "moq500": {
+      "qty": 500,
+      "tier": {
+        "qty": 500,
+        "plateFee": 1800,
+        "material": 19,
+        "process": 7.5,
+        "packaging": 6.8,
+        "retail": 168
+      },
+      "plateFee": 1800,
+      "platePerUnit": 3.6,
+      "materialUnit": 19,
+      "processUnit": 7.5,
+      "packagingUnit": 6.8,
+      "unitCost": 36.9,
+      "totalBudget": 18450,
+      "suggestedRetail": 168,
+      "grossMarginPct": 78,
+      "leadTimeDays": "12-16 工作日",
+      "dfmPassed": true
+    },
+    "moq2000": {
+      "qty": 2000,
+      "tier": {
+        "qty": 2000,
+        "plateFee": 0,
+        "material": 15.5,
+        "process": 5.2,
+        "packaging": 4.9,
+        "retail": 168
+      },
+      "plateFee": 0,
+      "platePerUnit": 0,
+      "materialUnit": 15.5,
+      "processUnit": 5.2,
+      "packagingUnit": 4.9,
+      "unitCost": 25.6,
+      "totalBudget": 51200,
+      "suggestedRetail": 168,
+      "grossMarginPct": 84.8,
+      "leadTimeDays": "18-24 工作日",
+      "dfmPassed": true
+    }
+  }
+}
