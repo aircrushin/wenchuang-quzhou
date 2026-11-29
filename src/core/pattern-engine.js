@@ -574,16 +574,16 @@ function buildLongyouField(layers, W, H, opts, wrapX, wrapY) {
 function buildJianglangField(layers, W, H, opts, wrapX, wrapY) {
   const rand = createPRNG(opts.seed + 404);
 
-  // 1. Quzhou Yingbai Porcelain Glaze Crackle (莹白瓷冰裂开片网 — strictly periodic!)
-  const crackCols = Math.max(4, Math.round(4 + opts.density * 4));
+  // 1. Quzhou Yingbai Porcelain Glaze Crackle (莹白瓷冰裂开片网 — delicate celadon backdrop)
+  const crackCols = Math.max(5, Math.round(5 + opts.density * 4));
   const crackRows = Math.max(3, Math.round((crackCols * H) / W));
   const nodes = [];
   for (let i = 0; i < crackCols; i++) {
     nodes[i] = [];
     for (let j = 0; j < crackRows; j++) {
       nodes[i][j] = [
-        ((i + 0.18 + rand() * 0.64) / crackCols) * W,
-        ((j + 0.18 + rand() * 0.64) / crackRows) * H
+        ((i + 0.22 + rand() * 0.56) / crackCols) * W,
+        ((j + 0.22 + rand() * 0.56) / crackRows) * H
       ];
     }
   }
@@ -596,11 +596,11 @@ function buildJianglangField(layers, W, H, opts, wrapX, wrapY) {
       const pD = [nodes[i][downJ][0], nodes[i][downJ][1] + (downJ === 0 ? H : 0)];
       const pRD = [nodes[rightI][downJ][0] + (rightI === 0 ? W : 0), nodes[rightI][downJ][1] + (downJ === 0 ? H : 0)];
 
-      const isKintsugi = (i * 3 + j * 5) % 7 === 0 && opts.foilWeight > 0.3;
+      const isKintsugi = (i * 3 + j * 5) % 9 === 0 && opts.foilWeight > 0.35;
       const targetLayer = isKintsugi ? layers.foil : layers.primary;
       pushWrapped(
         targetLayer,
-        { type: 'polyline', points: [p, pR], strokeWidth: opts.strokePx * (isKintsugi ? 1.05 : 0.62), opacity: isKintsugi ? 0.84 : 0.28, role: 'yingbai-crackle' },
+        { type: 'polyline', points: [p, pR], strokeWidth: opts.strokePx * (isKintsugi ? 0.78 : 0.45), opacity: isKintsugi ? 0.62 : 0.14, role: 'yingbai-crackle' },
         W,
         H,
         wrapX,
@@ -608,7 +608,7 @@ function buildJianglangField(layers, W, H, opts, wrapX, wrapY) {
       );
       pushWrapped(
         layers.primary,
-        { type: 'polyline', points: [p, pD], strokeWidth: opts.strokePx * 0.62, opacity: 0.28, role: 'yingbai-crackle' },
+        { type: 'polyline', points: [p, pD], strokeWidth: opts.strokePx * 0.45, opacity: 0.14, role: 'yingbai-crackle' },
         W,
         H,
         wrapX,
@@ -617,7 +617,7 @@ function buildJianglangField(layers, W, H, opts, wrapX, wrapY) {
       if ((i + j) % 2 === 0) {
         pushWrapped(
           layers.primary,
-          { type: 'polyline', points: [p, pRD], strokeWidth: opts.strokePx * 0.56, opacity: 0.22, role: 'yingbai-crackle' },
+          { type: 'polyline', points: [p, pRD], strokeWidth: opts.strokePx * 0.40, opacity: 0.11, role: 'yingbai-crackle' },
           W,
           H,
           wrapX,
@@ -627,15 +627,74 @@ function buildJianglangField(layers, W, H, opts, wrapX, wrapY) {
     }
   }
 
-  // 2. Mount Jianglang Tri-Monolith Spires (江郎山三爿石: 郎峰/亚峰/灵峰 · 宋画丹霞崖壁与一线天)
+  // 2. Mount Jianglang Tri-Monolith Spires (江郎山三爿石: 郎峰/亚峰/灵峰 · 宋画青绿丹霞崖壁与一线天)
   const peakClusters = W > H * 1.6 ? 2 : 1;
   for (let c = 0; c < peakClusters; c++) {
     const baseX = ((c + 0.5) / peakClusters) * W;
-    const clusterW = (W / peakClusters) * 0.74;
+    const clusterW = (W / peakClusters) * 0.72;
+    // Distant pale celadon mountain range behind the three spires for depth
+    const farPts = [];
+    const farSteps = 28;
+    for (let s = 0; s <= farSteps; s++) {
+      const u = s / farSteps;
+      const fx = baseX + (u - 0.5) * clusterW * 1.18;
+      const fy = H * (0.70 - 0.14 * Math.sin(u * Math.PI) - 0.045 * Math.sin(u * Math.PI * 3.0 + c));
+      farPts.push([fx, fy]);
+    }
+    layers.lightFill.push({
+      type: 'polygon',
+      points: [[baseX - clusterW * 0.59, H * 0.86], ...farPts, [baseX + clusterW * 0.59, H * 0.86]],
+      fill: true,
+      strokeWidth: 0,
+      opacity: 0.34,
+      role: 'distant-range'
+    });
+    layers.primary.push({
+      type: 'polyline',
+      points: farPts,
+      strokeWidth: opts.strokePx * 0.55,
+      opacity: 0.28,
+      role: 'distant-ridge'
+    });
+
+    // Three sculptural tapered Danxia spires: Langfeng (left-tall), Yafeng (center-narrow), Lingfeng (right-graceful)
     const monoliths = [
-      { dx: -0.26, w: 0.21, topY: 0.18, botY: 0.87, lean: -0.032, crown: [-0.34, 0.08, -0.06, 0.0, 0.28, 0.05] },
-      { dx: 0.01, w: 0.17, topY: 0.13, botY: 0.88, lean: 0.012, crown: [-0.28, 0.04, 0.04, 0.0, 0.32, 0.07] },
-      { dx: 0.26, w: 0.20, topY: 0.22, botY: 0.86, lean: 0.034, crown: [-0.32, 0.06, 0.0, 0.0, 0.34, 0.09] }
+      {
+        dx: -0.255,
+        w: 0.22,
+        topY: 0.17,
+        botY: 0.84,
+        lean: -0.018,
+        taper: 0.44,
+        profileL: [-0.62, -0.52, -0.44, -0.40, -0.34, -0.30, -0.22, -0.14],
+        profileR: [0.46, 0.38, 0.32, 0.28, 0.24, 0.20, 0.16, 0.11],
+        crown: [[-0.08, -0.018], [0.02, -0.032], [0.09, -0.008]],
+        fillOp: 0.20
+      },
+      {
+        dx: 0.025,
+        w: 0.185,
+        topY: 0.12,
+        botY: 0.85,
+        lean: 0.010,
+        taper: 0.40,
+        profileL: [-0.46, -0.38, -0.34, -0.30, -0.26, -0.22, -0.17, -0.10],
+        profileR: [0.54, 0.44, 0.36, 0.32, 0.28, 0.24, 0.18, 0.12],
+        crown: [[-0.06, -0.014], [0.03, -0.028], [0.10, -0.004]],
+        fillOp: 0.26
+      },
+      {
+        dx: 0.265,
+        w: 0.215,
+        topY: 0.23,
+        botY: 0.84,
+        lean: 0.024,
+        taper: 0.46,
+        profileL: [-0.44, -0.36, -0.30, -0.28, -0.24, -0.20, -0.15, -0.09],
+        profileR: [0.64, 0.54, 0.46, 0.40, 0.34, 0.28, 0.22, 0.13],
+        crown: [[-0.04, -0.012], [0.04, -0.024], [0.11, -0.006]],
+        fillOp: 0.18
+      }
     ];
 
     for (let m = 0; m < monoliths.length; m++) {
@@ -647,117 +706,143 @@ function buildJianglangField(layers, W, H, opts, wrapX, wrapY) {
       const spanH = yBot - yTop;
       const leftEdge = [];
       const rightEdge = [];
-      const segs = 7;
+      const segs = mo.profileL.length - 1;
       for (let s = 0; s <= segs; s++) {
         const t = s / segs;
         const y = yBot - spanH * t;
-        const flare = Math.pow(1 - t, 1.8) * 0.18;
-        const cragL = Math.sin(t * Math.PI * 3.2 + m) * 0.045;
-        const cragR = Math.cos(t * Math.PI * 2.8 + m * 1.4) * 0.045;
-        leftEdge.push([mx - mw * (0.42 + flare + cragL) + mo.lean * clusterW * t, y]);
-        rightEdge.push([mx + mw * (0.40 + flare + cragR) + mo.lean * clusterW * t, y]);
+        const leanOff = mo.lean * clusterW * t;
+        leftEdge.push([mx + mw * mo.profileL[s] + leanOff, y]);
+        rightEdge.push([mx + mw * mo.profileR[s] + leanOff, y]);
       }
-      const crownPts = [
-        [mx + mw * mo.crown[0] + mo.lean * clusterW, yTop + H * mo.crown[1] * 0.22],
-        [mx + mw * mo.crown[2] + mo.lean * clusterW, yTop - H * 0.015],
-        [mx + mw * mo.crown[4] + mo.lean * clusterW, yTop + H * mo.crown[5] * 0.25]
-      ];
-      const ridge = [...leftEdge, ...crownPts, ...rightEdge.reverse()];
-      // Danxia stratified cliff outline
+      const crownPts = mo.crown.map(([cx, cy]) => [mx + mw * cx + mo.lean * clusterW, yTop + H * cy]);
+      const rightRev = [...rightEdge].reverse();
+      const ridge = [...leftEdge, ...crownPts, ...rightRev];
+
+      // Soft mineral celadon body wash
       layers.primary.push({
         type: 'polygon',
         points: ridge,
         fill: true,
         strokeWidth: 0,
-        opacity: m === 1 ? 0.18 : 0.12,
+        opacity: mo.fillOp,
         role: 'danxia-mass'
       });
+
+      // Sunlit right-side mineral facet (Song green-blue shanshui modeling)
       const spinePts = [];
       for (let s = 0; s <= segs; s++) {
         const t = s / segs;
         const y = yBot - spanH * t;
-        spinePts.push([mx + mw * (0.06 + Math.sin(t * 5 + m) * 0.05) + mo.lean * clusterW * t, y]);
+        const leanOff = mo.lean * clusterW * t;
+        const ridgeShift = (0.02 + Math.sin(t * Math.PI * 2.1 + m) * 0.04) * (1 - t * 0.45);
+        spinePts.push([mx + mw * ridgeShift + leanOff, y]);
       }
+      const shadedFacet = [...spinePts, crownPts[2], ...rightRev];
+      layers.primary.push({
+        type: 'polygon',
+        points: shadedFacet,
+        fill: true,
+        strokeWidth: 0,
+        opacity: mo.fillOp * 0.72,
+        role: 'danxia-facet'
+      });
       layers.primary.push({
         type: 'polyline',
         points: spinePts,
-        strokeWidth: opts.strokePx * 0.82,
-        opacity: 0.55,
+        strokeWidth: opts.strokePx * 0.68,
+        opacity: 0.48,
         role: 'danxia-spine'
       });
       layers.primary.push({
         type: 'polyline',
         points: ridge,
-        strokeWidth: opts.strokePx * 1.25,
-        opacity: 0.88,
+        strokeWidth: opts.strokePx * 1.05,
+        opacity: 0.90,
         role: 'danxia-silhouette'
       });
 
-      // Horizontal Danxia sedimentary strata lines (丹霞沉积层理)
-      const strataCount = Math.round(8 + opts.density * 8);
+      // Subtle horizontal Danxia sedimentary strata & terracotta accents
+      const strataCount = Math.round(6 + opts.density * 6);
       for (let s = 1; s < strataCount; s++) {
         const t = s / strataCount;
         const sy = yTop + (yBot - yTop) * t;
-        const flare = Math.pow(t, 1.8) * 0.18;
-        const leftX = mx - mw * (0.36 + flare) + mo.lean * clusterW * (1 - t);
-        const rightX = mx + mw * (0.34 + flare) + mo.lean * clusterW * (1 - t);
+        const idxF = (1 - t) * segs;
+        const i0 = Math.min(segs - 1, Math.floor(idxF));
+        const frac = idxF - i0;
+        const pL = mo.profileL[i0] * (1 - frac) + mo.profileL[i0 + 1] * frac;
+        const pR = mo.profileR[i0] * (1 - frac) + mo.profileR[i0 + 1] * frac;
+        const leanOff = mo.lean * clusterW * (1 - t);
+        const leftX = mx + mw * pL + leanOff;
+        const rightX = mx + mw * pR + leanOff;
+        const spanX = rightX - leftX;
         const isRedStratum = s % 3 === 0;
         const target = isRedStratum ? layers.secondary : layers.primary;
-        const segStart = s % 2 === 0 ? leftX + mw * 0.06 : leftX + mw * 0.24;
-        const segEnd = s % 2 === 0 ? rightX - mw * 0.18 : rightX - mw * 0.06;
+        const segStart = leftX + spanX * (s % 2 === 0 ? 0.12 : 0.30);
+        const segEnd = rightX - spanX * (s % 2 === 0 ? 0.28 : 0.12);
         target.push({
           type: 'polyline',
           points: [
             [segStart, sy],
-            [(segStart + segEnd) * 0.5, sy - 1.1],
-            [segEnd, sy + Math.sin(s * 1.3) * 1.2]
+            [(segStart + segEnd) * 0.5, sy - H * 0.008],
+            [segEnd, sy + H * 0.004]
           ],
-          strokeWidth: opts.strokePx * (isRedStratum ? 0.98 : 0.58),
-          opacity: isRedStratum ? 0.82 : 0.44,
+          strokeWidth: opts.strokePx * (isRedStratum ? 0.82 : 0.52),
+          opacity: isRedStratum ? 0.72 : 0.36,
           role: 'danxia-strata'
         });
       }
     }
 
     // "一线天" One-Line Sky luminous gilt aperture between Langfeng & Yafeng
-    const slitX = baseX - 0.122 * clusterW;
+    const slitX = baseX - 0.112 * clusterW;
     layers.foil.push({
       type: 'polyline',
       points: [
-        [slitX, H * 0.12],
-        [slitX + clusterW * 0.012, H * 0.88]
+        [slitX, H * 0.11],
+        [slitX + clusterW * 0.008, H * 0.85]
       ],
-      strokeWidth: opts.strokePx * 1.45,
+      strokeWidth: opts.strokePx * 1.32,
       opacity: 0.92,
       role: 'yixiantian-beam'
     });
     layers.foil.push({
       type: 'circle',
-      cx: slitX + clusterW * 0.003,
-      cy: H * 0.16,
-      r: Math.min(W, H) * 0.026,
+      cx: slitX + clusterW * 0.002,
+      cy: H * 0.155,
+      r: Math.min(W, H) * 0.028,
       fill: true,
       strokeWidth: 0,
-      opacity: 0.88,
+      opacity: 0.92,
       role: 'sun-disk'
+    });
+    layers.foil.push({
+      type: 'circle',
+      cx: slitX + clusterW * 0.002,
+      cy: H * 0.155,
+      r: Math.min(W, H) * 0.052,
+      fill: false,
+      strokeWidth: opts.strokePx * 0.62,
+      opacity: 0.65,
+      role: 'sun-halo'
     });
   }
 
-  // 3. Song Mountain Mist Ribbon Bands (岚烟青云带 — periodic horizontal)
+  // 3. Song Mountain Mist Ribbon Bands (岚烟青云带 — periodic horizontal waves)
   const mistBands = 3;
   for (let b = 0; b < mistBands; b++) {
-    const y0 = H * (0.64 + b * 0.085);
+    const y0 = H * (0.71 + b * 0.068);
     const pts = [];
-    for (let s = 0; s <= 64; s++) {
-      const u = s / 64;
-      const y = y0 + Math.sin(u * Math.PI * 2 * (b % 2 === 0 ? 2 : 3) + b) * (H * 0.022);
+    for (let s = 0; s <= 72; s++) {
+      const u = s / 72;
+      const y = y0 + Math.sin(u * Math.PI * 2 * (b % 2 === 0 ? 2 : 3) + b * 1.1) * (H * 0.018);
       pts.push([u * W, y]);
     }
-    layers.secondary.push({
+    const mistLayer = b === 1 ? layers.foil : layers.secondary;
+    mistLayer.push({
       type: 'polyline',
       points: pts,
-      strokeWidth: opts.strokePx * (b === 0 ? 1.05 : 0.72),
-      opacity: 0.56,
+      strokeWidth: opts.strokePx * (b === 0 ? 0.92 : 0.65),
+      opacity: b === 1 ? 0.68 : 0.48,
       role: 'mountain-mist'
     });
   }

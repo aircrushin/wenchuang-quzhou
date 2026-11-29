@@ -1,6 +1,6 @@
 {
   "schema": "quzhou-craft-techpack/v1",
-  "generatedAt": "2026-11-28T10:09:53.027Z",
+  "generatedAt": "2026-11-29T09:51:10.227Z",
   "designId": "QZ-LY-6084",
   "culturalDNA": {
     "primary": "龙游石韵",
@@ -102,20 +102,20 @@
       }
     },
     "reliefStl": {
-      "triangleCount": 32256,
+      "triangleCount": 51840,
       "watertight": true,
       "boundingBoxMm": [
         90,
         90,
         5.3
       ],
-      "volumeCm3": 25.93,
-      "estimatedGramsPLA": 32.1,
-      "estimatedGramsResin": 29.8,
-      "estimatedGramsWalnut": 17.1,
-      "reliefHeightMm": 1.65,
+      "volumeCm3": 24.19,
+      "estimatedGramsPLA": 30,
+      "estimatedGramsResin": 27.8,
+      "estimatedGramsWalnut": 16,
+      "reliefHeightMm": 1.85,
       "minFeatureMm": 0.55,
-      "sculptTitle": "参数化文化底纹浮雕"
+      "sculptTitle": "龙游石窟飞鸟徽纹浮雕"
     }
   },
   "culturalNarrative": null,

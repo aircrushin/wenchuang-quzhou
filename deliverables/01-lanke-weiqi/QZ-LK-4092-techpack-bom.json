@@ -1,6 +1,6 @@
 {
   "schema": "quzhou-craft-techpack/v1",
-  "generatedAt": "2026-11-28T10:09:52.951Z",
+  "generatedAt": "2026-11-29T09:51:10.136Z",
   "designId": "QZ-LK-4092",
   "culturalDNA": {
     "primary": "烂柯弈界",
@@ -49,10 +49,10 @@
     }
   },
   "manufacturingMetrics": {
-    "totalPaths": 183,
-    "totalPathMm": 44156.6,
+    "totalPaths": 182,
+    "totalPathMm": 44029.7,
     "foilPathMm": 5812.5,
-    "inkCoveragePct": 38,
+    "inkCoveragePct": 37,
     "foilCoveragePct": 12,
     "strokePass": true,
     "dfmChecks": [
@@ -80,17 +80,17 @@
       {
         "id": "craft-path",
         "label": "矢量路径与加工总长",
-        "value": "183 路径 · 44.16m",
+        "value": "182 路径 · 44.03m",
         "status": "pass",
-        "detail": "烫金/重点雕刻路径 5.81m，油墨覆盖率约 38%"
+        "detail": "烫金/重点雕刻路径 5.81m，油墨覆盖率约 37%"
       }
     ],
     "cadEntities": {
       "bookmark": {
         "CUT": 2,
         "CREASE": 0,
-        "ENGRAVE": 267,
-        "FOIL": 150,
+        "ENGRAVE": 264,
+        "FOIL": 153,
         "BLEED": 0
       },
       "dieline": {
@@ -102,20 +102,20 @@
       }
     },
     "reliefStl": {
-      "triangleCount": 32256,
+      "triangleCount": 51840,
       "watertight": true,
       "boundingBoxMm": [
         90,
         90,
         5.3
       ],
-      "volumeCm3": 24.54,
-      "estimatedGramsPLA": 30.4,
-      "estimatedGramsResin": 28.2,
-      "estimatedGramsWalnut": 16.2,
-      "reliefHeightMm": 1.65,
+      "volumeCm3": 23.95,
+      "estimatedGramsPLA": 29.7,
+      "estimatedGramsResin": 27.5,
+      "estimatedGramsWalnut": 15.8,
+      "reliefHeightMm": 1.82,
       "minFeatureMm": 0.55,
-      "sculptTitle": "参数化文化底纹浮雕"
+      "sculptTitle": "烂柯石梁弈界浮雕"
     }
   },
   "culturalNarrative": null,

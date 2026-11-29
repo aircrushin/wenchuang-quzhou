@@ -56,9 +56,8 @@
     <path d="M 105.488 301.381 L 106.234 296.561 L 107.319 291.805 L 108.739 287.138 L 110.486 282.584 L 112.553 278.165 L 114.927 273.904 L 117.597 269.822 L 120.551 265.939 L 123.772 262.276 L 127.245 258.851 L 130.953 255.681 L 134.875 252.781 L 138.994 250.167 L 143.288 247.852 L 147.735 245.847 L 152.313 244.163 L 156.999 242.808 L 161.769 241.788 L 166.6 241.11 L 171.466 240.776 L 176.344 240.787 L 181.209 241.145 L 186.036 241.847 L 190.802 242.89 L 195.481 244.268 L 200.051 245.974 L 204.488 248.001 L 208.771 250.337 L 212.876 252.97 L 216.785 255.889 L 220.477 259.077 L 223.933 262.519 L 227.137 266.198 L 230.072 270.095" fill="none" stroke="#8F5A3C" stroke-width="1.183" stroke-linecap="round" stroke-linejoin="round" opacity="0.46"/>
     <path d="M 226.596 6.969 L 211.543 13.733 L 195.652 18.188 L 179.277 20.236 L 162.779 19.831 L 146.523 16.983 L 130.87 11.755 L 116.167 4.261 L 102.738 -5.331 L 90.881 -16.81 L 80.858 -29.921 L 72.892 -44.374 L 67.159 -59.849 L 63.785 -76.004 L 62.847 -92.48 L 64.363 -108.914 L 68.301 -124.94 L 74.573 -140.205 L 83.041 -154.369 L 93.518 -167.121 L 105.77 -178.177 L 119.527 -187.292 L 134.485 -194.265 L 150.312 -198.941 L 166.657 -201.218 L 183.159 -201.043 L 199.453 -198.422 L 215.177 -193.412 L 229.984 -186.124 L 243.545 -176.72 L 255.561 -165.407 L 265.765 -152.437 L 273.932 -138.096 L 279.88 -122.703 L 283.478 -106.597" fill="none" stroke="#8F5A3C" stroke-width="1.183" stroke-linecap="round" stroke-linejoin="round" opacity="0.46"/>
     <path d="M 226.596 406.969 L 211.543 413.733 L 195.652 418.188 L 179.277 420.236 L 162.779 419.831 L 146.523 416.983 L 130.87 411.755 L 116.167 404.261 L 102.738 394.669 L 90.881 383.19 L 80.858 370.079 L 72.892 355.626 L 67.159 340.151 L 63.785 323.996 L 62.847 307.52 L 64.363 291.086 L 68.301 275.06 L 74.573 259.795 L 83.041 245.631 L 93.518 232.879 L 105.77 221.823 L 119.527 212.708 L 134.485 205.735 L 150.312 201.059 L 166.657 198.782 L 183.159 198.957 L 199.453 201.578 L 215.177 206.588 L 229.984 213.876 L 243.545 223.28 L 255.561 234.593 L 265.765 247.563 L 273.932 261.904 L 279.88 277.297 L 283.478 293.403" fill="none" stroke="#8F5A3C" stroke-width="1.183" stroke-linecap="round" stroke-linejoin="round" opacity="0.46"/>
-    <path d="M 107.669 154.8 L 121.382 153.7 L 135.096 153.975" fill="none" stroke="#8F5A3C" stroke-width="1.284" stroke-linecap="round" stroke-linejoin="round" opacity="0.151"/>
-    <path d="M 185.673 232 L 200.858 230.9 L 216.043 233.198" fill="none" stroke="#8F5A3C" stroke-width="1.284" stroke-linecap="round" stroke-linejoin="round" opacity="0.151"/>
-    <path d="M 262.047 318.4 L 282.702 317.3 L 303.358 317.486" fill="none" stroke="#8F5A3C" stroke-width="1.284" stroke-linecap="round" stroke-linejoin="round" opacity="0.151"/>
+    <path d="M 113.182 168.5 L 123.288 165.3 L 133.394 170.1" fill="none" stroke="#8F5A3C" stroke-width="1.075" stroke-linecap="round" stroke-linejoin="round" opacity="0.132"/>
+    <path d="M 276.785 183.5 L 286.527 180.3 L 296.269 185.1" fill="none" stroke="#8F5A3C" stroke-width="1.075" stroke-linecap="round" stroke-linejoin="round" opacity="0.132"/>
     </g>
     <g id="layer-spot-light">
     <circle cx="26.979" cy="68.859" r="12.364" fill="#FAF7F1" stroke="#1E242B" stroke-width="1.729" opacity="0.96"/>
@@ -241,7 +240,8 @@
     <path d="M 123.464 60.687 L 56.784 48.184" fill="none" stroke="#C49A45" stroke-width="1.547" stroke-linecap="round" stroke-linejoin="round" opacity="0.627"/>
     <path d="M 56.784 48.184 L 341.159 241.152" fill="none" stroke="#C49A45" stroke-width="1.547" stroke-linecap="round" stroke-linejoin="round" opacity="0.627"/>
     <path d="M 341.159 241.152 L 173.739 309.465" fill="none" stroke="#C49A45" stroke-width="1.547" stroke-linecap="round" stroke-linejoin="round" opacity="0.627"/>
-    <path d="M 39.664 23.233 L 105.529 47.724" fill="none" stroke="#C49A45" stroke-width="1.376" stroke-linecap="round" stroke-linejoin="round" opacity="0.148"/>
+    <path d="M 33.089 21.107 L 91.917 41.765" fill="none" stroke="#C49A45" stroke-width="1.022" stroke-linecap="round" stroke-linejoin="round" opacity="0.109"/>
+    <circle cx="168.32" cy="62" r="11.2" fill="#C49A45" stroke="none" opacity="0.162"/>
     </g>
     
     

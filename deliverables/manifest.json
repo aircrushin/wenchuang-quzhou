@@ -6,14 +6,14 @@
     "carrier": "烂柯 · 90cm 真丝方巾",
     "palette": "石梁黛墨",
     "dfmPass": true,
-    "vectorPaths": 183,
-    "stlTriangles": 32256,
-    "stlVolumeCm3": 24.54,
+    "vectorPaths": 182,
+    "stlTriangles": 51840,
+    "stlVolumeCm3": 23.95,
     "bookmarkCadEntities": {
       "CUT": 2,
       "CREASE": 0,
-      "ENGRAVE": 267,
-      "FOIL": 150,
+      "ENGRAVE": 264,
+      "FOIL": 153,
       "BLEED": 0
     },
     "dielineCadEntities": {
@@ -32,8 +32,8 @@
     "palette": "家庙朱丹",
     "dfmPass": true,
     "vectorPaths": 429,
-    "stlTriangles": 32256,
-    "stlVolumeCm3": 24.98,
+    "stlTriangles": 51840,
+    "stlVolumeCm3": 23.97,
     "bookmarkCadEntities": {
       "CUT": 2,
       "CREASE": 0,
@@ -57,8 +57,8 @@
     "palette": "砂岩金石",
     "dfmPass": true,
     "vectorPaths": 342,
-    "stlTriangles": 32256,
-    "stlVolumeCm3": 25.93,
+    "stlTriangles": 51840,
+    "stlVolumeCm3": 24.19,
     "bookmarkCadEntities": {
       "CUT": 2,
       "CREASE": 0,
@@ -81,14 +81,14 @@
     "carrier": "衢州莹白瓷 · 品茗杯",
     "palette": "莹白青釉",
     "dfmPass": true,
-    "vectorPaths": 155,
-    "stlTriangles": 32256,
-    "stlVolumeCm3": 24.39,
+    "vectorPaths": 158,
+    "stlTriangles": 51840,
+    "stlVolumeCm3": 24.19,
     "bookmarkCadEntities": {
       "CUT": 2,
       "CREASE": 0,
-      "ENGRAVE": 363,
-      "FOIL": 27,
+      "ENGRAVE": 439,
+      "FOIL": 36,
       "BLEED": 0
     },
     "dielineCadEntities": {
@@ -107,8 +107,8 @@
     "palette": "纸脉青源",
     "dfmPass": true,
     "vectorPaths": 154,
-    "stlTriangles": 32256,
-    "stlVolumeCm3": 23.99,
+    "stlTriangles": 51840,
+    "stlVolumeCm3": 23.69,
     "bookmarkCadEntities": {
       "CUT": 2,
       "CREASE": 0,

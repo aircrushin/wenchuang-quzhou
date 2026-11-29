@@ -43,10 +43,25 @@ uniform vec3 uCamPos;
 uniform int uMaterialMode; // 0:ceramic 1:silk 2:paperBox 3:brass 4:reliefWood 5:studioFloor
 uniform vec3 uBaseTint;
 
+// Procedural museum light-tent environment reflection (zero-dependency IBL)
+vec3 sampleStudioEnv(vec3 R) {
+  float up = clamp(R.y * 0.5 + 0.5, 0.0, 1.0);
+  vec3 skyGrad = mix(vec3(0.86, 0.83, 0.78), vec3(0.98, 0.99, 1.00), smoothstep(0.35, 0.92, up));
+  // Vertical warm softbox window on front-left-upper
+  float keyBox = smoothstep(0.62, 0.90, dot(normalize(R), normalize(vec3(0.56, 0.62, 0.55))));
+  // Subtle cool celadon rim softbox on right-back
+  float fillBox = smoothstep(0.68, 0.93, dot(normalize(R), normalize(vec3(-0.72, 0.36, 0.58))));
+  // Overhead gallery strip
+  float topStrip = smoothstep(0.78, 0.96, R.y);
+  return skyGrad + vec3(0.52, 0.49, 0.44) * keyBox + vec3(0.22, 0.28, 0.30) * fillBox + vec3(0.26, 0.25, 0.23) * topStrip;
+}
+
 void main() {
   vec3 N = normalize(vNormal);
   if (!gl_FrontFacing) N = -N;
   vec3 V = normalize(uCamPos - vWorldPos);
+  vec3 R = reflect(-V, N);
+  vec3 envCol = sampleStudioEnv(R);
 
   // Warm museum studio 3-point lighting
   vec3 L1 = normalize(vec3(2.4, 3.6, 2.8));   // Warm key
@@ -68,26 +83,33 @@ void main() {
   vec3 col = texCol;
 
   if (uMaterialMode == 5) {
-    // Soft studio shadow pedestal disk
+    // Soft gallery spotlight pedestal with multi-tier contact shadow
     float r = length(vWorldPos.xz);
-    float softShadow = smoothstep(0.1, 1.45, r);
-    vec3 floorBase = vec3(0.925, 0.905, 0.868);
-    vec3 shadowCol = vec3(0.76, 0.72, 0.66);
-    col = mix(shadowCol, floorBase, clamp(softShadow * 0.85 + 0.15, 0.0, 1.0));
-    float edgeFade = 1.0 - smoothstep(1.3, 2.35, r);
-    col = mix(vec3(0.955, 0.935, 0.898), col, edgeFade);
+    float innerShadow = smoothstep(0.12, 0.72, r);
+    float outerShadow = smoothstep(0.35, 1.55, r);
+    float ao = innerShadow * 0.55 + outerShadow * 0.45;
+    vec3 floorBase = vec3(0.942, 0.924, 0.888);
+    vec3 shadowCol = vec3(0.73, 0.69, 0.63);
+    col = mix(shadowCol, floorBase, clamp(ao * 0.86 + 0.14, 0.0, 1.0));
+    float edgeFade = 1.0 - smoothstep(1.35, 2.38, r);
+    col = mix(vec3(0.958, 0.940, 0.904), col, edgeFade);
     gl_FragColor = vec4(col, 1.0);
     return;
   }
 
   if (uMaterialMode == 0) {
-    // Quzhou Yingbai Porcelain Glaze: creamy subsurface warmth + crisp Fresnel gloss + 24K gold rim
-    vec3 ambient = texCol * vec3(0.46, 0.47, 0.45);
-    vec3 diffuse = texCol * (diff1 * vec3(0.68, 0.65, 0.60) + diff2 * vec3(0.22, 0.26, 0.27));
-    float spec = pow(max(dot(N, H1), 0.0), 96.0) * 0.78 + pow(max(dot(N, H3), 0.0), 48.0) * 0.35;
-    vec3 glaze = vec3(0.97, 0.99, 0.98) * (spec + fresnel * 0.32);
-    vec3 goldCol = vec3(0.86, 0.68, 0.30) * (0.42 + diff1 * 0.65 + pow(max(dot(N, H1), 0.0), 42.0) * 1.15);
-    col = mix(ambient + diffuse + glaze, goldCol, clamp(foil * 0.88, 0.0, 1.0));
+    // Quzhou Yingbai Porcelain Glaze: jade-like celadon translucency + crisp softbox Fresnel reflection + 24K gold rim
+    float footAO = smoothstep(-0.82, -0.42, vWorldPos.y) * 0.16 + 0.84;
+    float innerAO = gl_FrontFacing ? 1.0 : (0.76 + 0.24 * smoothstep(-0.65, 0.65, vWorldPos.y));
+    float ao = footAO * innerAO;
+    vec3 glazeTint = mix(texCol, texCol * vec3(0.97, 1.01, 0.99), 0.35);
+    vec3 ambient = glazeTint * vec3(0.40, 0.42, 0.41) * ao;
+    vec3 diffuse = glazeTint * (diff1 * vec3(0.66, 0.64, 0.60) + diff2 * vec3(0.24, 0.28, 0.29) + diff3 * 0.12) * ao;
+    float specSharp = pow(max(dot(N, H1), 0.0), 140.0) * 0.95 + pow(max(dot(N, H3), 0.0), 64.0) * 0.42;
+    float clearcoat = 0.07 + fresnel * 0.46;
+    vec3 porcelain = mix(ambient + diffuse, envCol * vec3(0.96, 0.99, 0.98), clearcoat * 0.48) + vec3(1.0, 0.99, 0.96) * specSharp;
+    vec3 goldMetal = vec3(0.88, 0.69, 0.28) * (0.32 + diff1 * 0.52 + envCol * 0.48) + vec3(1.0, 0.93, 0.68) * pow(max(dot(N, H1), 0.0), 64.0) * 1.35;
+    col = mix(porcelain, goldMetal, clamp(foil * 0.90, 0.0, 1.0));
   } else if (uMaterialMode == 1) {
     // 16-Momme Mulberry Silk: soft cloth sheen + grazing anisotropic luster
     float wrapDiff = max((dot(N, L1) + 0.35) / 1.35, 0.0);
@@ -103,7 +125,7 @@ void main() {
     vec3 diffuse = texCol * (diff1 * vec3(0.62, 0.59, 0.54) + diff2 * vec3(0.20, 0.21, 0.23) + diff3 * 0.14);
     float paperSpec = pow(max(dot(N, H1), 0.0), 14.0) * 0.06;
     float foilSpec = pow(max(dot(N, H1), 0.0), 54.0) * 1.45 + pow(max(dot(N, H2), 0.0), 32.0) * 0.55;
-    vec3 foilMetal = vec3(0.88, 0.69, 0.29) * (0.42 + diff1 * 0.62) + vec3(1.0, 0.92, 0.68) * foilSpec;
+    vec3 foilMetal = vec3(0.88, 0.69, 0.29) * (0.34 + diff1 * 0.48 + envCol * 0.36) + vec3(1.0, 0.92, 0.68) * foilSpec;
     col = mix(ambient + diffuse + vec3(paperSpec), foilMetal, clamp(foil * 0.94, 0.0, 1.0));
   } else if (uMaterialMode == 3) {
     // H62 Brushed Brass Bookmark: metallic gold base + dark acid-etched recessed cultural grooves
@@ -114,15 +136,18 @@ void main() {
     float isEtched = smoothstep(0.18, 0.58, etchAmount) * (1.0 - foil * 0.65);
     vec3 surf = mix(brassBase, etchedDark, isEtched * 0.84);
     float spec = (pow(max(dot(N, H1), 0.0), 48.0) * 1.25 + pow(max(dot(N, H3), 0.0), 28.0) * 0.55) * (1.0 - isEtched * 0.7);
-    col = surf * (0.36 + diff1 * 0.72 + diff2 * 0.22) + vec3(1.0, 0.91, 0.66) * spec + fresnel * vec3(0.32, 0.24, 0.10);
+    col = surf * (0.30 + diff1 * 0.58 + diff2 * 0.20 + envCol * 0.28 * (1.0 - isEtched * 0.7)) + vec3(1.0, 0.91, 0.66) * spec + fresnel * vec3(0.34, 0.26, 0.12);
   } else if (uMaterialMode == 4) {
-    // 3D Sculptural Relief Coaster: warm glazed stoneware / black walnut sculptural relief lighting
-    vec3 baseCol = mix(uBaseTint, texCol, 0.35);
-    vec3 ambient = baseCol * vec3(0.42, 0.40, 0.37);
-    vec3 diffuse = baseCol * (diff1 * vec3(0.76, 0.72, 0.66) + diff2 * vec3(0.24, 0.25, 0.26));
-    float spec = pow(max(dot(N, H1), 0.0), 38.0) * 0.32 + fresnel * 0.16;
-    vec3 goldHighlight = vec3(0.84, 0.66, 0.30) * (0.45 + diff1 * 0.7 + pow(max(dot(N, H1), 0.0), 40.0) * 0.8);
-    col = mix(ambient + diffuse + vec3(0.95, 0.90, 0.82) * spec, goldHighlight, clamp(foil * 0.42, 0.0, 1.0));
+    // 3D Sculptural Relief Coaster: museum carved stoneware & antique gilt patina with cavity AO
+    float reliefH = clamp((vWorldPos.y - 0.072) / 0.115, 0.0, 1.0);
+    float cavityAO = 0.70 + 0.30 * smoothstep(0.0, 0.75, reliefH);
+    vec3 baseCol = mix(uBaseTint * vec3(0.90, 0.85, 0.78), texCol, 0.28);
+    vec3 crownPatina = mix(baseCol, vec3(0.86, 0.72, 0.46), smoothstep(0.52, 0.96, reliefH) * 0.38);
+    vec3 ambient = crownPatina * vec3(0.38, 0.36, 0.33) * cavityAO;
+    vec3 diffuse = crownPatina * (diff1 * vec3(0.78, 0.74, 0.68) + diff2 * vec3(0.24, 0.26, 0.28) + diff3 * 0.15) * cavityAO;
+    float spec = pow(max(dot(N, H1), 0.0), 46.0) * 0.42 + fresnel * 0.18;
+    vec3 goldHighlight = vec3(0.86, 0.68, 0.32) * (0.36 + diff1 * 0.62 + envCol * 0.28 + pow(max(dot(N, H1), 0.0), 48.0) * 0.9);
+    col = mix(ambient + diffuse + envCol * vec3(0.95, 0.90, 0.82) * spec * 0.45, goldHighlight, clamp(foil * 0.36, 0.0, 1.0));
   }
 
   // Subtle filmic tone mapping
@@ -380,10 +405,10 @@ function buildBookmarkMesh() {
 /** 5. Actual Heightfield-Displaced 3D Sculptural Relief Coaster Mesh (matches STL export!) */
 function buildReliefCoasterMesh(pattern) {
   const hasSculpt = Boolean(pattern.customSculpt);
-  const res = hasSculpt ? 160 : 128;
+  const res = hasSculpt ? 208 : 160;
   const heightfield = buildReliefHeightfield(pattern, res, pattern.customSculpt || null);
-  const nR = hasSculpt ? 48 : 38;
-  const nT = hasSculpt ? 120 : 96;
+  const nR = hasSculpt ? 58 : 46;
+  const nT = hasSculpt ? 144 : 112;
   const R = 1.05;
   const pos = [];
   const uv = [];
@@ -470,25 +495,25 @@ function buildFloorMesh() {
 }
 
 /** Draws Pattern Layers Directly into High-Res Canvas Textures (Diffuse + Foil Metallic Mask) */
-export function rasterizePatternTextures(pattern, size = 1024) {
+export function rasterizePatternTextures(pattern, widthPx = 2048, heightPx = 2048) {
   const diffCanvas = document.createElement('canvas');
-  diffCanvas.width = size;
-  diffCanvas.height = size;
+  diffCanvas.width = widthPx;
+  diffCanvas.height = heightPx;
   const dctx = diffCanvas.getContext('2d');
 
   const foilCanvas = document.createElement('canvas');
-  foilCanvas.width = size;
-  foilCanvas.height = size;
+  foilCanvas.width = widthPx;
+  foilCanvas.height = heightPx;
   const fctx = foilCanvas.getContext('2d');
 
   const { palette, layers, width, height, archetype, carrier } = pattern;
   dctx.fillStyle = palette.bg;
-  dctx.fillRect(0, 0, size, size);
+  dctx.fillRect(0, 0, widthPx, heightPx);
   fctx.fillStyle = '#000000';
-  fctx.fillRect(0, 0, size, size);
+  fctx.fillRect(0, 0, widthPx, heightPx);
 
-  const sx = size / width;
-  const sy = size / height;
+  const sx = widthPx / width;
+  const sy = heightPx / height;
   const sAvg = (sx + sy) * 0.5;
 
   const drawList = (ctx, items, color, strokeMul = 1) => {
@@ -540,41 +565,43 @@ export function rasterizePatternTextures(pattern, size = 1024) {
   if (carrier.id === 'cup') {
     // 24K Gold top lip rim band on porcelain cup
     fctx.fillStyle = '#FFFFFF';
-    fctx.fillRect(0, 0, size, size * 0.055);
+    fctx.fillRect(0, 0, widthPx, heightPx * 0.055);
     dctx.fillStyle = '#CFA347';
-    dctx.fillRect(0, 0, size, size * 0.055);
+    dctx.fillRect(0, 0, widthPx, heightPx * 0.055);
   } else if (carrier.id === 'box') {
     // Elegant center cartouche label on rigid box face
-    const cw = size * 0.34, ch = size * 0.50;
-    const cx = (size - cw) * 0.5, cy = (size - ch) * 0.5;
+    const size = Math.min(widthPx, heightPx);
+    const cw = widthPx * 0.34, ch = heightPx * 0.50;
+    const cx = (widthPx - cw) * 0.5, cy = (heightPx - ch) * 0.5;
+    const sc = size / 1024;
     dctx.fillStyle = palette.bg;
     dctx.globalAlpha = 0.94;
     dctx.fillRect(cx, cy, cw, ch);
     dctx.globalAlpha = 1;
     dctx.strokeStyle = palette.primary;
-    dctx.lineWidth = 4;
+    dctx.lineWidth = 4 * sc;
     dctx.strokeRect(cx, cy, cw, ch);
     dctx.strokeStyle = palette.accent;
-    dctx.lineWidth = 3;
-    dctx.strokeRect(cx + 14, cy + 14, cw - 28, ch - 28);
+    dctx.lineWidth = 3 * sc;
+    dctx.strokeRect(cx + 14 * sc, cy + 14 * sc, cw - 28 * sc, ch - 28 * sc);
     fctx.strokeStyle = '#FFFFFF';
-    fctx.lineWidth = 6;
-    fctx.strokeRect(cx + 14, cy + 14, cw - 28, ch - 28);
+    fctx.lineWidth = 6 * sc;
+    fctx.strokeRect(cx + 14 * sc, cy + 14 * sc, cw - 28 * sc, ch - 28 * sc);
 
     dctx.fillStyle = palette.primary;
     dctx.textAlign = 'center';
-    dctx.font = '700 68px "Noto Serif SC", serif';
-    dctx.fillText(archetype.name.slice(0, 2), size * 0.5, cy + ch * 0.36);
-    dctx.fillText(archetype.name.slice(2), size * 0.5, cy + ch * 0.56);
+    dctx.font = `700 ${Math.round(68 * sc)}px "Noto Serif SC", serif`;
+    dctx.fillText(archetype.name.slice(0, 2), widthPx * 0.5, cy + ch * 0.36);
+    dctx.fillText(archetype.name.slice(2), widthPx * 0.5, cy + ch * 0.56);
     dctx.fillStyle = palette.secondary;
-    dctx.font = '500 28px "Noto Sans SC", sans-serif';
-    dctx.fillText('南孔圣地 · 衢州有礼', size * 0.5, cy + ch * 0.72);
+    dctx.font = `500 ${Math.round(28 * sc)}px "Noto Sans SC", sans-serif`;
+    dctx.fillText('南孔圣地 · 衢州有礼', widthPx * 0.5, cy + ch * 0.72);
     // Cinnabar stamp
     dctx.fillStyle = '#A93529';
-    dctx.fillRect(size * 0.5 - 38, cy + ch * 0.79, 76, 44);
+    dctx.fillRect(widthPx * 0.5 - 38 * sc, cy + ch * 0.79, 76 * sc, 44 * sc);
     dctx.fillStyle = '#FAF6EE';
-    dctx.font = '700 26px "Noto Serif SC", serif';
-    dctx.fillText('南孔', size * 0.5, cy + ch * 0.855);
+    dctx.font = `700 ${Math.round(26 * sc)}px "Noto Serif SC", serif`;
+    dctx.fillText('南孔', widthPx * 0.5, cy + ch * 0.855);
   }
 
   return { diffCanvas, foilCanvas };
@@ -696,7 +723,9 @@ export class QuzhouProduct3DViewer {
       this._draw2DFallback();
       return;
     }
-    const { diffCanvas, foilCanvas } = rasterizePatternTextures(pattern, 1024);
+    const texW = 2048;
+    const texH = this.carrierId === 'cup' ? 1024 : 2048;
+    const { diffCanvas, foilCanvas } = rasterizePatternTextures(pattern, texW, texH);
     this._uploadTex(this.textures.diffuse, diffCanvas);
     this._uploadTex(this.textures.foil, foilCanvas);
     if (this.carrierId === 'coaster') {

@@ -87,7 +87,7 @@ function splatCircle(grid, res, cx, cy, rPx, filled, strokePx, val) {
 function smoothHeightfield(src, res) {
   const tmp = new Float32Array(res * res);
   const dst = new Float32Array(res * res);
-  const k = [0.2, 0.6, 0.2];
+  const k = [0.25, 0.5, 0.25];
   for (let y = 0; y < res; y++) {
     const off = y * res;
     for (let x = 1; x < res - 1; x++) {
@@ -256,10 +256,10 @@ function rasterizeSculptSpec(grid, res, sculptSpec) {
 /**
  * Rasterizes the live Quzhou pattern into a crisp [0..1] sculptural heightfield
  */
-export function buildReliefHeightfield(pattern, res = 192, sculptSpec = null) {
+export function buildReliefHeightfield(pattern, res = 256, sculptSpec = null) {
   const grid = new Float32Array(res * res);
   const activeSculpt = sculptSpec || pattern.customSculpt || null;
-  const patternWeight = activeSculpt ? Math.max(0, Math.min(0.6, Number(activeSculpt.patternBlend ?? 0.3))) : 1.0;
+  const patternWeight = activeSculpt ? Math.max(0, Math.min(0.45, Number(activeSculpt.patternBlend ?? 0.22))) : 1.0;
   const scaleX = res / pattern.width;
   const scaleY = res / pattern.height;
   const scaleAvg = Math.min(scaleX, scaleY);
@@ -294,11 +294,16 @@ export function buildReliefHeightfield(pattern, res = 192, sculptSpec = null) {
   }
 
   if (activeSculpt) {
+    // Pre-soften background pattern so it acts as a refined recessed micro-texture
+    const softenedBg = smoothHeightfield(smoothHeightfield(grid, res), res);
+    for (let i = 0; i < grid.length; i++) {
+      grid[i] = softenedBg[i] * 0.52;
+    }
     rasterizeSculptSpec(grid, res, activeSculpt);
     return smoothHeightfield(smoothHeightfield(grid, res), res);
   }
 
-  return smoothHeightfield(grid, res);
+  return smoothHeightfield(smoothHeightfield(grid, res), res);
 }
 
 function sampleHeight(grid, res, u, v) {
@@ -324,9 +329,9 @@ export function generateReliefCoasterSTL(pattern, opts = {}) {
   const floorMm = Number(opts.floorMm || 3.2);         // Basin floor thickness
   const reliefMm = Number(opts.reliefMm || activeSculpt?.reliefMm || 1.65); // Cultural motif relief height
   const rimMm = Number(opts.rimMm || 5.3);             // Outer raised lip height
-  const nR = Number(opts.radialRings || 56);
-  const nT = Number(opts.angularSegs || 144);
-  const res = Number(opts.heightRes || 192);
+  const nR = Number(opts.radialRings || 72);
+  const nT = Number(opts.angularSegs || 180);
+  const res = Number(opts.heightRes || 256);
 
   const heightfield = buildReliefHeightfield(pattern, res, activeSculpt);
 

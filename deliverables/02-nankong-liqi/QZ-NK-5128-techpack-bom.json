@@ -1,6 +1,6 @@
 {
   "schema": "quzhou-craft-techpack/v1",
-  "generatedAt": "2026-11-28T10:09:53.001Z",
+  "generatedAt": "2026-11-29T09:51:10.194Z",
   "designId": "QZ-NK-5128",
   "culturalDNA": {
     "primary": "南孔礼器",
@@ -103,20 +103,20 @@
       }
     },
     "reliefStl": {
-      "triangleCount": 32256,
+      "triangleCount": 51840,
       "watertight": true,
       "boundingBoxMm": [
         90,
         90,
         5.3
       ],
-      "volumeCm3": 24.98,
-      "estimatedGramsPLA": 31,
-      "estimatedGramsResin": 28.7,
-      "estimatedGramsWalnut": 16.5,
-      "reliefHeightMm": 1.65,
+      "volumeCm3": 23.97,
+      "estimatedGramsPLA": 29.7,
+      "estimatedGramsResin": 27.6,
+      "estimatedGramsWalnut": 15.8,
+      "reliefHeightMm": 1.8,
       "minFeatureMm": 0.55,
-      "sculptTitle": "参数化文化底纹浮雕"
+      "sculptTitle": "南孔银杏礼弧浮雕"
     }
   },
   "culturalNarrative": null,

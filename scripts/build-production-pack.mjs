@@ -13,6 +13,7 @@ import { generateBrassBookmarkDXF, generatePatternDXF } from '../src/core/cad-dx
 import { generateDielineSVG, generateDielineDXF } from '../src/core/dieline-engine.js';
 import { generateReliefCoasterSTL } from '../src/core/relief-stl.js';
 import { buildTechPackJSON, generateTechPackHTML } from '../src/core/techpack-bom.js';
+import { buildFallbackSculptSpec } from '../src/core/ai-engine.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -110,7 +111,13 @@ function buildDeliverables() {
     fs.writeFileSync(path.join(outDir, `${pattern.id}-pattern-cad.dxf`), patternDxf.dxfText, 'utf8');
 
     // 4. Real Watertight 3D-Printable Relief Coaster Binary STL (Ø90mm × 5.3mm)
-    const stl = generateReliefCoasterSTL(seamlessPattern, { radialRings: 56, angularSegs: 144, heightRes: 192 });
+    const flagshipSculpt = buildFallbackSculptSpec(spec.archetypeId);
+    const stl = generateReliefCoasterSTL(seamlessPattern, {
+      radialRings: 72,
+      angularSegs: 180,
+      heightRes: 256,
+      sculptSpec: flagshipSculpt
+    });
     fs.writeFileSync(path.join(outDir, `${pattern.id}-relief-coaster-90mm.stl`), stl.stlBytes);
 
     // 5. Factory Tech Pack (HTML ready for A4 PDF + structured JSON BOM)
