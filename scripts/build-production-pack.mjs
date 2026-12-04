@@ -179,6 +179,10 @@ function bundleStandaloneStudio() {
   const css = fs.readFileSync(path.join(ROOT, 'src/studio/styles.css'), 'utf8');
   let html = fs.readFileSync(path.join(ROOT, 'src/studio/index.html'), 'utf8');
 
+  const buildTimeApiKey = process.env.OPENROUTER_API_KEY?.trim() || '';
+  const runtimeConfig = `<script>window.__NANKONG_OPENROUTER_API_KEY__=${JSON.stringify(buildTimeApiKey)};</script>`;
+  html = html.replace('</head>', `${runtimeConfig}\n</head>`);
+
   html = html.replace('<link rel="stylesheet" href="./styles.css"/>', `<style>\n${css}\n</style>`);
   html = html.replace(
     '<script type="module" src="./app.js"></script>',

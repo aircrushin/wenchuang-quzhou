@@ -32,6 +32,10 @@ export const AI_MODELS = [
 
 const STORAGE_KEY_API = 'nankong_openrouter_api_key';
 const STORAGE_KEY_MODEL = 'nankong_openrouter_model';
+const BUILD_TIME_API_KEY =
+  typeof globalThis !== 'undefined' && typeof globalThis.__NANKONG_OPENROUTER_API_KEY__ === 'string'
+    ? globalThis.__NANKONG_OPENROUTER_API_KEY__.trim()
+    : '';
 
 const VALID_ARCHETYPES = Object.keys(QUZHOU_ARCHETYPES);
 const VALID_CARRIERS = Object.keys(PHYSICAL_CARRIERS);
@@ -58,7 +62,7 @@ export function loadAIConfig() {
     return { apiKey: '', model: defaultModel };
   }
   return {
-    apiKey: (window.localStorage.getItem(STORAGE_KEY_API) || '').trim(),
+    apiKey: (window.localStorage.getItem(STORAGE_KEY_API) || BUILD_TIME_API_KEY || '').trim(),
     model: window.localStorage.getItem(STORAGE_KEY_MODEL) || defaultModel
   };
 }

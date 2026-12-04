@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: "22"
       - name: Build Studio
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           npm run build
           cp dist/quzhou-craft-studio.html dist/index.html
